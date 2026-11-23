@@ -2,10 +2,65 @@
 
 The headless engine behind `<BottomSheet>`.
 
-The drag and snap engine behind `<BottomSheet>`, modeled on Vaul. The panel stays as tall as its area and only moves with `translateY`, so a drag never triggers a resize. A release settles on a snap point, steps one point for a quick short flick, or asks you to dismiss. It decides from the speed over the last 80 ms, so a slow drag that ends in a flick reads as a flick. A drag on the content only moves the sheet when the content is scrolled to the top and the drag goes down. `<BottomSheet>` adds the overlay, focus trap, enter and exit, the close flow and nested sheet detection.
+The drag and snap engine behind `<BottomSheet>`. The panel stays as tall as its area and moves only with `translateY`, so a drag never resizes it. A release settles on a snap point, steps one point after a short, quick flick, or calls `onDismiss`. It judges the speed over the last 80 ms, so a slow drag that ends in a flick counts as a flick. A drag on the content moves the sheet only when the content is scrolled to the top and the drag goes down. `<BottomSheet>` adds the overlay, the focus trap, enter and exit, the close flow and nested sheet detection.
 
 ```ts
 import { useSheetDrag } from 'vael-ui' // or 'vael-ui/vapor'
+```
+
+## Example
+
+```vue
+<script setup lang="ts">
+import { shallowRef, useTemplateRef } from 'vue'
+import { useSheetDrag } from 'vael-ui'
+
+const open = shallowRef(true)
+const panel = useTemplateRef<HTMLElement>('panel')
+const handle = useTemplateRef<HTMLElement>('handle')
+const content = useTemplateRef<HTMLElement>('content')
+
+const { activeSnap, isDragging } = useSheetDrag(open, {
+  panelEl: panel,
+  handleEl: handle,
+  contentEl: content,
+  snapPoints: [
+    { id: 'peek', height: 0.35 },
+    { id: 'full', height: 0.9 },
+  ],
+  initialSnap: 'peek',
+  onDismiss: () => (open.value = false),
+})
+</script>
+
+<template>
+  <div
+    v-if="open"
+    ref="panel"
+    class="sheet"
+    :data-snap="activeSnap"
+    :data-dragging="isDragging || undefined"
+  >
+    <div ref="handle" class="handle" />
+    <div ref="content" class="content">Drag the handle, or flick down to dismiss.</div>
+  </div>
+</template>
+
+<style scoped>
+/* As tall as the largest snap point: the composable only moves it with translateY. */
+.sheet {
+  position: fixed;
+  inset: auto 0 0;
+  height: 90dvh;
+  border-radius: 16px 16px 0 0;
+  background: var(--ui-surface);
+}
+.handle {
+  height: 24px;
+  cursor: grab;
+  touch-action: none;
+}
+</style>
 ```
 
 ## Parameters

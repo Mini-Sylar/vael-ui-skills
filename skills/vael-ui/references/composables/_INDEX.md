@@ -5,7 +5,7 @@
 - [confirmAction](./confirmAction.md): One function for async-aware confirm flows, either centered (`surface: 'dialog'`, the default) or anchored to a trigger (`surface: 'popover'`, requires `triggerEl`); a discriminated union on `surface` picks which options TypeScript actually offers you.
 - [useDialogService](./useDialogService.md): The imperative engine behind `<Dialog>` for dialogs opened from code instead of markup.
 - [usePopoverService](./usePopoverService.md): The imperative engine behind `<Popover>` for anchored popovers opened from code instead of markup.
-- [useToast](./useToast.md): Sonner-style imperative toasts: call `toast(title, options)` from anywhere, no component context needed.
+- [useToast](./useToast.md): Imperative toasts: call `toast(title, options)` from anywhere, no component context needed.
 - [useTour](./useTour.md): The headless state machine behind `<Tour>` — index/group bookkeeping, step navigation, and the `onBeforeEnter`-await sequencing, with zero DOM or rendering baked in.
 
 ## Positioning & Data
@@ -70,5 +70,5 @@ Each drives one component and renders nothing. Reach for one when a component's 
 - [dockFalloff, dockItemSize, dockItemSizes](./dockFalloff.md) (`<Dock>`): The pure, DOM-free size math `useDock` runs on every pointer move.
 - [useSwipeReveal](./useSwipeReveal.md) (`<SwipeToReveal>`): The drag engine behind `<SwipeToReveal>`.
 - [resolveSwipeCommit](./resolveSwipeCommit.md) (`<SwipeToReveal>`): The pure open or close decision `useSwipeReveal` makes on release.
-- [useSheetDrag](./useSheetDrag.md) (`<BottomSheet>`): The drag and snap engine behind `<BottomSheet>`, modeled on Vaul.
+- [useSheetDrag](./useSheetDrag.md) (`<BottomSheet>`): The drag and snap engine behind `<BottomSheet>`.
 - [usePullToRefresh](./usePullToRefresh.md) (`<PullToRefresh>`): The gesture engine and state machine behind `<PullToRefresh>`.

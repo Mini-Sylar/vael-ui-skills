@@ -1,6 +1,6 @@
 # useToast
 
-Sonner-style toasts you show from code. Call `toast(title, options)` from anywhere, even outside a component. `toast.success`, `.error`, `.warning`, `.info` and `.loading` set the variant for you. `toast.promise(input, messages)` shows a loading toast at once, then swaps it for a success or error toast when the promise settles, with no `dismiss()` call. Toasts render in a `<Toaster/>`, which you mount once at the app root.
+Toasts you show from code. Call `toast(title, options)` from anywhere, even outside a component. `toast.success`, `.error`, `.warning`, `.info` and `.loading` set the variant for you. `toast.promise(input, messages)` shows a loading toast at once, then swaps it for a success or error toast when the promise settles, with no `dismiss()` call. Toasts render in a `<Toaster/>`, which you mount once at the app root.
 
 ```ts
 import { toast, useToastQueue } from 'vael-ui' // or 'vael-ui/vapor'
