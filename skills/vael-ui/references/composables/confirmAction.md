@@ -30,5 +30,5 @@ Name | Type | Description
 --- | --- | ---
 `result` | `Promise<boolean \| undefined>` | Settles with the outcome: `true` on confirm, `false` on cancel, `undefined` when dismissed with Escape or an outside click.
 `close` | `(result?: boolean) => void` | Closes the surface from the opener's side.
-`panelEl` | `{ readonly value: HTMLElement \| null }` | The surface panel, `null` until it mounts. Use it to animate the panel with GSAP or motion.
+`panelEl` | `{ readonly value: HTMLElement \| null }` | The surface panel, `null` until it mounts. Use it to animate the panel yourself.
 

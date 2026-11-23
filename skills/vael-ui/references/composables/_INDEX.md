@@ -10,7 +10,7 @@
 
 ## Positioning & Data
 
-- [useFloatingPosition](./useFloatingPosition.md): The Floating UI-backed positioning engine behind `Popover`, `Menu`, and `Tooltip`.
+- [useFloatingPosition](./useFloatingPosition.md): The positioning engine behind `Popover`, `Menu`, and `Tooltip`.
 - [useVirtualizer](./useVirtualizer.md): Windowed rendering for long lists: only the visible rows (plus overscan) exist in the DOM.
 
 ## Motion
