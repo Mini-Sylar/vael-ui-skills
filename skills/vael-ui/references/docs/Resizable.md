@@ -37,9 +37,9 @@ Name | Type | Description
 
 Name | Type | Description
 --- | --- | ---
+`commit` | `[]` | Fires once per settled interaction: on pointer release, or after each key press. Save here instead of on every drag frame.
 `update:size` | `[value: number]` | Fires when `size` changes (`v-model:size`).
 `update:offset` | `[value: number \| undefined]` | Fires when `offset` changes (`v-model:offset`).
-`commit` | `[]` | Fires once per settled interaction: on pointer release, or after each key press. Save here instead of on every drag frame.
 
 ## Exposed
 

@@ -110,7 +110,7 @@ Grouped by the component or composable they belong to. Part types (`DialogPart` 
 - **useVirtualizer:** `ScrollAlign`, `UseVirtualizerOptions`, `UseVirtualizerReturn`, `VirtualRow`
 - **useListbox:** `UseListboxOptions`, `UseListboxReturn`
 - **useSlider:** `SliderOrientation`, `UseSliderOptions`, `UseSliderReturn`
-- **useResizable:** `ResizeDirection`, `ResizeEdge`, `UseResizableOptions`, `UseResizableReturn`
+- **useResizable:** `ResizeDirection`, `ResizeEdge`, `ResizeHandle`, `UseResizableAxisOptions`, `UseResizableBothOptions`, `UseResizableBothReturn`, `UseResizableModels`, `UseResizableOptions`, `UseResizableReturn`
 - **useFileDrop:** `UseFileDropOptions`, `UseFileDropReturn`
 - **useTooltip:** `TooltipCloseReason`, `TooltipOpenChangeDetails`, `UseTooltipOptions`
 - **useFloatingPosition:** `Align`, `UseFloatingPositionOptions`

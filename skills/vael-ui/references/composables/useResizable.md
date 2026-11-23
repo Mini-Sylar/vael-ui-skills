@@ -56,11 +56,28 @@ const bar = useResizable(size, { offset: start, bounds: [0, 60 * DAY], step: DAY
 // end end:   the same with 'end'
 ```
 
+## Two sizes
+
+A window pulled from its sides and corners takes a pair of sizes. Each axis takes the options one size does, and `disabled`, `step` and `onCommit` at the top level apply to both.
+
+```ts
+const resize = useResizable(
+  { horizontal: width, vertical: height },
+  {
+    horizontal: { offset: left, min: 240, bounds: () => [0, innerWidth] },
+    vertical: { offset: top, min: 140, bounds: () => [0, innerHeight] },
+  },
+)
+// <span class="edge-se" @pointerdown="resize.onHandlePointerdown($event, 'se')" />
+```
+
+Name a handle by where it sits on screen: `'n'`, `'s'`, `'e'`, `'w'`, `'ne'`, `'nw'`, `'se'` or `'sw'`. A side pulls one axis and a corner pulls both. `'e'` and `'w'` are the sides you see, also right to left. `onCommit` fires once per release. `onHandleKeydown(event, handle)` resizes along each arrow's own axis. A move with `onMovePointerdown` needs an `offset` on either axis.
+
 ## Parameters
 
 Name | Type | Description
 --- | --- | ---
-`model` | `Ref<number>` | First argument. The size in px, written on every drag frame.
+`model` | `Ref<number> \| { horizontal: Ref<number>; vertical: Ref<number> }` | First argument. The size in px, written on every drag frame. A pair of sizes lets one handle pull both axes.
 `min` | `MaybeRefOrGetter<number>` | Default `0`.
 `max` | `MaybeRefOrGetter<number>` | Default `Infinity`, no limit. End jumps the size to `max` when there is one, and does nothing without it.
 `direction` | `MaybeRefOrGetter<'horizontal' \| 'vertical'>` | Default `'horizontal'`, which reads `clientX` and the Left and Right arrows. `'vertical'` reads `clientY` and the Up and Down arrows.
@@ -80,6 +97,6 @@ Name | Type | Description
 --- | --- | ---
 `onMovePointerdown` | `(event: PointerEvent) => void` | With `offset`: bind it on the span to move it whole. It starts after 4 px of travel, so a still press stays a click, and the click after a move, or after Escape, doesn't fire.
 `onMoveKeydown` | `(event: KeyboardEvent) => void` | With `offset`: the arrow keys move the whole span a step.
-`onHandlePointerdown` | `(event: PointerEvent, edge?: 'start' \| 'end') => void` | Bind it on the handle. Give the handle `touch-action: none`, so a touch drag resizes instead of scrolling. A span has two handles: name the one you pressed. Left out, it's the `edge` option.
+`onHandlePointerdown` | `(event: PointerEvent, edge?: 'start' \| 'end') => void` | With a pair of sizes it takes where the handle sits instead, `(event, 'se')`. Bind it on the handle. Give the handle `touch-action: none`, so a touch drag resizes instead of scrolling. A span has two handles: name the one you pressed. Left out, it's the `edge` option.
 `onHandleKeydown` | `(event: KeyboardEvent, edge?: 'start' \| 'end') => void` | Bind it on the handle, and give the handle `tabindex="0"` so it can take focus. Name its edge as `onHandlePointerdown` does.
 `isDragging` | `Ref<boolean>` | `true` from pointer down until release. A move counts from its first 4 px.
