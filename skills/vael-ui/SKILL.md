@@ -7,7 +7,7 @@ metadata:
   version: 2.4.0
 ---
 
-# vael-ui `vael-ui@0.5.6`
+# vael-ui `vael-ui@0.5.8`
 
 A Vue 3 component library: 70 components, from buttons and form fields to overlays, data tables, drag-and-drop and gestures, plus composables, with one motion system you take over part by part. Two builds from one source: `vael-ui` (regular Vue) and `vael-ui/vapor` (Vue Vapor), same names, props and composables.
 
@@ -28,7 +28,7 @@ A Vue 3 component library: 70 components, from buttons and form fields to overla
 2. **Never fight built-in motion with CSS or another library.** No `!important` transitions, no `transition` on a part vael-ui animates, no `<Transition>` or motion-v `<AnimatePresence>` around a vael-ui panel. Use `:motion` (off, a spring, values, hooks).
 3. **Don't build what ships.** Check the [component index](./references/docs/_INDEX.md) first: gauges and donuts (`Progress type="circle"`), stacked bars (`Progress` segments), spinners (`Loader`), skeletons that draw real content as bones (`Skeleton :loading`), inline rename (`Editable`), color pickers, rolling numbers (`AnimatedNumber`), text swaps (`AnimatedText`), boards (`Sortable` + `useSortableGroup`), month planners (`Calendar planner`), tours, OTP fields, swipe actions, pull-to-refresh, hold-to-confirm (`Button hold`), sliding hover highlights (`v-hover-indicator`), scroll fades (`v-scroll-mask`).
 4. **Style through the API, not selectors.** App-wide: `ConfigProvider` and `--ui-*` variables. One instance: the `ui` prop (part name → class or `{ class, style }`). Built-in icons and buttons through their `ui` key (`chevron`, `clear`, `icon`). A deep selector on a `.ui-*` class is the last resort and goes in unlayered CSS.
-5. **Guards aren't animations.** `before-close` returns `true`, `false` or a promise (`() => confirmAction({ title: 'Discard?' }).result`). An exit animates through `motion.exit` or a `leave` hook. `force-mount` keeps content mounted; it hands you nothing else.
+5. **Guards aren't animations.** `before-close` returns `true`, `false` or a promise (`() => confirmAction({ title: 'Discard?' }).result`). An exit animates through `motion.exit` or a `leave` hook. A closed overlay renders no panel until it first opens; `force-mount` keeps it mounted from the start, for code that reads a closed panel's DOM, and hands you nothing else.
 6. **Decide whether to animate before how.** Keyboard-driven and hundreds-a-day UI (command palettes, menus, tabs) keeps the built-in look or none. Name the purpose (feedback, where it came from, what changed, smoothing a jump) or don't animate.
 7. **Directives are imported, not auto-imported.** `vTooltip`, `vAnimate` (`vAnimateVapor as vAnimate` in a `<script setup vapor>`), `vScrollMask`, `vHoverIndicator`, `vDraggable` from `vael-ui` or `vael-ui/motion`.
 8. **In tests, `await settled()`** from `vael-ui/motion`, or wrap in `<ConfigProvider :motion="false">`. Never a `setTimeout` that repeats a duration.
@@ -41,7 +41,7 @@ A Vue 3 component library: 70 components, from buttons and form fields to overla
 npm install vael-ui vue
 ```
 
-Vue `^3.5.0`. One build per app: `vael-ui` with `createApp`, or `vael-ui/vapor` (Vue `^3.6.0`, `createVaporApp`, the exact prerelease `vael-ui@0.5.6` is compiled against, `vue@3.6.0-rc.16`). Mount `<Toaster />`, `<TooltipHost />`, `<DialogHost />` and `<PopoverHost />` once, **inside** your `ConfigProvider`, when you use `toast()`, `v-tooltip`, `openDialog()` or `openPopover()`. Don't import `vael-ui/style.css`: each component loads its own CSS. Everything else (auto-import, a whole-app Vapor build and its tsconfig, Nuxt, plain Vite SSR, fonts, fields zooming on iOS) is in [Setup](./references/guides/setup.md); read it when you start an app or change how it builds.
+Vue `^3.5.0`. One build per app: `vael-ui` with `createApp`, or `vael-ui/vapor` (Vue `^3.6.0`, `createVaporApp`, the exact prerelease `vael-ui@0.5.8` is compiled against, `vue@3.6.0-rc.16`). Mount `<Toaster />`, `<TooltipHost />`, `<DialogHost />` and `<PopoverHost />` once, **inside** your `ConfigProvider`, when you use `toast()`, `v-tooltip`, `openDialog()` or `openPopover()`. Don't import `vael-ui/style.css`: each component loads its own CSS. Everything else (auto-import, a whole-app Vapor build and its tsconfig, Nuxt, plain Vite SSR, fonts, fields zooming on iOS) is in [Setup](./references/guides/setup.md); read it when you start an app or change how it builds.
 
 ### 2. Pick the component
 
@@ -70,7 +70,7 @@ Read the reference file, then decide at the level of the whole task:
 | A card, notice or panel that moves with the finger and decides on release (swipe to dismiss, a deck, a draggable dialog) | `useDrag({ el, axis, handle, onRelease })`: `onRelease({ projected })` returns where it goes, or `null` for home; `exit` on a spring keeps the throw's speed. `v-draggable` only reorders |
 | A picker, a carousel, a coverflow | `useWheel(index, { el, count, size, orientation, loop })`: items place with `--ui-wheel-distance` and style with `progressOf(i)`; `step`, `goTo` and `onKeydown` for buttons and keys |
 | A photo viewer, a map, a lightbox | `usePanZoom({ el, maxScale })`: pinch, double tap, ctrl and wheel, keys; `scale` is live. A lightbox is a `Dialog` with `maximized` |
-| Drag across empty space to select | `useDragSelect({ el, spring })`: the children are the items; draw the band with the live `x`, `y`, `width`, `height` |
+| Drag across empty space to select | `useDragSelect({ el, spring })`: the children are the items, or `items: '.card'` for items deeper in the box, such as a board's cards; draw the band with the live `x`, `y`, `width`, `height` |
 | A sidebar nav of links | `MenuList`: every row is its own Tab stop, like links. Your own list: `useMenu({ roving: false })` |
 
 **Things that look like gaps but aren't:** Combobox and Select options hold no buttons (content is flattened for screen readers; put removal outside the list). A `Toolbar` needs `flex: 1` so its overflow menu can measure its room. Components inside a narrow or resizable flex container need `min-inline-size: 0` or they overflow instead of shrinking. Sortable's gap and direction live on its root (`class` or `ui.root`), never on the inner list.
