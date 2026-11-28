@@ -24,7 +24,8 @@ el.style.transition = `transform ${spring.duration}ms ${spring.easing}`
 
 Name | Type | Description
 --- | --- | ---
-`spring` | `{ damping?: number; response?: number }` | The spring to convert. Damping 1 settles without overshoot; below 1 it overshoots. `response` is roughly the time to arrive, in seconds.
+`spring` | `{ damping?: number; response?: number } \| 'snappy' \| 'smooth' \| 'bouncy' \| 'gentle'` | The spring to convert, as numbers or by name. Damping 1 settles without overshoot; below 1 it overshoots. `response` is roughly the time to arrive, in seconds.
+`velocity` | `number` | The speed it starts with, in distances per second, such as a flick handing its speed on. Negative moves away first. Default `0`.
 
 ## Returns
 
@@ -32,4 +33,3 @@ Name | Type | Description
 --- | --- | ---
 `easing` | `string` | The CSS `linear()` easing that follows the spring.
 `duration` | `number` | How long the spring takes to settle, in ms.
-

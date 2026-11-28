@@ -35,8 +35,8 @@ it('validates and submits', async () => {
 
 - Validation is lazy: reading errors or state starts it. `await form.validate()` (or `validate('group')`) is the dependable way to get a result; reading `form.valid.value` then `flush()` also works.
 - `form.field('x').value = …` and `form.setValue('x', …)` count as user edits; `setValues` and `reset` don't (so `watch` handlers don't fire).
-- Visibility follows `showErrors`. Before a submit, a field's error only shows once it's been edited and left: call `form.field('x').touch()`, or test with `showErrors: 'input'`.
-- `rules` load a lazy chunk and are debounced: `await form.validate()` waits for them. With fake timers, advance by the `debounce` first.
+- Visibility follows `showErrors`. Before a submit, a field's error only shows once it's been edited and left: set its value, then call `form.field('x').touch()`, or test with `showErrors: 'input'`.
+- `rules` load a lazy chunk and wait `debounce` ms (default 0) after a change: `await form.validate()` runs a waiting rule at once and waits for it, so no timer needs advancing. The `flush()` above uses `setTimeout`, so don't use it under fake timers.
 - Translated messages: pass `i18n` (`useForm({ i18n: i18n.global })`) or install `formPlugin` on the test app. The catalog readers are a lazy chunk: the first read may show the library's own text, so `flush()` before asserting translated text.
 
 ## Components (DOM)
@@ -68,7 +68,7 @@ it('shows the error once the field is left, wired to the input', async () => {
   await leave(email)
   expect(email.getAttribute('aria-invalid')).toBe('true')
   const describedBy = email.getAttribute('aria-describedby')!
-  expect(document.getElementById(describedBy)?.textContent?.trim()).toBe('Invalid email')
+  expect(document.getElementById(describedBy)?.textContent?.trim()).toBe('Invalid email address') // Zod's own text
 })
 
 it('focuses the first invalid field on submit', async () => {
@@ -82,7 +82,7 @@ it('focuses the first invalid field on submit', async () => {
 - A field still holding a browser-autofilled value is not marked left by focusout; jsdom/happy-dom don't autofill, so this rarely matters in tests.
 - `await form.handleSubmit()` without an event (from code) focuses the first invalid field on the page by id, or by the error id in `aria-describedby`.
 - The submit context's `element` and `submitter` are only set when a real submit event reaches `handleSubmit`.
-- Ids are `${formId}-${path}`; pass `id: 'test'` to `useForm` for predictable ids outside components, or query by label instead.
+- Ids are `${formId}-${path}` with `.` as `-` (`test-address-street`); pass `id: 'test'` to `useForm` for predictable ids outside components, or query by label instead.
 - vael-ui components animate: `await settled()` from `vael-ui/motion`, or wrap the fixture in `<ConfigProvider :motion="false">`.
 
 ## SSR

@@ -32,4 +32,3 @@ Name | Type | Description
 Name | Type | Description
 --- | --- | ---
 `result` | `number` | The number in the new range. Below the first point it’s `to[0]`, above the last it’s the last of `to`.
-

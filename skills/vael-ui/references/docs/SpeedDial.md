@@ -6,6 +6,16 @@ A floating action button that fans out into secondary actions on demand.
 import { SpeedDial } from 'vael-ui' // or 'vael-ui/vapor'
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<div>`: root, takes a plain scoped class, gets your `class`
+  - `action` `<Button>`: #item
+  - `trigger` `<Button>`
+    - into its `#default`
+      - `icon` `<span>`: #icon
+
 ## Props
 
 Name | Type | Default | Description

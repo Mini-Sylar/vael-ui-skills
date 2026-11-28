@@ -18,4 +18,3 @@ Name | Type | Description
 Name | Type | Description
 --- | --- | ---
 `length` | `Readonly<Ref<number>>` | The scrollable distance in px: the content past what shows. `0` on the server.
-

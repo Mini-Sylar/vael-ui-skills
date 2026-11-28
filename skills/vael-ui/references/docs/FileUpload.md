@@ -6,6 +6,26 @@ A drop zone and file list for picking files, with validation and progress.
 import { FileUpload } from 'vael-ui' // or 'vael-ui/vapor'
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<div>`: root, takes a plain scoped class, gets your `class`
+  - `dropzone` `<div>`: #default
+    - (no `ui` key) `<Button>`
+  - (no `ui` key) `<input type="file">` `.ui-file-upload-input`
+  - `list` `<ul>`
+    - `item` `<li>`: #item
+      - `remove` `<button>`
+
+## CSS variables
+
+Set them on the component (its `class` or `ui.root`) or any element around it.
+
+Variable | Default | Description
+--- | --- | ---
+`--ui-file-upload-gap` | `0.75rem` |
+
 ## Props
 
 Name | Type | Default | Description

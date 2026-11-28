@@ -10,6 +10,25 @@ import { Slider } from 'vael-ui' // or 'vael-ui/vapor'
 
 `aria-label`, `aria-labelledby` and `aria-describedby` go on the `role="slider"` thumb, not the wrapper; a surrounding `Field` label works too. In range mode each thumb is named after the label plus the `uiKit.slider.minimum` / `uiKit.slider.maximum` messages, e.g. "Price Minimum" and "Price Maximum".
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<div>`: root, takes a plain scoped class, gets your `class`
+  - `track` `<div>`: #track
+    - `fill` `<div>`
+    - `thumb` `<span>`: #thumb
+  - (no `ui` key) `<input type="hidden">`
+
+## CSS variables
+
+Set them on the component (its `class` or `ui.root`) or any element around it.
+
+Variable | Default | Description
+--- | --- | ---
+`--ui-slider-track` | `0.25rem` |
+`--ui-slider-thumb-size` | `1rem` |
+
 ## Props
 
 Name | Type | Default | Description

@@ -6,6 +6,18 @@ An inline banner for status text: info, success, warning, or error.
 import { Message } from 'vael-ui' // or 'vael-ui/vapor'
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<div>`: root, takes a plain scoped class, gets your `class`
+  - `icon` `<span>`: #icon
+  - `content` `<div>`
+    - `title` `<p>`
+    - `description` `<div>`: #default
+  - `actions` `<div>`: #actions
+  - `close` `<button>`
+
 ## Props
 
 Name | Type | Default | Description

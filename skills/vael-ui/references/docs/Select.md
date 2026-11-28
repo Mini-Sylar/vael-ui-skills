@@ -6,18 +6,47 @@ A dropdown for picking one or more values from a list, with search, option group
 import { Select } from 'vael-ui' // or 'vael-ui/vapor'
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `trigger` `<div>`: root, takes a plain scoped class, gets your `class`
+  - `start` `<span>`: #start
+  - (no `ui` key) `<div>` `.ui-select-control`
+    - `value` `<span>`: #value
+  - `end` `<span>`: #end
+  - `clear` `<button>`
+  - `chevron` `<span>`
+- `positioner` `<div>`: teleported to `body`, takes a plain scoped class
+  - `panel` `<div>`: takes a plain scoped class, gets your `class`, #item, #group-label
+    - `header` `<div>`: takes a plain scoped class, #header
+    - `filter` `<div>`: takes a plain scoped class, #filter
+      - (no `ui` key) `<FilterInput>`
+        - into its `#start`: #filter-icon
+          - `filterIcon` `<svg>`: takes a plain scoped class
+    - `list` `<div>`: takes a plain scoped class
+      - `empty` `<div>`: takes a plain scoped class, #empty
+      - `group` `<div>` `.ui-select-run`: takes a plain scoped class
+        - `groupLabel` `<div>`: takes a plain scoped class
+        - `option` `<div>`: takes a plain scoped class
+    - `footer` `<div>`: takes a plain scoped class, #footer
+- (no `ui` key) `<input type="hidden">`: only when `!multiple`
+- (no `ui` key) `<input>` `.ui-required-input`
+
 ## Props
 
 Name | Type | Default | Description
 --- | --- | --- | ---
+`modelValue` | `M \| undefined` |  | Selected value, or an array of values when `multiple`. Unset or `null`, nothing is selected.
 `items` | `readonly (T \| SelectGroupData<T>)[]` |  | Options to choose from. Put `{ label, items }` entries among them to show options under a group label, like `<optgroup>`.
 `placeholder` | `string \| undefined` |  | Text shown in the trigger while nothing is selected.
 `multiple` | `boolean \| undefined` | `false` | Lets you select several items. The model becomes an array and the panel stays open on pick.
 `disabled` | `boolean \| undefined` | `false` | Disables the trigger and blocks interaction.
 `invalid` | `boolean \| undefined` | `false` | Marks the field invalid. ORed with the nearest Field's `error` state.
 `size` | `"sm" \| "md" \| "lg" \| undefined` | `'md'` | Trigger size.
+`variant` | `"outline" \| "ghost" \| undefined` | `'outline'` | `'ghost'` drops the trigger's border and background, for a select inline in a row or toolbar; the chevron stays (hide it with `ui.chevron`).
 `loading` | `boolean \| undefined` | `false` | Shows a spinner in place of an empty list, or below the rows while more load.
-`clearable` | `boolean \| undefined` | `false` | Shows a clear button once something is selected.
+`clearable` | `C \| undefined` | `false` | Shows a clear button once something is selected. Clearing sets the model to `null`, or `[]` when `multiple`.
 `maxLabels` | `number \| undefined` |  | `multiple` only: how many chips show before the rest collapse into a "+N" chip. Unset, all show.
 `display` | `"text" \| "count" \| "chip" \| undefined` | `'chip'` | `multiple` only: `'chip'` shows removable chips, `'text'` comma-joined labels, `'count'` an "N selected" summary.
 `virtualize` | `boolean \| SelectVirtualizeConfig \| undefined` |  | `true`/`false` forces virtualization on/off; an object also tunes `itemSize`/`overscan`. Unset, it auto-virtualizes past 100 items.
@@ -38,7 +67,6 @@ Name | Type | Default | Description
 `filter` | `SelectFilter<T> \| undefined` |  | Adds a search box to the panel. `true` matches labels ignoring case and accents, a function matches your way, `false` leaves filtering to you via `v-model:query`.
 `filterPlaceholder` | `string \| undefined` | `'Search...'` | Placeholder for the search box.
 `ui` | `Partial<{ trigger: UiPartValue; value: UiPartValue; positioner: UiPartValue; panel: UiPartValue; header: UiPartValue; filter: UiPartValue; list: UiPartValue; option: UiPartValue; group: UiPartValue; groupLabel: UiPartValue; empty: UiPartValue; footer: UiPartValue; start: UiPartValue; end: UiPartValue; clear: UiPartValue; chevron: UiPartValue; filterIcon: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
-`modelValue` | `string \| number \| (string \| number)[] \| null \| undefined` | `null` | Selected value, or an array of values when `multiple`.
 `query` | `string \| undefined` | `''` | Search box text. Clears when the panel closes.
 `open` | `boolean \| undefined` | `false` | Whether the panel is open.
 
@@ -61,11 +89,11 @@ Name | Type | Description
 
 Name | Type | Description
 --- | --- | ---
-`open-change` | `[value: boolean, details: PopoverOpenChangeDetails]` | Fires before the panel closes; `details.cancel()` keeps it open.
 `select` | `[item: T]` | Fires when you pick an item, including a pick that deselects it in `multiple` mode.
-`change` | `[value: string \| number \| (string \| number)[] \| null]` | Fires when you change the selection, including chip removal and clear.
+`update:modelValue` | `[value: SelectEmittedValue<T, M, C>]` | Fires when the selection changes (`v-model`), with the bound type, or `null` when cleared.
+`open-change` | `[value: boolean, details: PopoverOpenChangeDetails]` | Fires before the panel closes; `details.cancel()` keeps it open.
+`change` | `[value: SelectEmittedValue<T, M, C>]` | Fires when you change the selection, including chip removal and clear.
 `reach-end` | `[]` | Fires when the list's last rows render, for loading more. Re-arms when the item count changes.
-`update:modelValue` | `[value: string \| number \| (string \| number)[] \| null]` | Fires when `modelValue` changes (`v-model`).
 `update:open` | `[value: boolean]` | Fires when `open` changes (`v-model:open`).
 `update:query` | `[value: string]` | Fires when `query` changes (`v-model:query`).
 

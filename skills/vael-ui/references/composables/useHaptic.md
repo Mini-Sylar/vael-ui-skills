@@ -1,6 +1,6 @@
 # useHaptic
 
-Plays haptic feedback on phones that support it: `navigator.vibrate` on Android, and on iOS (Safari 17.4+) the tick a native switch plays. Desktops do nothing, and `isSupported` tells you which you have. `intensity` scales every pulse. `ConfigProvider`'s `haptics` sets it app-wide: `false` silences every call, yours included, for a "turn off haptics" setting, and `true` or `{ intensity }` also turns on vael-ui's own haptics. Call it from a user gesture, and keep it for moments that commit something.
+Plays haptic feedback on phones that support it: `navigator.vibrate` on Android, and on iOS (Safari 17.4+) the tick a native switch plays. Elsewhere nothing plays. `isSupported` is `true` where the browser offers vibration or the iOS tick, which includes some desktop browsers that have no motor to feel. `intensity` scales every pulse. `ConfigProvider`'s `haptics` sets it app-wide: `false` silences every call, yours included, for a "turn off haptics" setting, and `true` or `{ intensity }` also turns on vael-ui's own haptics. Call it from a user gesture, and keep it for moments that commit something.
 
 ```ts
 import { useHaptic } from 'vael-ui' // or 'vael-ui/vapor'
@@ -32,9 +32,8 @@ Name | Type | Description
 
 Name | Type | Description
 --- | --- | ---
-`isSupported` | `boolean` | Whether this device plays haptics.
+`isSupported` | `boolean` | Whether the browser offers vibration or the iOS tick. Some desktop browsers report `true` with nothing to feel.
 `selection` | `() => void` | Plays the lightest tick, for a choice changing.
 `impact` | `(weight?: 'light' \| 'medium' \| 'heavy') => void` | Plays a bump, heavier for bigger moments. Default `'medium'`.
 `notification` | `(type: 'success' \| 'warning' \| 'error') => void` | Plays a short pattern for an outcome.
 `vibrate` | `(pattern: number \| number[]) => void` | Plays your own pattern in ms, vibration and pause alternating. iOS plays a tick per pulse.
-

@@ -7,7 +7,7 @@ Install, the two builds, auto-import, Vapor, Nuxt, SSR, hosts and fonts. Read th
 npm install vael-ui vue
 ```
 
-Vue `^3.5.0`. The Vapor build needs Vue `^3.6.0` and `createVaporApp`; Vapor is pre-1.0, so **pin the exact prerelease** `vael-ui@0.5.6` is compiled against (`npm install vue@3.6.0-rc.16 --save-exact`). A floating `rc` tag causes compiler/runtime mismatches, often inside `<Transition>`. In Vapor a component's ref holds only what it exposes, not its element: when you pass your own component to `setTriggerEl`, `triggerEl` or `scrollEl`, give it `defineExpose({ el })`, or pass a ref to an element. Every vael-ui component with a root element exposes `el`.
+Vue `^3.5.0`. The Vapor build needs Vue `^3.6.0` and `createVaporApp`; Vapor is pre-1.0, so **pin the exact prerelease** `vael-ui@0.5.8` is compiled against (`npm install vue@3.6.0-rc.16 --save-exact`). A floating `rc` tag causes compiler/runtime mismatches, often inside `<Transition>`. In Vapor a component's ref holds only what it exposes, not its element: when you pass your own component to `setTriggerEl`, `triggerEl` or `scrollEl`, give it `defineExpose({ el })`, or pass a ref to an element. Every vael-ui component with a root element exposes `el`.
 
 ```vue
 <!-- App.vue -->
@@ -24,7 +24,8 @@ import { Button, Toaster, toast } from 'vael-ui/vapor'
 | --- | --- |
 | Not importing every component | `unplugin-vue-components` + `VaelUiResolver` from `vael-ui/resolver`: [Auto import](./auto-import.md) |
 | Whole app as Vapor | `vue({ features: { vapor: true } })` (`@vitejs/plugin-vue` 6.0.8+); `optionsAPI: false` is safe. vue-tsc types an SFC as Vapor only with the `vapor` attribute, so cast the root: `createVaporApp(App as unknown as VaporComponent)`. With the `vapor` export condition add `"customConditions": ["vapor"]` to tsconfig, and spread `defaultClientConditions` / `defaultServerConditions` in Vite's `resolve.conditions` (alone, `['vapor']` breaks Vite) |
-| Toasts, `v-tooltip`, `openDialog()`, `openPopover()` | Mount `<Toaster />`, `<TooltipHost />`, `<DialogHost />`, `<PopoverHost />` once, **inside** your `ConfigProvider` so what they show takes its theme, motion, messages and size |
+| Toasts, tooltips, `openDialog()`, `openPopover()`, `confirmAction()` | Mount each host once, **inside** your `ConfigProvider` so what it shows takes its theme, motion, messages and size: `<Toaster />` for `toast()`; `<TooltipHost />` for `v-tooltip` and Progress segment `tooltip`; `<DialogHost />` for `openDialog()` and `confirmAction()`; `<PopoverHost />` for `openPopover()` and `confirmAction({ surface: 'popover' })` |
+| Tailwind v4 | `@import 'vael-ui/layers.css'` before `@import 'tailwindcss'`, so utilities beat component CSS: [Styling](./styling-and-layers.md) |
 | Fonts | Components use `font: inherit`: set `font-family` on `body` |
 | Plain Vite SSR | `ssr: { noExternal: ['vael-ui'] }`, inject `ctx.teleports?.body` before `</body>`. `v-animate` entrances are written as CSS on the server and never replay on hydration |
 | Nuxt | `vael-ui/nuxt` in `modules` (registers components and `v-animate`); `vaelUi: { variant: 'vapor' }` for the Vapor build (Nuxt 4.6+, Vue 3.6 pinned). Mount the hosts in `app.vue`, import composables from `'vael-ui'`, register `v-tooltip` in a plugin: `nuxtApp.vueApp.directive('tooltip', vTooltip)` |

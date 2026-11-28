@@ -6,12 +6,24 @@ A primary action fused with a chevron that opens alternate actions in a dropdown
 import { SplitButton } from 'vael-ui' // or 'vael-ui/vapor'
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<span>`: root, takes a plain scoped class, gets your `class`
+  - (no `ui` key) `<Button>`: #default
+  - (no `ui` key) `<Menu>`: #header, #item, #label, #footer
+    - into its `#trigger`
+      - (no `ui` key) `<Button>`
+        - into its `#default`
+          - `chevron` `<svg>`
+
 ## Props
 
 Name | Type | Default | Description
 --- | --- | --- | ---
 `items` | `readonly MenuEntry<T>[]` |  | Dropdown rows, in the same shape as Menu's `items`.
-`variant` | `'primary' \| 'secondary' \| 'outline' \| 'ghost' \| 'link' \| 'text' \| 'danger' \| undefined` | `'primary'` | Visual style of both buttons.
+`variant` | `'primary' \| 'link' \| 'text' \| 'secondary' \| 'outline' \| 'ghost' \| 'danger' \| undefined` | `'primary'` | Visual style of both buttons.
 `size` | `'sm' \| 'md' \| 'lg' \| undefined` | `'md'` | Size of both buttons.
 `unified` | `boolean \| undefined` | `false` | Joins the two buttons into one surface, without the thin line between them.
 `disabled` | `boolean \| undefined` | `false` | Disables both buttons and blocks interaction.
@@ -45,8 +57,8 @@ Name | Type | Description
 
 Name | Type | Description
 --- | --- | ---
-`open-change` | `[value: boolean, details: PopoverOpenChangeDetails]` | Fires before the menu closes; `details` has the `reason` and a `cancel()` that keeps it open.
 `select` | `[item: T]` | Fires when a dropdown item is chosen.
+`open-change` | `[value: boolean, details: PopoverOpenChangeDetails]` | Fires before the menu closes; `details` has the `reason` and a `cancel()` that keeps it open.
 `update:open` | `[value: boolean]` | Fires when `open` changes (`v-model:open`).
 
 ## Exposed

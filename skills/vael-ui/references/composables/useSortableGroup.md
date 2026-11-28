@@ -21,4 +21,3 @@ Name | Type | Description
 Name | Type | Description
 --- | --- | ---
 `join(options)` | `UseSortableReturn` | Adds a list to the group: `useSortable()` with `group` and `groupId` already set, so each column is one call. Without a `groupId`, it assigns one; pass your own so `onTransfer` knows which array to update.
-

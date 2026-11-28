@@ -6,6 +6,35 @@ A searchable dropdown that also accepts free text, so autocomplete and tagging a
 import { Combobox } from 'vael-ui' // or 'vael-ui/vapor'
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<div>`: root, takes a plain scoped class, gets your `class`
+  - `start` `<span>`: #start
+    - (no `ui` key) `<span>` `.ui-combobox-chips`
+      - (no `ui` key) `<Chip>`
+  - `input` `<input>`
+  - (no `ui` key) `<span>` `.ui-input-display`
+    - (no `ui` key) `<span>` `.ui-input-display-track`: #display
+  - `clear` `<button>`
+  - `end` `<span>`: #end
+    - `clear` `<button>`
+    - `chevron` `<button>`
+- `positioner` `<div>`: teleported to `body`, takes a plain scoped class
+  - `panel` `<div>`: takes a plain scoped class, gets your `class`, #group-label
+    - `header` `<div>`: takes a plain scoped class, #header
+    - `list` `<div>`: takes a plain scoped class
+      - `empty` `<div>`: takes a plain scoped class, #empty
+      - `group` `<div>` `.ui-select-run`: takes a plain scoped class
+        - `groupLabel` `<div>`: takes a plain scoped class
+        - `option` `<div>`: takes a plain scoped class
+    - into its `#item`: #create
+      - `createIcon` `<svg>`: takes a plain scoped class
+    - `footer` `<div>`: takes a plain scoped class, #footer
+- (no `ui` key) `<input type="hidden">`: only when `!multiple`
+- (no `ui` key) `<input>` `.ui-required-input`
+
 ## Props
 
 Name | Type | Default | Description
@@ -17,6 +46,7 @@ Name | Type | Default | Description
 `disabled` | `boolean \| undefined` | `false` | Disables the input and blocks interaction.
 `invalid` | `boolean \| undefined` | `false` | Marks the field invalid. ORed with the nearest Field's `error` state.
 `size` | `"sm" \| "md" \| "lg" \| undefined` | `'md'` | Input size.
+`variant` | `"outline" \| "ghost" \| "plain" \| undefined` | `'outline'` | `'ghost'` drops the field's border and background, like Input's, for a field inline in a row or toolbar. `'plain'` drops the whole frame, for a field inside your own frame.
 `loading` | `boolean \| undefined` | `false` | Shows a spinner in place of an empty list, or below the rows while more load.
 `clearable` | `boolean \| undefined` | `false` | Shows a clear button once there's a selection or typed text; clearing empties both.
 `virtualize` | `boolean \| SelectVirtualizeConfig \| undefined` |  | `true`/`false` forces virtualization on/off; an object also tunes `itemSize`/`overscan`. Unset, it auto-virtualizes past 100 items.
@@ -64,8 +94,8 @@ Name | Type | Description
 
 Name | Type | Description
 --- | --- | ---
-`open-change` | `[value: boolean, details: PopoverOpenChangeDetails]` | Fires before the panel closes; `details.cancel()` keeps it open.
 `select` | `[item: T]` | Fires when you pick an item, including a pick that deselects it in `multiple` mode.
+`open-change` | `[value: boolean, details: PopoverOpenChangeDetails]` | Fires before the panel closes; `details.cancel()` keeps it open.
 `change` | `[value: string \| number \| (string \| number)[] \| null]` | Fires when you change the value, including custom values, chip removal and clear.
 `reach-end` | `[]` | Fires when the list's last rows render, for loading more. Re-arms when the item count changes.
 `create` | `[query: string, details: ComboboxCreateDetails]` | Fires before the typed text commits as a custom value. Call `details.cancel()` to veto it, for validation or an async create that sets the model itself.

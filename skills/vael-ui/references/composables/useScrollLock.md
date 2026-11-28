@@ -18,4 +18,3 @@ Name | Type | Description
 Name | Type | Description
 --- | --- | ---
 `locked` | `WritableComputedRef<boolean>` | Locks while `true`. The composable returns this ref itself: `const locked = useScrollLock()`. The lock also releases when the calling scope ends, such as on unmount.
-

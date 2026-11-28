@@ -6,12 +6,25 @@ A single-line text field with sizes, states, and slots for icons or hints.
 import { Input } from 'vael-ui' // or 'vael-ui/vapor'
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<div>`: root, takes a plain scoped class, gets your `class`
+  - `start` `<span>`: #start
+  - `input` `<input>`
+  - (no `ui` key) `<span>` `.ui-input-display`
+    - (no `ui` key) `<span>` `.ui-input-display-track`: #display
+  - `clear` `<button>`
+  - `end` `<span>`: #end
+
 ## Props
 
 Name | Type | Default | Description
 --- | --- | --- | ---
 `type` | `string \| undefined` | `'text'` | Native input `type`.
 `size` | `"sm" \| "md" \| "lg" \| undefined` | `'md'` | Control size.
+`variant` | `"outline" \| "ghost" \| "plain" \| undefined` | `'outline'` | `'ghost'` drops the frame's border and background, for an input inline in a row or toolbar; hover fills it and focus brings the border back. `'plain'` drops the whole frame (border, background, padding, hover and focus ring), for an input inside your own frame; keyboard focus still rings the input itself.
 `disabled` | `boolean \| undefined` | `false` | Disables the input and blocks interaction. A disabled parent Field also disables it.
 `readonly` | `boolean \| undefined` | `false` | Makes the value read-only while keeping it focusable and selectable.
 `invalid` | `boolean \| undefined` | `false` | Standalone override; ORed with the nearest Field's `error` state.

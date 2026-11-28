@@ -6,11 +6,30 @@ A password field with a reveal toggle and a requirements hint.
 import { PasswordInput } from 'vael-ui' // or 'vael-ui/vapor'
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<div>`: root, takes a plain scoped class, gets your `class`
+  - (no `ui` key) `<Input>`: #display
+    - into its `#end`: #end
+      - `toggle` `<button>`
+  - `hint` `<div>`: #hint
+    - `hintList` `<ul>`
+      - `hintItem` `<li>`
+        - `hintIcon` `<span>`
+- (no `ui` key) `<Popover>`
+  - into its `#default`: #hint
+    - `hintList` `<ul>`
+      - `hintItem` `<li>`
+        - `hintIcon` `<span>`
+
 ## Props
 
 Name | Type | Default | Description
 --- | --- | --- | ---
 `size` | `"sm" \| "md" \| "lg" \| undefined` | `'md'` | Control size.
+`variant` | `"outline" \| "ghost" \| "plain" \| undefined` | `'outline'` | `'ghost'` drops the field's border and background, like Input's, for a field inline in a row or toolbar. `'plain'` drops the whole frame, for a field inside your own frame.
 `disabled` | `boolean \| undefined` | `false` | Disables the input and reveal toggle. A disabled parent Field also disables it.
 `readonly` | `boolean \| undefined` | `false` | Makes the value read-only while keeping it focusable and selectable.
 `invalid` | `boolean \| undefined` | `false` | Standalone override; ORed with the nearest Field's `error` state.

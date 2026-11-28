@@ -6,6 +6,13 @@ A scroll box with slim, themed scrollbars and faded edges, in one or both direct
 import { ScrollArea } from 'vael-ui' // or 'vael-ui/vapor'
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<div>`: root, takes a plain scoped class
+  - `viewport` `<div>`: #default
+
 ## Props
 
 Name | Type | Default | Description

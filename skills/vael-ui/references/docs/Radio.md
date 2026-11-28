@@ -6,6 +6,19 @@ One option in a mutually-exclusive set, always used inside a RadioGroup.
 import { Radio } from 'vael-ui' // or 'vael-ui/vapor'
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<label>`: root, takes a plain scoped class, gets your `class`
+  - `frame` `<span>`
+    - (no `ui` key) `<input type="radio">` `.ui-radio-input`
+    - `control` `<span>`
+      - `dot` `<span>`
+  - `text` `<span>`
+    - `label` `<span>`: #default
+    - `description` `<span>`
+
 ## Props
 
 Name | Type | Default | Description
@@ -15,7 +28,7 @@ Name | Type | Default | Description
 `disabled` | `boolean \| undefined` |  | Disables this radio. The parent RadioGroup's `disabled` also disables it.
 `description` | `string \| undefined` |  | Secondary line under the label.
 `motion` | `RadioMotion \| undefined` | `true` | How it moves: its appearance (`{ initial: { control: { opacity: 0, scale: 0.8 } } }`) and its states, like `checked` or `invalid` (`{ states: { checked: { control: { scale: '1.1' } } } }`). `false` turns its own animation off, built-in transitions too; animate the exposed `controlEl`/`dotEl` yourself.
-`ui` | `Partial<{ root: UiPartValue; control: UiPartValue; label: UiPartValue; description: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
+`ui` | `Partial<{ root: UiPartValue; frame: UiPartValue; control: UiPartValue; dot: UiPartValue; text: UiPartValue; label: UiPartValue; description: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
 
 ## Slots
 

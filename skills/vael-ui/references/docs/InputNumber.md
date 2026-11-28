@@ -6,6 +6,23 @@ A numeric field with increment/decrement controls and format-aware parsing.
 import { InputNumber } from 'vael-ui' // or 'vael-ui/vapor'
 ```
 
+## Parts
+
+It renders a `<Input>` and passes `ui` on to it. Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<div>`: root, takes a plain scoped class, gets your `class`
+  - `start` `<span>`: #start
+    - `decrement` `<button>`
+  - `input` `<input>`
+  - (no `ui` key) `<span>` `.ui-input-display`
+    - (no `ui` key) `<span>` `.ui-input-display-track`: #display
+  - `clear` `<button>`
+  - `end` `<span>`: #end
+    - (no `ui` key) `<span>` `.ui-input-number-steppers`
+      - `increment` `<button>`
+      - `decrement` `<button>`
+    - `increment` `<button>`
+
 ## Props
 
 Name | Type | Default | Description
@@ -25,6 +42,7 @@ Name | Type | Default | Description
 `stepperPosition` | `"split" \| "end" \| undefined` | `'end'` | `'end'` stacks a +/- column after the value; `'split'` puts one full-height button on each side.
 `allowEmpty` | `boolean \| undefined` | `true` | When `false`, blurring an empty field sets the value to `min ?? 0` instead of `null`.
 `size` | `"sm" \| "md" \| "lg" \| undefined` | `'md'` | Control size.
+`variant` | `"outline" \| "ghost" \| "plain" \| undefined` | `'outline'` | `'ghost'` drops the field's border and background, like Input's, for a field inline in a row or toolbar. `'plain'` drops the whole frame, for a field inside your own frame.
 `disabled` | `boolean \| undefined` | `false` | Disables the input and blocks interaction. A disabled parent Field also disables it.
 `readonly` | `boolean \| undefined` | `false` | Makes the value read-only while keeping it focusable and selectable.
 `invalid` | `boolean \| undefined` | `false` | Standalone override; ORed with the nearest Field's `error` state.

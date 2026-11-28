@@ -10,13 +10,36 @@ import { DataTable } from 'vael-ui' // or 'vael-ui/vapor'
 
 For more than a few hundred rows, turn on `virtualize` (it needs `scrollHeight`). It keeps sorting, selection and scrolling fast. Row move animation turns off on its own above 150 rows. While `loading` is on, screen readers hear the `uiKit.dataTable.loading` message.
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<div>`: root, takes a plain scoped class, gets your `class`, #columns
+  - `toolbar` `<div>`: #toolbar
+  - (no `ui` key) `<div>` `.ui-datatable-scroll-x`
+    - (no `ui` key) `<div>` `.ui-datatable-head-scroll`
+      - `table` `<table>`
+        - `thead` `<DataTableHead>`
+    - (no `ui` key) `<div>` `.ui-datatable-scroll-y`
+      - `table` `<table>`: #loading, #empty
+        - `tbody` `<tbody>`
+          - `tr` `<tr>`
+            - `td` `<td>`
+          - `tr` `<tr>`
+            - `td` `<td>`
+              - `expansionRow` `<div>`
+                - `expansionContent` `<div>`: #expansion
+          - `tr` `<tr>`
+            - `td` `<td>`
+  - `footer` `<div>`: #footer
+
 ## Props
 
 Name | Type | Default | Description
 --- | --- | --- | ---
 `data` | `T[]` |  | Row objects. Each `<Column>` reads its content from them by `field`.
 `rowKey` | `keyof T \| ((row: T) => string \| number)` |  | Stable row identity: a key on `T`, or a function for composite or derived keys.
-`loading` | `boolean \| undefined` | `false` | Shows the `#loading` slot instead of the rows or empty state.
+`loading` | `boolean \| undefined` | `false` | Rows are loading. With none to show yet, the table draws placeholder rows, a bar in each column, as many as a page (`rows`) or the `scrollHeight` holds, else 5; `#loading` replaces them. Rows already shown stay, dimmed, while more load, and the table is marked busy.
 `selectable` | `boolean \| undefined` | `false` | Adds a leading checkbox or radio column that tracks the selection.
 `selectionMode` | `"checkbox" \| "row" \| undefined` | `'checkbox'` | `'checkbox'` adds a selection column. `'row'` selects on row click, with arrow-key navigation.
 `single` | `boolean \| undefined` | `false` | Limits selection to one row, with Radio buttons in `'checkbox'` mode.
@@ -42,7 +65,7 @@ Name | Type | Default | Description
 `touchDragDelay` | `number \| undefined` | `150` | Ms a touch must hold a header before a column drag starts, so taps still sort.
 `ui` | `Partial<{ root: UiPartValue; toolbar: UiPartValue; table: UiPartValue; thead: UiPartValue; th: UiPartValue; sortButton: UiPartValue; sortChevron: UiPartValue; grip: UiPartValue; resizeHandle: UiPartValue; tbody: UiPartValue; tr: UiPartValue; td: UiPartValue; expansionRow: UiPartValue; expansionContent: UiPartValue; expandChevron: UiPartValue; footer: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
 `page` | `number \| undefined` | `1` | Current page, 1-based. Only used when `rows` is set; DataTable clamps it to the page count.
-`sort` | `{ field: keyof T \| null; dir: "asc" \| "desc" \| null; } \| undefined` | `{ field: null, dir: null }` | Current sort field and direction.
+`sort` | `{ field: keyof T \| null; dir: "desc" \| "asc" \| null; } \| undefined` | `{ field: null, dir: null }` | Current sort field and direction.
 `columnOrder` | `(keyof T)[] \| undefined` | `[]` | Column `field`s in display order. When empty, columns follow their `<Column>` order in the template.
 
 ## Slots
@@ -51,7 +74,7 @@ Name | Type | Description
 --- | --- | ---
 `columns` | `{ Column: TypedColumn; columnData: T[]; }` | Declares `<Column>` children. `columnData` is the table's `:data`, passed back for type inference.
 `toolbar` | `{ selected: Set<string \| number>; count: number; }` | Toolbar content (search, bulk actions, …).
-`loading` | `any` | Replaces the row area while `loading` is true.
+`loading` | `any` | Replaces the placeholder rows while `loading` is true and there are no rows yet.
 `empty` | `any` | Replaces the row area when `data` is empty and not loading.
 `footer` | `{ data: T[]; page: number; pageCount: number; total: number; }` | Footer content (pagination, …). `data` is sorted, not paginated; the slot always receives `page` and `pageCount`.
 `expansion` | `{ row: T; }` | Full-width row beneath an expanded row. In stacked mode, it always renders, with no toggle.
@@ -67,7 +90,7 @@ Name | Type | Description
 `column-reorder` | `[order: (keyof T)[]]` | Fires when a column drag commits, with the new `field` order.
 `drop-error` | `[error: unknown, details: SortableDropDetails]` | Fires when `beforeDrop` throws or rejects during a column reorder, after DataTable reverts the move.
 `update:page` | `[value: number]` | Fires when `page` changes (`v-model:page`).
-`update:sort` | `[value: { field: keyof T \| null; dir: "asc" \| "desc" \| null; }]` | Fires when `sort` changes (`v-model:sort`).
+`update:sort` | `[value: { field: keyof T \| null; dir: "desc" \| "asc" \| null; }]` | Fires when `sort` changes (`v-model:sort`).
 `update:columnOrder` | `[value: (keyof T)[]]` | Fires when `columnOrder` changes (`v-model:columnOrder`).
 
 ## Exposed
@@ -100,6 +123,7 @@ Name | Type | Default | Description
 `fill` | `boolean \| undefined` | `false` | Takes the room the other columns leave, and no more: a long value (an email that doesn't wrap) ends in an ellipsis instead of widening the table past its container.
 `resizable` | `boolean \| undefined` |  | Unset, inherits DataTable's `resizableColumns`; `true` or `false` overrides it for this column.
 `reorderable` | `boolean \| undefined` |  | Unset, inherits DataTable's `reorderableColumns`; `false` pins this column in place.
+`expander` | `boolean \| undefined` |  | Puts the row's expand toggle at the start of this column's cells, under this column's header, in place of a column of its own. Needs DataTable's `#expansion` slot.
 `data` | `T[] \| undefined` |  | Type-inference anchor only. Bind it (`<Column :data="items">`) so other props infer against `T`.
 
 ### Slots

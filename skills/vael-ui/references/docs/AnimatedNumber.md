@@ -12,6 +12,12 @@ import { AnimatedNumber } from 'vael-ui' // or 'vael-ui/vapor'
 
 Only changed digits roll; a digit that appears or disappears fades while the number makes room. Screen readers get the formatted text, not the reels. Right-to-left locales keep the browser's own order. Tune the roll with `--ui-duration-number` (500ms) and `--ui-ease-number`; `ConfigProvider`'s `motion="false"` zeroes it too.
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<span>`: root, takes a plain scoped class, gets your `class`
+
 ## Props
 
 Name | Type | Default | Description

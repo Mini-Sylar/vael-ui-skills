@@ -6,11 +6,20 @@ A placeholder shape that mimics real content while it is still loading.
 import { Skeleton } from 'vael-ui' // or 'vael-ui/vapor'
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<div>`: root, takes a plain scoped class, gets your `class`
+  - (no `ui` key) `<div>` `.ui-skeleton-group-content`: #default
+  - (no `ui` key) `<div>` `.ui-skeleton-bones`
+    - `bone` `<span>`
+
 ## Props
 
 Name | Type | Default | Description
 --- | --- | --- | ---
-`variant` | `"text" \| "rect" \| "circle" \| undefined` | `'text'` | `'text'`: a `1em`-tall rounded line. `'circle'`: round, with `aspect-ratio: 1`. `'rect'`: `--ui-radius` corners; content or `ui.root` sets its size.
+`variant` | `"circle" \| "rect" \| "text" \| undefined` | `'text'` | `'text'`: a `1em`-tall rounded line. `'circle'`: round, with `aspect-ratio: 1`. `'rect'`: `--ui-radius` corners; content or `ui.root` sets its size.
 `loading` | `boolean \| undefined` |  | Wraps your content and draws it as bones of itself while `true`: each line of text a bar, images, icons, avatars, buttons and fields blocks of their own shape, the rest (a card's border and background) as it is. `false` brings the content in. Unset, it's one shape (`variant`), as before.
 `animated` | `boolean \| undefined` | `true` | Shows the shimmer animation.
 `motion` | `SkeletonMotion \| undefined` |  | How it moves: its appearance (`{ initial: { root: { opacity: 0 } } }`). `false` turns its appearance and the pulse off.

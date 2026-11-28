@@ -28,4 +28,5 @@ Name | Type | Description
 Name | Type | Description
 --- | --- | ---
 `style` | `Ref<Record<string, string \| undefined>>` | The position and size in px, to bind on the indicator element, with `opacity: 0` while nothing is hovered or focused. The highlighted row also gets `data-indicated`.
-
+`update` | `() => void` | Measures again before the next paint, for a layout change it can’t see.
+`placed` | `Readonly<Ref<boolean>>` | Becomes `true` once the indicator has been placed on a row.

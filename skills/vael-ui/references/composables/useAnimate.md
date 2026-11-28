@@ -3,7 +3,7 @@
 Plays motion from your code, for something an event starts: a wrong code shaking, an item flying to the cart, a success card building in. `animate(target, values, options)` takes the same values and timing as `v-animate`, and follows the app's spring, `motion: false` and reduced motion. The end stays as the element's own style. Pass a list of steps and it plays them one after another as one sequence. To play motion as elements come in, use `v-animate` with `after` and `stagger` in the template.
 
 ```ts
-import { animate, useAnimate } from 'vael-ui/motion' // either build
+import { useAnimate, animate } from 'vael-ui/motion' // either build
 ```
 
 ## Which one?
@@ -33,8 +33,14 @@ async function sent() {
     ['.title', { opacity: [0, 1], y: [6, 0] }, { at: '-0.15' }],
   ])
 }
+```
 
-// Outside a component, say in shake.ts: plain animate, given the element itself.
+## Outside a component
+
+A shared helper that other code calls with an element uses plain `animate`, given the element itself.
+
+```ts
+// shake.ts
 import { animate } from 'vael-ui/motion'
 
 export function shake(el: Element) {
@@ -51,9 +57,10 @@ Name | Type | Description
 `values` | `MotionValues` | Where it moves to: `x`, `y`, `scale`, `rotate`, `opacity`, `pathLength`, any CSS property. An array is keyframes, from the first to the last. From wherever it is when there is no first.
 `options.spring / duration / easing` | `SpringName \| Spring / number / string` | Its timing: a spring by name or numbers, or a `duration` in ms and an `easing`. Unset, the app's spring.
 `options.delay` | `number` | Seconds before it starts.
-`options.stagger` | `boolean \| number \| 'end' \| 'center' \| 'edges' \| 'random'` | With several elements, one after another: `true`, seconds between each, or an order.
+`options.stagger` | `boolean \| number \| 'end' \| 'center' \| 'edges' \| 'random' \| ((index, count) => number)` | With several elements, one after another: `true`, seconds between each, an order, or a function giving each its start in seconds.
 `options.times / repeat / repeatType / repeatDelay` | `number[] / number / 'loop' \| 'reverse' \| 'mirror' / number` | Keyframes: where each falls (0 to 1), how many more times they play (`Infinity` loops), how they repeat and the seconds held between runs.
-`steps` | `SequenceStep[]` | Instead of a target: a sequence, each step `[target, values, options]`. A step takes the options above plus `at` and `name`.
+`options.onRepeat` | `(count: number) => void` | Keyframes, repeating: runs as each repeat starts, with how many it has done.
+`steps, { delay? }` | `SequenceStep[], { delay?: number }` | Instead of a target: a sequence, each step `[target, values, options]`. A step takes the options above plus `at` and `name`. The second argument holds the whole sequence `delay` seconds.
 `step options.at` | `SequenceAt` | Where the step starts. Unset: when the step before ends. `'+0.2'` / `'-0.15'`: seconds after or before that. `'50%'`: halfway through the step before. `1.2`: seconds from the start. `'card'`: with the step named `card`; `'card:60%'`: 60% of the way through it. TypeScript suggests the names your steps declare.
 `step options.name` | `string` | A name for the step, for a later step's `at`.
 
@@ -64,4 +71,3 @@ Name | Type | Description
 `controls` | `AnimationControls` | Await it for the end (never for an endless loop), or steer it: `pause()`, `play()`, `reverse()`, `finish()`, `stop()`, and `time` (ms) and `speed` to read or set. A sequence is steered as one.
 `scope` | `ShallowRef<Element \| null>` | `useAnimate` only: the scope element, the one you passed or one to bind.
 `animate` | `typeof animate` | `useAnimate` only: `animate`, scoped to the element and stopped on unmount.
-

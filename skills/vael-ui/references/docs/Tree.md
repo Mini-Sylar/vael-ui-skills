@@ -10,6 +10,34 @@ import { Tree } from 'vael-ui' // or 'vael-ui/vapor'
 
 Rows update from reactive state, so a custom `#node` slot should read reactive values (props, refs, computeds), not plain variables captured from the parent.
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- (no `ui` key) `<div>` `.ui-tree-root`: root, takes a plain scoped class, gets your `class`
+  - `filter` `<div>`
+    - (no `ui` key) `<Input>`
+      - into its `#start`
+        - `filterIcon` `<svg>`
+  - `list` `<div>`
+    - `empty` `<div>`: #empty
+    - (no `ui` key) `<div>` `.ui-tree-rows`
+      - `branch` `<div>`
+        - `node` `<div>`: #node
+          - `chevron` `<span>`: only when `scope.node.children && scope.node.children.length > 0`
+          - (no `ui` key) `<Checkbox>`
+          - `label` `<span>`: #label
+        - `group` `<div>`: #node
+
+## CSS variables
+
+Set them on the component (its `class` or `ui.root`) or any element around it.
+
+Variable | Default | Description
+--- | --- | ---
+`--ui-tree-row-height` | `2.0625rem` |
+`--ui-tree-selected-bg` | `color-mix(in srgb, var(--ui-primary) 8%, transparent)` | Set `--ui-tree-selected-bg` here or on `list` to recolour the selected row's tint.
+
 ## Props
 
 Name | Type | Default | Description
@@ -34,7 +62,7 @@ Name | Type | Default | Description
 `stickyScroll` | `boolean \| undefined` | `false` | Pins each expanded ancestor row to the top of the list while its children scroll past, VS Code-style.
 `scrollFade` | `boolean \| undefined` | `true` | Fades the list's top and bottom edges while there are more rows past them. With `stickyScroll`, only the bottom fades, so pinned rows stay solid.
 `id` | `string \| undefined` |  | Id for the `role="tree"` list element. Auto-generated when omitted.
-`ui` | `Partial<{ list: UiPartValue; node: UiPartValue; filter: UiPartValue; empty: UiPartValue; chevron: UiPartValue; label: UiPartValue; filterIcon: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
+`ui` | `Partial<{ list: UiPartValue; node: UiPartValue; branch: UiPartValue; group: UiPartValue; filter: UiPartValue; empty: UiPartValue; chevron: UiPartValue; label: UiPartValue; filterIcon: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
 `modelValue` | `string \| number \| (string \| number)[] \| null \| undefined` | `null` | Selected value: one value in `'single'` mode, an array in `'multiple'`, leaf values in `'checkbox'`.
 `query` | `string \| undefined` | `''` | Filter box text.
 `node` | `T \| T[] \| null \| undefined` | `null` | Selected node object(s), resolved from `v-model` against `items`. Read-only in effect: the value model overwrites any writes.
@@ -44,6 +72,7 @@ Name | Type | Default | Description
 Name | Type | Description
 --- | --- | ---
 `node` | `{ node: T; depth: number; expanded: boolean; checked: boolean; indeterminate: boolean; disabled: boolean; toggleExpand: () => void; toggleSelect: () => void; findNode: (value: string \| number) => T \| undefined; findParent: (value: string \| number) => T \| null; removeNode: (value: string \| number) => boolean; }` | Row content inside the `role="treeitem"` wrapper. `findNode`/`findParent`/`removeNode` are `findTreeNode`/`findTreeParent`/`removeTreeNode` bound to this tree's `items`. Read reactive state here; plain variables won't update the rows.
+`label` | `{ node: T; depth: number; expanded: boolean; checked: boolean; }` | Replaces a row's text only; its chevron, checkbox, indent and check mark stay.
 `empty` | `any` | Replaces the empty-state row shown when no rows are visible.
 
 ## Events

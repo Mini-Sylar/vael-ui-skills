@@ -51,11 +51,11 @@ const { rootStyle, onDialPointerdown, onDialKeydown } = useDial(zoom, {
 
 Name | Type | Description
 --- | --- | ---
-`model` | `Ref<number>` | The value. Changes by `step` for every `degreesPerStep` of rotation, and on key presses.
-`dialEl` | `Ref<HTMLElement \| null>` | The round element. Pointer angles are measured around its centre.
-`min / max` | `MaybeRefOrGetter<number \| undefined>` | Unset by default, so the value is unbounded. Each side clamps on its own.
-`step` | `MaybeRefOrGetter<number>` | Default `1`.
-`degreesPerStep` | `MaybeRefOrGetter<number \| undefined>` | Default `DIAL_DEFAULT_DEGREES_PER_STEP` (15). Lower turns faster.
+`model` | `Ref<number>` | The value. It changes by `step` for every `degreesPerStep` of rotation, and on key presses.
+`dialEl` | `Ref<HTMLElement \| null>` | The round element. Pointer angles are measured around its center.
+`min / max` | `MaybeRefOrGetter<number \| undefined>` | The bounds. Each side clamps on its own. Unset by default, so the value is unbounded.
+`step` | `MaybeRefOrGetter<number>` | The change per notch. Default `1`.
+`degreesPerStep` | `MaybeRefOrGetter<number \| undefined>` | The rotation per step. Lower turns faster. Default `DIAL_DEFAULT_DEGREES_PER_STEP` (15).
 `disabled` | `MaybeRefOrGetter<boolean>` | Ignores pointer and keyboard input.
 `onCommit` | `() => void` | Fires once per settled interaction: on release, or after each key press. `<Dial>` re-emits it as `change`.
 
@@ -63,8 +63,8 @@ Name | Type | Description
 
 Name | Type | Description
 --- | --- | ---
-`isDragging` | `Ref<boolean>` | True from pointer down to release.
-`rootStyle` | `ComputedRef<Record<string, string>>` | Bind on your root: `--ui-dial-rotation`, the dial's own rotation in degrees, which keeps counting past 360°, and `--ui-dial-fraction` (0 to 1) when both bounds are set.
-`fraction` | `ComputedRef<number \| undefined>` | Progress from 0 to 1, or `undefined` when the range is open on either side.
-`onDialPointerdown` | `(event: PointerEvent) => void` | Bind on the dial. It tracks the drag on the window until release.
-`onDialKeydown` | `(event: KeyboardEvent) => void` | Bind on the focusable element.
+`isDragging` | `Ref<boolean>` | `true` from pointer down to release.
+`rootStyle` | `ComputedRef<Record<string, string>>` | Bind it on your root: `--ui-dial-rotation`, the dial's own rotation in degrees, which keeps counting past 360°, and `--ui-dial-fraction` (0 to 1) when both bounds are set.
+`fraction` | `ComputedRef<number \| undefined>` | The progress from 0 to 1, or `undefined` when the range is open on either side.
+`onDialPointerdown` | `(event: PointerEvent) => void` | Bind it on the dial. It tracks the drag on the window until release.
+`onDialKeydown` | `(event: KeyboardEvent) => void` | Bind it on the focusable element.

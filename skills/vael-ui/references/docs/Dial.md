@@ -10,6 +10,20 @@ import { Dial } from 'vael-ui' // or 'vael-ui/vapor'
 
 `aria-label`, `aria-labelledby` and `aria-describedby` go on the focusable `role="slider"` dial, not the wrapper; a surrounding `Field` label works too.
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<div>`: root, takes a plain scoped class, gets your `class`
+  - `dial` `<div>`
+    - (no `ui` key) `<svg>` `.ui-dial-arc`
+      - `track` `<circle>`
+      - `fill` `<circle>`
+    - (no `ui` key) `<svg>` `.ui-dial-ticks-svg`
+      - `ticks` `<g>`
+    - `face` `<span>`
+  - (no `ui` key) `<input type="hidden">`
+
 ## Props
 
 Name | Type | Default | Description

@@ -10,7 +10,7 @@ import { useDragSelect } from 'vael-ui' // or 'vael-ui/vapor'
 
 Name | Type | Description
 --- | --- | ---
-`options.el` | `MaybeRefOrGetter<HTMLElement \| null>` | The box you drag in. Its children are the items; a child with `pointer-events: none`, such as the band, isn't one.
+`options.el` | `Ref<HTMLElement \| null>` | The box you drag in. Its children are the items; a child with `pointer-events: none`, such as the band, isn't one.
 `options.disabled` | `MaybeRefOrGetter<boolean>` | Ignores the pointer.
 `options.items` | `MaybeRefOrGetter<string>` | A CSS selector for the items at any depth in the box, for example the cards in a board's columns. Pressing an item doesn't start a band, and an item scrolled out of view in its column isn't selected. Default: the box's children.
 `options.spring` | `MaybeRefOrGetter<boolean \| Spring \| SpringName>` | `true` lets the band's moving corner trail the pointer on a spring, so it stretches and catches up: the ConfigProvider's `spring`, else the default every component uses. A name or `{ damping, response }` sets your own, and a bouncy one overshoots a little. What is selected follows the band you see. Default: the corner stays under the pointer. Reduced motion and `motion: false` keep it there.
@@ -24,4 +24,3 @@ Name | Type | Description
 `isDragging` | `Ref<boolean>` | Whether a band is showing: from the first move until it has caught up after you let go.
 `selected` | `Ref<number[]>` | The selected items, by position among the box's children, or among the `items` matches in document order. Set it to select from code.
 `clear()` | `() => void` | Selects nothing.
-

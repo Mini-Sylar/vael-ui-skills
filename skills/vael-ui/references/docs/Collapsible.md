@@ -6,6 +6,15 @@ A single show/hide section for content that is optional or secondary.
 import { Collapsible } from 'vael-ui' // or 'vael-ui/vapor'
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<div>`: root, takes a plain scoped class, gets your `class`
+  - `trigger` `<span>`: #trigger
+  - `panel` `<div>`
+    - `body` `<div>`: #default
+
 ## Props
 
 Name | Type | Default | Description

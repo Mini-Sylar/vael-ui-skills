@@ -6,6 +6,14 @@ A removable, compact token for selected filters, tags, or multi-select values.
 import { Chip } from 'vael-ui' // or 'vael-ui/vapor'
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<span>`: root, takes a plain scoped class, gets your `class`
+  - `label` `<span>`: #default
+  - `remove` `<button>`
+
 ## Props
 
 Name | Type | Default | Description

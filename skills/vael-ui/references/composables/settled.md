@@ -15,7 +15,7 @@ import { render } from 'vitest-browser-vue'
 import App from './App.vue'
 
 test('the dialog opens', async () => {
-  const screen = render(App)
+  const screen = await render(App)
   await screen.getByRole('button', { name: 'Open' }).click()
   await settled()
   await expect.element(screen.getByRole('dialog')).toBeVisible()
@@ -33,4 +33,3 @@ Name | Type | Description
 Name | Type | Description
 --- | --- | ---
 `promise` | `Promise<void>` | Resolves once those animations have finished.
-

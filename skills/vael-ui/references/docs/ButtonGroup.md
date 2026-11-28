@@ -6,11 +6,18 @@ Joins Buttons into one segmented control. With a `v-model` and a `value` on each
 import { ButtonGroup } from 'vael-ui' // or 'vael-ui/vapor'
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<div>`: root, takes a plain scoped class, gets your `class`, #default
+
 ## Props
 
 Name | Type | Default | Description
 --- | --- | --- | ---
 `orientation` | `"horizontal" \| "vertical" \| undefined` | `'horizontal'` | Whether the buttons sit in a row or a column.
+`attached` | `boolean \| undefined` | `true` | Joins the buttons into one segmented control. `false` keeps them apart with a gap, for a row of pills or chips; the group, `v-model` and toggling stay the same.
 `ariaLabel` | `string \| undefined` |  | Accessible name for the group.
 `multiple` | `boolean \| undefined` | `false` | With `v-model`: several buttons can be on at once, and the model is an array of their `value`s. Otherwise one at a time.
 `allowEmpty` | `boolean \| undefined` | `true` | With `v-model`, one at a time: clicking the button that's on turns it off. Set `false` for a choice that always has one (text alignment).

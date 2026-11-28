@@ -6,11 +6,20 @@ A floating panel anchored to a trigger element, for menus, forms, or extra detai
 import { Popover } from 'vael-ui' // or 'vael-ui/vapor'
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- (no `ui` key) `<span>` `.ui-popover-trigger`: root, takes a plain scoped class, #trigger
+- `positioner` `<div>`: teleported to `body`, takes a plain scoped class
+  - `panel` `<div>`: takes a plain scoped class, gets your `class`
+    - `body` `<div>`: takes a plain scoped class, #default
+
 ## Props
 
 Name | Type | Default | Description
 --- | --- | --- | ---
-`ui` | `Partial<{ positioner: UiPartValue; panel: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
+`ui` | `Partial<{ positioner: UiPartValue; panel: UiPartValue; body: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
 `triggerEl` | `TriggerRef` |  | External trigger ref: a raw element or a component that exposes `el`. Use `#trigger` if the trigger can live here.
 `side` | `'top' \| 'right' \| 'bottom' \| 'left' \| undefined` | `'bottom'` | Which side of the trigger the panel opens on.
 `align` | `'start' \| 'end' \| 'center' \| undefined` | `'center'` | How the panel aligns against the trigger along that side.
@@ -25,6 +34,9 @@ Name | Type | Default | Description
 `panelWidth` | `PanelWidth \| undefined` |  | The panel's width: `'trigger'` for at least its trigger's width, or a width in px or any CSS length (`'20rem'`). Unset, it fits its content.
 `container` | `DOMTarget \| undefined` |  | Scopes the popover to an element. It teleports there instead of `body`, and its Escape handling stays within it. Omit it for a page-level popover.
 `openOnTriggerClick` | `boolean \| undefined` | `false` | Clicking the `#trigger` slot toggles `open`, and the popover finds the trigger element itself (no `setTriggerEl` needed). Otherwise you drive `open` yourself.
+`openOnTriggerHover` | `boolean \| undefined` | `false` | Pointing at the `#trigger` slot opens it after `openDelay`, and keyboard focus on it opens it at once: a hover card. It stays while the pointer is on the trigger or the panel, and closes `closeDelay` after it leaves both. Touch doesn't hover: pair it with your own tap.
+`openDelay` | `number \| undefined` | `500` | With `openOnTriggerHover`: ms the pointer rests on the trigger before it opens.
+`closeDelay` | `number \| undefined` | `300` | With `openOnTriggerHover`: ms after the pointer leaves the trigger and panel before it closes, so it can cross the gap between them.
 `motion` | `PopoverMotion<N> \| undefined` |  | How it moves: `false` for instantly, `{ spring }` to retime the built-in motion, states by part (`initial: { panel: { … } }`), your `targets`, or `enter`/`leave` hooks for a library. Unset, it follows the nearest ConfigProvider's style.
 `open` | `boolean \| undefined` | `false` | Whether the popover is open.
 

@@ -39,7 +39,7 @@ const table = useDataTableContext<Person>()
 
 Name | Type | Description
 --- | --- | ---
-`provideDataTableContext(ctx)` | `(ctx: DataTableContext<T>) => void` | What `<DataTable>` calls in its setup. Call it yourself only to render a cell component outside a table, in a test or a story, with a stub context.
+`provideDataTableContext(ctx)` | `(ctx: DataTableContext<T>) => void` | Provides the context; `<DataTable>` calls it in its setup. Call it yourself only to render a cell component outside a table, such as in a test or a story, with a stub context.
 
 ## Returns
 

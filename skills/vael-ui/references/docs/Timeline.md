@@ -6,6 +6,17 @@ An ordered list of steps connected by a line, agnostic to what each step actuall
 import { Timeline } from 'vael-ui' // or 'vael-ui/vapor'
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<ol>`: root, takes a plain scoped class, gets your `class`
+  - `item` `<li>`
+    - `opposite` `<div>`: #opposite
+    - `marker` `<span>`: #marker
+    - `connector` `<span>`
+    - `content` `<div>`: #item
+
 ## Props
 
 Name | Type | Default | Description

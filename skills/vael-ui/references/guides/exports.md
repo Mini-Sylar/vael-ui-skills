@@ -90,7 +90,7 @@ Grouped by the component or composable they belong to. Part types (`DialogPart` 
 - **TreeSelect:** `TreeSelectAlign`, `TreeSelectNode`, `TreeSelectSelectionMode`, `TreeSelectSide`
 - **TooltipHost:** `TooltipHostProps`
 - **Toaster:** `ToasterPosition`
-- **theme:** `UiTheme`
+- **theme:** `UiTheme`; each component's `ui` prop type, named `<Component>Ui` (`ButtonUi`, `SelectUi`, `TabsUi`, `DialogUi`, … one per component, `AccordionItemUi` and `BreadcrumbItemUi` included), for `const ui = { … } satisfies SelectUi`
 - **useDialog:** `DialogCloseReason`, `DialogOpenChangeDetails`, `UseDialogOptions`
 - **useDialogService:** `DialogRef`, `DynamicDialogEntry`, `OpenDialogHandle`, `OpenDialogOptions`
 - **usePopoverService:** `DynamicPopoverEntry`, `OpenPopoverHandle`, `OpenPopoverOptions`, `PopoverRef`
@@ -118,7 +118,7 @@ Grouped by the component or composable they belong to. Part types (`DialogPart` 
 - **useHaptic:** `HapticImpact`, `HapticNotification`, `HapticOptions`, `UseHapticReturn`
 - **types:** `AccordionMotion`, `AccordionPart`, `AnimatedNumberMotion`, `AnimatedNumberPart`, `AnimatedTextMotion`, `AnimatedTextPart`, `AvatarGroupMotion`, `AvatarGroupPart`, `AvatarMotion`, `AvatarPart`, `BadgeMotion`, `BadgePart`, `BeforeClose`, `BreadcrumbMotion`, `BreadcrumbPart`, `ButtonGroupMotion`, `ButtonGroupPart`, `ButtonMotion`, `ButtonPart`, `CalendarMotion`, `CardMotion`, `CardPart`, `CascadeSelectMotion`, `CheckboxMotion`, `CheckboxPart`, `ChipMotion`, `ChipPart`, `ChipsMotion`, `CloseContext`, `CollapsibleMotion`, `CollapsiblePart`, `ColorPickerMotion`, `ColorPickerPart`, `ComboboxMotion`, `CommandPaletteItemsMotion`, `CommandPaletteMotion`, `DataTableMotion`, `DatePickerMotion`, `DialMotion`, `DialPart`, `DialogMotion`, `DialogPart`, `DockMotion`, `DockPart`, `EditableMotion`, `EditablePart`, `FieldMotion`, `FieldPart`, `FileUploadMotion`, `GuardContext`, `InputMotion`, `InputNumberMotion`, `InputNumberPart`, `KbdMotion`, `KbdPart`, `KnobMotion`, `KnobPart`, `LoaderMotion`, `LoaderPart`, `MenuListMotion`, `MenuListPart`, `MenuMotion`, `MessageMotion`, `OtpInputMotion`, `PaginationMotion`, `PaginationPart`, `PasswordInputMotion`, `PasswordInputPart`, `PopoverMotion`, `PopoverPart`, `ProgressMotion`, `ProgressPart`, `PullToRefreshMotion`, `PullToRefreshPart`, `RadioGroupMotion`, `RadioGroupPart`, `RadioMotion`, `RadioPart`, `RatingMotion`, `RatingPart`, `ResizableMotion`, `ResizablePart`, `ScrollAreaMotion`, `ScrollAreaPart`, `SelectButtonMotion`, `SelectButtonPart`, `SelectMotion`, `SelectPart`, `SeparatorMotion`, `SeparatorPart`, `SkeletonMotion`, `SkeletonPart`, `SliderMotion`, `SliderPart`, `SortableMotion`, `SortablePart`, `SpeedDialMotion`, `StepperMotion`, `StepperPart`, `SwipeToRevealMotion`, `SwipeToRevealPart`, `SwitchMotion`, `SwitchPart`, `TabsMotion`, `TabsPart`, `TagMotion`, `TagPart`, `TextareaMotion`, `TextareaPart`, `TimelineMotion`, `ToasterMotion`, `ToolbarMotion`, `ToolbarPart`, `TooltipMotion`, `TourMotion`, `TreeMotion`, `TreePart`, `TreeSelectMotion`
 - **config:** `UiDefaults`
-- **useColorScheme:** `ColorSchemeMode`, `ColorSchemeRevealOptions`, `UseColorSchemeOptions`, `UseColorSchemeReturn`
+- **useColorScheme:** `ColorSchemeMode`, `ColorSchemeMotion`, `ColorSchemeRevealOptions`, `UseColorSchemeOptions`, `UseColorSchemeReturn`
 - **useToast:** `ToastCall`, `ToastEntry`, `ToastFn`, `ToastId`, `ToastOptions`, `ToastVariant`
 - **dom:** `DOMTarget`
 - **useLayerStack:** `Layer`, `UseLayerOptions`

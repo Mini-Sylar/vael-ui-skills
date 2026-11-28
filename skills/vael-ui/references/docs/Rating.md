@@ -6,6 +6,24 @@ Click, drag, or use arrow keys to pick a value on a row of stars, with optional 
 import { Rating } from 'vael-ui' // or 'vael-ui/vapor'
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<div>`: root, takes a plain scoped class, gets your `class`
+  - (no `ui` key) `<span>` `.ui-rating-track`
+    - `item` `<span>`
+  - (no `ui` key) `<input type="hidden">`
+  - (no `ui` key) `<input>` `.ui-required-input`
+
+## CSS variables
+
+Set them on the component (its `class` or `ui.root`) or any element around it.
+
+Variable | Default | Description
+--- | --- | ---
+`--ui-rating-icon-size` | several, by variant or state |
+
 ## Props
 
 Name | Type | Default | Description

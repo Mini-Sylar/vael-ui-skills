@@ -1,4 +1,4 @@
-# dockFalloff, dockItemSize, dockItemSizes
+# dockItemSizes
 
 The headless engine behind `<Dock>`.
 
@@ -25,6 +25,6 @@ _None._
 
 Name | Type | Description
 --- | --- | ---
-`dockFalloff(distance, range)` | `number` | A raised cosine from `1` at distance 0 to `0` at `range` and beyond. The sign of `distance` is ignored. Returns `0` when `range` is 0 or less.
-`dockItemSize(distance, options)` | `number` | The item size in px at `distance` from the pointer: `baseSize` plus `maxSize - baseSize` times the falloff. `options` is `{ baseSize, maxSize, range }`.
-`dockItemSizes(pointerPosition, centers, options)` | `number[]` | Every item's size at once, from the pointer position and each item's resting centre along the same axis.
+`dockFalloff(distance, range)` | `number` | Returns a raised cosine from `1` at distance 0 to `0` at `range` and beyond. The sign of `distance` is ignored. Returns `0` when `range` is 0 or less.
+`dockItemSize(distance, options)` | `number` | Returns the item size in px at `distance` from the pointer: `baseSize` plus `maxSize - baseSize` times the falloff. `options` is `{ baseSize, maxSize, range }`.
+`dockItemSizes(pointerPosition, centers, options)` | `number[]` | Returns every item's size at once, from the pointer position and each item's resting center along the same axis.

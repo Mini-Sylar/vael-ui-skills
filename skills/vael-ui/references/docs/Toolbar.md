@@ -6,6 +6,18 @@ A horizontal strip for grouping related actions, with roving keyboard focus.
 import { Toolbar } from 'vael-ui' // or 'vael-ui/vapor'
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<div>`: root, takes a plain scoped class, gets your `class`
+  - `group` `<div>`: #start, #default
+  - `group` `<div>`: #center
+  - `group` `<div>`: #end
+    - (no `ui` key) `<Menu>`
+      - into its `#trigger`
+        - `overflowTrigger` `<button>`
+
 ## Props
 
 Name | Type | Default | Description

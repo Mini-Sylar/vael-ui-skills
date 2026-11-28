@@ -7,7 +7,7 @@
 `handleSubmit` prevents the default, ignores a second submit while one runs, clears server errors, validates (waiting for `rules`), and then:
 
 - **valid**: awaits `onSubmit(values, context)` with the schema's **output** (`z.coerce.number()` arrives as a number). `submitting` is true until it settles. A throw rejects `handleSubmit` and `submitting` goes back to false.
-- **invalid**: focuses the first invalid field and calls `onInvalid(errors, context)`.
+- **invalid**: focuses the first invalid field (for a `<fieldset>` or radiogroup, its checked radio or first enabled control) and calls `onInvalid(errors, context)`.
 
 It resolves to whether the form was valid.
 
@@ -37,7 +37,7 @@ const { model, errors, attrs, handleSubmit, submitting } = useForm({
 ```
 
 - `setErrors({ path: message | message[] })` or `setErrors([{ path?, message }])` (no path = the form's own error, `field('').error`).
-- Shown at once (not gated by `showErrors`), cleared when that field changes (`setValue` on it or under it), on `setValues`, `reset`, `clearErrors()`, and at the next submit.
+- Shown at once (not gated by `showErrors`). A change clears those at its path, under it and on the groups above it (`address` clears when `address.street` changes); a list operation (`push`, `remove`…) clears the list's own and moves its rows' with them. The form's own and other fields' stay until `setValues`, `reset`, `clearErrors()` or the next submit.
 - Map an API's field errors straight in: `form.setErrors(response.errors)` when it's `{ path: message }`.
 
 ## Two buttons, one form
@@ -87,7 +87,7 @@ Or call it from code: `await form.handleSubmit()` validates, shows every error a
 onSubmit: (values, { formData }) => fetch('/api/signup', { method: 'POST', body: formData })
 ```
 
-Built from the values (the schema's output), not from the page: steps not on screen are in it, a checkbox is `'true'` not `'on'`. Nested names follow the inputs (`address.street`, `members.0.name`), `File`s stay files, dates become ISO strings, `null`/`undefined` are left out, and the pressed submit button's name and value are added, as a native submit does. For a file input set the field yourself: `@change="avatar = $event.target.files[0]"`.
+Built from the values (the schema's output), not from the page: steps not on screen are in it, a checkbox is `'true'` not `'on'`. Nested names follow the inputs (`address.street`, `members.0.name`), `File`s stay files, dates become ISO strings, `null`/`undefined` are left out, and the pressed submit button's name and value are added, as a native submit does. For a file input set the field yourself: `@change="avatar = ($event.target as HTMLInputElement).files?.[0]"`.
 
 ## With TanStack Query
 
@@ -121,4 +121,4 @@ A server's field errors go back with `form.setErrors` in the mutation's `onError
 
 ## After a save
 
-`reset(saved)` makes the saved values the new defaults (nothing dirty). `onSubmit: (saved, { form }) => form.reset(saved)` is the whole "save and stay on the page" pattern.
+`reset(values)` makes `values` the new defaults (nothing dirty). `onSubmit: async (values, { form }) => { await api.save(values); form.reset(form.values.value) }` is the whole "save and stay on the page" pattern. Reset to `form.values.value`, what the user typed, not to `values`: that is the schema's output (trimmed, coerced), typed differently from the form's input.

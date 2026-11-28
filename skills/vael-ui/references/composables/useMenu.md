@@ -2,7 +2,7 @@
 
 The headless engine behind `<Menu>`.
 
-The keyboard engine behind `<Menu>`, `<MenuList>` and the SpeedDial actions: roving focus, wrapping arrow keys, Home and End, and typeahead. It finds items by `role="menuitem"`, `menuitemcheckbox`, `menuitemradio` or a `data-menu-item` attribute, and skips disabled ones. It also listens for clicks on the list, so you don't bind `@click` on each item. Enter and Space click the focused item, so its own click handlers run once. The composable never closes anything: `onSelect` tells you an item fired, and you decide what happens next.
+The keyboard engine behind `<Menu>`, `<MenuList>` and the SpeedDial actions: roving focus, wrapping arrow keys, Home and End, and typeahead. It finds items by `role="menuitem"`, `menuitemcheckbox`, `menuitemradio` or a `data-menu-item` attribute, and skips disabled ones. It listens for clicks on the list, so you don't bind `@click` on each item. Enter and Space click the focused item, so its own click listeners run once. The composable never closes anything: `onSelect` fires, and you decide what happens next.
 
 ```ts
 import { useMenu } from 'vael-ui' // or 'vael-ui/vapor'
@@ -38,9 +38,9 @@ onMounted(initRoving)
 Name | Type | Description
 --- | --- | ---
 `listEl` | `Ref<HTMLElement \| null>` | The menu. Its matching descendants are the items.
-`onSelect` | `(itemEl: HTMLElement) => void` | Fires when an enabled item is activated, by click or by Enter or Space while it has focus. It doesn't fire for submenu triggers. `<Menu>` closes here unless the item carries `data-keep-open`.
-`onExpand` | `(itemEl: HTMLElement) => void` | Fires instead of `onSelect` when the activated item has `aria-haspopup="menu"`. ArrowRight on such an item clicks it, so it lands here too. `<Menu>` opens the nested submenu.
-`onCollapse` | `() => void` | Fires on ArrowLeft. Wire it only when this list is a submenu, to close it and return focus to the parent row. Without it, ArrowLeft does nothing.
+`onSelect` | `(itemEl: HTMLElement) => void` | Fires when an enabled item is activated, by click or by Enter or Space while it has focus. It doesn't fire for submenu triggers. `<Menu>` closes here unless the item has `data-keep-open`.
+`onExpand` | `(itemEl: HTMLElement) => void` | Fires instead of `onSelect` when the activated item has `aria-haspopup="menu"`. ArrowRight on such an item clicks it, so it fires this too. `<Menu>` opens the nested submenu.
+`onCollapse` | `() => void` | Fires on ArrowLeft. Pass it only when this list is a submenu, to close it and return focus to the parent row. Without it, ArrowLeft does nothing.
 `roving` | `boolean` | Keeps one Tab stop for the whole list, as a `role="menu"` needs. `false` leaves every item a Tab stop, as `<MenuList>` does for a nav of links. Defaults to `true`.
 
 ## Returns

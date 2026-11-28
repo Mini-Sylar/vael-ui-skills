@@ -28,7 +28,7 @@ vael-form doesn't ship a migration guide. This mapping pairs vee-validate 4's do
 | `@submit="onSubmit"` on `<form>` | `<form novalidate @submit="handleSubmit">` |
 | `setFieldValue(path, v)` | `setValue(path, v)` (counts as a user edit) |
 | `setValues(v)` | `setValues(v)` (replaces all; not reported to `watch`) |
-| `setFieldError(path, msg)`, `setErrors({...})` | `setErrors({ [path]: msg })`; cleared when that field changes or on the next submit |
+| `setFieldError(path, msg)`, `setErrors({...})` | `setErrors({ [path]: msg })`; cleared when that field (or a field inside that group) changes, or on the next submit |
 | `resetForm()`, `resetForm({ values })` | `reset()`, `reset(values)` (values become the new defaults) |
 | `resetField('x')` | `field('x').reset()` |
 | `validate()`, `validateField('x')` | `validate()`, `validate('x')` or `field('x').validate()` |

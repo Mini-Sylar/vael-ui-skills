@@ -12,6 +12,12 @@ import { AnimatedText } from 'vael-ui' // or 'vael-ui/vapor'
 
 The new text rises 4px into place as the old one fades a third faster (150ms, no blur), and the box eases to the new width, so neighbors slide instead of jumping. With `motion="false"` it swaps at once and the exposed `el` is yours to animate (GSAP etc.). Select, CascadeSelect and TreeSelect use it for the selected label; `Input` uses it for `animated`. Tune with `--ui-duration-text` (150ms) and `--ui-ease-text`; reduced motion drops the lift.
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<span>`: root, takes a plain scoped class, gets your `class`
+
 ## Props
 
 Name | Type | Default | Description

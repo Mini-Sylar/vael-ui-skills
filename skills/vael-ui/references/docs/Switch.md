@@ -6,6 +6,27 @@ An on/off toggle styled like a physical switch, for immediate-effect settings.
 import { Switch } from 'vael-ui' // or 'vael-ui/vapor'
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<label>`: root, takes a plain scoped class, gets your `class`
+  - (no `ui` key) `<span>` `.ui-switch-control`
+    - (no `ui` key) `<input type="checkbox">` `.ui-switch-input`
+    - `track` `<span>`
+      - `thumb` `<span>`
+  - `label` `<span>`: #default
+
+## CSS variables
+
+Set them on the component (its `class` or `ui.root`) or any element around it.
+
+Variable | Default | Description
+--- | --- | ---
+`--ui-switch-track-w` | several, by variant or state |
+`--ui-switch-track-h` | several, by variant or state |
+`--ui-switch-thumb` | several, by variant or state |
+
 ## Props
 
 Name | Type | Default | Description

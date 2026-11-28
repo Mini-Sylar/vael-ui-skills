@@ -2,6 +2,10 @@
 
 Scroll progress as a ref from 0 to 1: the page's, from top to bottom, or an element's way through the screen (or a scrolling container). Pass it to `v-animate`'s `progress` as a getter, `progress: () => scroll.value`, and keyframes follow the scroll without re-rendering the component. It measures on the next frame after a scroll or resize, and stops when its scope ends.
 
+```ts
+import { useScrollProgress } from 'vael-ui/motion' // either build
+```
+
 ## Parameters
 
 Name | Type | Description
@@ -16,4 +20,3 @@ Name | Type | Description
 Name | Type | Description
 --- | --- | ---
 `progress` | `Readonly<Ref<number>>` | From 0 to 1, clamped. `0` on the server.
-

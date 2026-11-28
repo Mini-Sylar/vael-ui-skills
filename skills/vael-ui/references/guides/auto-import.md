@@ -33,7 +33,7 @@ import { vAnimate } from 'vael-ui/motion'
 </script>
 
 <template>
-  <button v-tooltip="'Copy'" v-animate="{ initial: { opacity: 0 } }">…</button>
+  <Button v-tooltip="'Copy'" v-animate="{ initial: { opacity: 0 } }">Copy</Button>
 </template>
 ```
 

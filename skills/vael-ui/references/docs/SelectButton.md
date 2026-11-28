@@ -6,6 +6,25 @@ A segmented control for choosing one (or several) values from a short list.
 import { SelectButton } from 'vael-ui' // or 'vael-ui/vapor'
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<div>`: root, takes a plain scoped class, gets your `class`
+  - `option` `<label>`
+    - (no `ui` key) `<input>` `.ui-select-button-input`
+    - (no `ui` key) `<span>` `.ui-select-button-content`: #item
+  - `indicator` `<span>`
+
+## CSS variables
+
+Set them on the component (its `class` or `ui.root`) or any element around it.
+
+Variable | Default | Description
+--- | --- | ---
+`--ui-select-button-radius` | `calc(var(--ui-radius) - 2px)` |
+`--ui-select-button-gap` | `2px` |
+
 ## Props
 
 Name | Type | Default | Description

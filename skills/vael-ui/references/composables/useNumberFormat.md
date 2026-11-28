@@ -26,4 +26,3 @@ Name | Type | Description
 `format` | `(value: number \| null) => string` | Turns a number into the full localized string, affixes included. Returns `''` for `null` or `NaN`.
 `parse` | `(text: string) => number \| null` | Turns typed text back into a number. Returns `null` for anything that isn't a complete, unambiguous number, including valid in-progress input.
 `isPartial` | `(text: string) => boolean` | `true` for valid in-progress input that `parse` returns `null` for. Don't reject this input.
-

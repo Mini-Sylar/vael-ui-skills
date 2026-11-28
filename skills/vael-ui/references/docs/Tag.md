@@ -6,6 +6,14 @@ A compact label for categorizing or annotating an item inline.
 import { Tag } from 'vael-ui' // or 'vael-ui/vapor'
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<span>`: root, takes a plain scoped class, gets your `class`
+  - `icon` `<span>`: #icon
+  - `label` `<span>`: #default
+
 ## Props
 
 Name | Type | Default | Description

@@ -14,9 +14,8 @@ _None._
 
 Name | Type | Description
 --- | --- | ---
-`toast(title, options?)` | `number \| string` | Shows a toast with the default variant and returns its id for `dismiss(id)`: a number, or your own `id`. Showing an `id` that's already on screen updates that toast instead of adding another. Options: `id`, `description`, `variant`, `action: { label, onClick }`, and `duration` in ms (default 4000, or `Infinity` for toasts with an action; `Infinity` keeps it until someone closes it). `pinned` shows the toast in its own section, where newer toasts can't cover it. `toaster` sends it to the `<Toaster>` with that `name` instead of the unnamed one.
-`toast.success / .error / .warning / .info / .loading` | `(title, options?) => number` | Same signature with a fixed variant. `loading` defaults to `duration: Infinity`.
+`toast(title, options?)` | `number \| string` | Shows a toast with the default variant and returns its id for `dismiss(id)`: a number, or your own `id`. Showing an `id` that's already on screen updates that toast instead of adding another. Options: `id`, `description`, `variant`, `action: { label, onClick }`, and `duration` in ms (default 4000, or `Infinity` for loading toasts and toasts with an action; `Infinity` keeps it until someone closes it). `pinned` shows the toast in its own section, where newer toasts can't cover it. `toaster` sends it to the `<Toaster>` with that `name` instead of the unnamed one.
+`toast.success / .error / .warning / .info / .loading` | `(title, options?) => number \| string` | Same signature with a fixed variant. `loading` defaults to `duration: Infinity`.
 `toast.promise(input, messages, options?)` | `Promise<T>` | `input` is a promise or a function that returns one. Shows `messages.loading` at once, then `messages.success` or `messages.error`. Each can be a string or a function of the settled value or error.
 `toast.dismiss(id?)` | `(id?: number \| string) => void` | Dismisses one toast, or every toast when you omit `id`.
 `useToastQueue(toaster?)` | `{ toasts, dismiss, pauseAll, resumeAll, setWaiting }` | Reads one Toaster's queue and pauses or resumes its timers: the unnamed Toaster, or the one whose `name` you pass. `<Toaster/>` uses it to pause timers on `pointerenter`. `setWaiting(ids)` holds the timers of toasts that aren't on screen yet.
-

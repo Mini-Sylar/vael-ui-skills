@@ -24,4 +24,3 @@ _None._
 Name | Type | Description
 --- | --- | ---
 `changed` | `boolean` | Whether it changed the viewport: `true` on iOS, `false` elsewhere and during server rendering.
-

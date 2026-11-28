@@ -6,6 +6,25 @@ A searchable list of commands in a dialog, opened from a button or a keyboard sh
 import { CommandPalette } from 'vael-ui' // or 'vael-ui/vapor'
 ```
 
+## Parts
+
+It renders a `<Dialog>` and passes `ui` on to it. Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- (no `ui` key) `<div>` `.ui-dialog`: teleported to `body`, takes a plain scoped class
+  - `overlay` `<div>`: takes a plain scoped class
+  - `panel` `<div>`: takes a plain scoped class, gets your `class`
+    - `maximize` `<button>`: takes a plain scoped class
+    - `close` `<button>`: takes a plain scoped class
+    - `body` `<div>`: takes a plain scoped class
+      - `input` `<input type="text">`: takes a plain scoped class
+      - `list` `<ul>`: takes a plain scoped class
+        - `empty` `<li>`: takes a plain scoped class, #empty
+        - `item` `<li>`: takes a plain scoped class, #item
+          - `icon` `<component :is="row.item.icon">`: takes a plain scoped class
+          - (no `ui` key) `<span>` `.ui-command-palette-item-shortcut`
+            - (no `ui` key) `<Kbd>`
+      - `footer` `<div>`: takes a plain scoped class, #footer
+
 ## Props
 
 Name | Type | Default | Description
@@ -45,8 +64,8 @@ Name | Type | Description
 
 Name | Type | Description
 --- | --- | ---
-`open-change` | `[value: boolean, details: DialogOpenChangeDetails]` | Fires before the palette closes, with the reason; `details.cancel()` keeps it open.
 `select` | `[item: T]` | Fires when you pick an enabled item by click or Enter.
+`open-change` | `[value: boolean, details: DialogOpenChangeDetails]` | Fires before the palette closes, with the reason; `details.cancel()` keeps it open.
 `update:open` | `[value: boolean]` | Fires when `open` changes (`v-model:open`).
 `update:query` | `[value: string]` | Fires when `query` changes (`v-model:query`).
 

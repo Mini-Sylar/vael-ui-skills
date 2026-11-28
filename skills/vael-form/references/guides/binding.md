@@ -15,7 +15,7 @@ const { email, address, tags } = model // refs: destructure them
 - `model` has a ref per **top-level** field. A group is a ref to an object you can write to (`address.street`), a list a ref to an array (`v-model="row.name"` in a `v-for` works).
 - Destructure it. `model.address.street` in a template doesn't unwrap (Vue unwraps top-level refs only).
 - In the script a ref is a ref: `email.value = 'x'`. Every write is a `setValue`: dirty, errors and `watch` behave as for a user edit.
-- With Zod, Valibot or ArkType a group exists before the data has it (read from the schema). With another library give it a default (`address: {}`).
+- With Zod 4 (classic), Valibot or ArkType a group exists before the data has it (read from the schema). With Zod Mini, Zod 3 or another library give it a default (`address: {}`).
 
 ## Plain inputs
 
@@ -37,9 +37,9 @@ const { email, address, tags } = model // refs: destructure them
 | one checkbox | `v-model="x"` on a `boolean` field |
 | checkbox group | a list field: `v-model="x"` on each checkbox with its own `:value` |
 | radio group | `v-model="x"` on each radio with its own `:value`, a shared `name` so arrow keys move between them |
-| file | set it yourself: `@change="avatar = $event.target.files[0]"` (script: `avatar.value = …`) |
+| file | set it yourself: `@change="avatar = ($event.target as HTMLInputElement).files?.[0]"` (script: `avatar.value = …`) |
 
-A group of checkboxes or radios has one `id` and one error, so `attrs.x` goes on the wrapping `<fieldset>`. The field counts as left when focus leaves the group, not when it moves between its inputs.
+A group of checkboxes or radios has one `id` and one error, so `attrs.x` goes on the wrapping `<fieldset>`, named by its `<legend>`. The field counts as left when focus leaves the group, not when it moves between its inputs. A failed submit focuses its checked radio, or its first enabled input (a `<fieldset>` itself can't take focus).
 
 ```vue
 <fieldset v-bind="attrs.tags">
@@ -63,12 +63,19 @@ import { z } from 'zod'
 import { useForm } from 'vael-form'
 import { Button, Checkbox, Field, Input, InputNumber, Radio, RadioGroup, Select, Switch } from 'vael-ui'
 
+const roles = [
+  { label: 'Designer', value: 'designer' },
+  { label: 'Engineer', value: 'engineer' },
+]
+const topicList = ['vue', 'typescript', 'css']
+
 const { model, errors, attrs, handleSubmit, submitting } = useForm({
   schema: z.object({
     email: z.email(),
     role: z.enum(['designer', 'engineer']),
     plan: z.enum(['free', 'pro']),
-    seats: z.number().int().min(1).max(50),
+    // InputNumber writes `null` when emptied: null goes in, a number must come out.
+    seats: z.number().int().min(1).max(50).nullable().pipe(z.number()),
     topics: z.array(z.string()).min(1),
     terms: z.boolean().refine((v) => v, 'Accept the terms to continue'),
     notify: z.boolean(),
@@ -96,11 +103,11 @@ const { email, role, plan, seats, topics, terms, notify } = model
     <Field label="Seats" :error="errors.seats">
       <InputNumber v-model="seats" v-bind="attrs.seats" />
     </Field>
-    <Field label="Topics" :error="errors.topics">
-      <fieldset v-bind="attrs.topics">
-        <Checkbox v-for="t in topicList" :key="t" v-model="topics" :value="t" :label="t" />
-      </fieldset>
-    </Field>
+    <fieldset v-bind="attrs.topics">
+      <legend>Topics</legend>
+      <Checkbox v-for="t in topicList" :key="t" v-model="topics" :value="t" :label="t" />
+    </fieldset>
+    <p :id="attrs.topics.errorId" class="error">{{ errors.topics }}</p>
     <Field :error="errors.terms">
       <Checkbox v-model="terms" v-bind="attrs.terms" label="I accept the terms" />
     </Field>
@@ -113,6 +120,9 @@ const { email, role, plan, seats, topics, terms, notify } = model
 ```
 
 - `Field :error` renders the message with its own id and links it; don't render a second `<p>`.
+- `v-model` writes back the field's type. A control that can be emptied writes `null` (InputNumber cleared, a `clearable` Select, a Select item with `value: null`), so its field must take `null`: `.nullable()` when empty is a valid answer, `.nullable().pipe(z.number())` (or `z.enum([...])`) when it's required. `null` then shows the "required" message. A nullable field keeps its limits on `attrs`; plain `.nullable()` gets no `aria-required` (empty is valid), `.nullable().pipe(z.number())` keeps it. Leave a required Select without `clearable`. Without this, vue-tsc with `strictTemplates` rejects the `v-model`; don't cast the model.
+- `Field` labels one control. A `RadioGroup` is that one control (it is already `role="radiogroup"`), so it goes in a `Field label`, with no `<fieldset>` around it. A checkbox group bound to one field is a `<fieldset>` with a `<legend>`, `attrs` on the fieldset and the error in a `<p :id="attrs.x.errorId">`; inside a `Field` every `Checkbox` would take the Field's one id.
+- `RadioGroup` takes `attrs` on its group: `name` becomes the radios' shared name, `aria-invalid`, `aria-describedby` and `onFocusout` go on the group. Inside a `Field` the Field's label names it (`aria-labelledby`); without one, give it `aria-label`. A failed submit focuses its checked radio, or the first one.
 - vael-ui 0.5.5's `Field` error has no `role="alert"`: vael-form focuses the first invalid field on submit, which announces it with its description. Don't add one.
 - `Field required` is the visual marker plus `aria-required` only. `required` placed on a control starts the browser's own validation: leave it off and let the schema decide (`attrs` already adds `aria-required` for values that can't be empty).
 - An async rule's spinner: `<Input :loading="username.pending">` via `field('username').pending`, or the form's `pending`.
@@ -127,7 +137,7 @@ const { email, role, plan, seats, topics, terms, notify } = model
 <TheirInput v-model="email" :name="attrs.email.name" @focusout="attrs.email.onFocusout" />
 ```
 
-and render the error with its message prop. Submit still finds the field: called with a submit event it focuses the first `[aria-invalid="true"]` in the form; called from code it looks for the field's id, or an element whose `aria-describedby` contains the field's error id.
+and render the error with its message prop. Submit still finds the field: called with a submit event it focuses the first `[aria-invalid="true"]` in the form; called from code it looks for the field's id, or an element whose `aria-describedby` contains the field's error id. A found element that can't take focus passes it to its checked radio or first enabled control.
 
 ## Reusable inputs
 
@@ -167,12 +177,12 @@ What vael-form does, so you don't re-implement it:
 
 | Concern | Done by |
 | --- | --- |
-| `id` / `name` | `attrs.x.id` (`${formId}-${path}`), `name` = the path |
+| `id` / `name` | `attrs.x.id` (`${formId}-${path}` with `.` as `-`), `name` = the path |
 | `aria-invalid="true"` | `attrs`, only while an error is **shown** |
 | `aria-describedby` | `attrs`, pointing at `errorId`, only while an error is shown |
-| `aria-required` | `attrs`, from the schema (Zod, Valibot, ArkType): a required string with a minimum, a required number; not a boolean or a plain string |
+| `aria-required` | `attrs`, from the schema (Zod 4 classic, Valibot, ArkType): a required string with a minimum or a format or pattern that rejects `''` (email, URL; not Zod's `hex`/`base64`), a required number or date, a list with a minimum; not a boolean, a plain string, a Zod/Valibot enum (an ArkType union of values gets it) or a value that takes `null` (unless the schema turns `null` away, as `.nullable().pipe(z.number())` does) |
 | `minlength`, `maxlength`, `min`, `max`, `step` | `attrs`, from the schema; `maxlength` stops typing at the limit |
-| Focus on failed submit | `handleSubmit` focuses the first invalid field, with or without a submit event |
+| Focus on failed submit | `handleSubmit` focuses the first invalid field, with or without a submit event; a group passes focus to its checked radio or first enabled control; an empty list's wrapper takes it itself |
 | Not scolding too early | `showErrors: 'edited'` (default): an error shows once the field is changed and left |
 | Autofill | a field still holding an autofilled value isn't "left" by the browser's synthetic blur |
 | Errors that move the button you're clicking | leaving a field by pointer press waits for the release, so the click lands first |
@@ -183,5 +193,5 @@ What you do:
 - Label every control (`<label :for="attrs.x.id">`, or vael-ui `Field label`). A group gets a `<fieldset>` + `<legend>` (or `Field label` around a `RadioGroup`).
 - Render the error element with `:id="attrs.x.errorId"` (plain inputs). Keep it in the page even when empty with a `min-height` so an error doesn't shift what's below; `aria-describedby` points at it only while invalid.
 - `novalidate` on the `<form>`.
-- An error summary for long forms from `errorList`, linking each message to `#${attrs[path].id}`; a list's own error (`errors.members`) can sit near the list.
+- An error summary for long forms from `errorList` (see [errors-and-i18n.md](./errors-and-i18n.md#reading-errors)); a list's own error (`errors.members`) can sit near the list.
 - Status after success (`<p role="status">Saved</p>`) is yours to render.

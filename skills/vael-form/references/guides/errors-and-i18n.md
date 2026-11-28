@@ -19,7 +19,7 @@ app.use(formPlugin, { showErrors: 'blur' }) // every form; a form's own value re
 
 - Per path: a group covers everything under it and the nearest path wins (`'members.0.name': 'input'` beats `members`). A top-level field named `default` can't be set apart.
 - A row added to a list after a submit (or after a `validate(group)` step check) stays quiet until it's left, or until the next submit.
-- `field.untouch()` hides a field's errors until it's left again; `field.touch()` marks it left immediately; `reset()` forgets everything.
+- `field.untouch()` hides a field's errors, after a submit too, until it's left again (or the next submit); `field.touch()` marks it left immediately; `reset()` forgets everything.
 - Server errors from `setErrors` aren't gated: they show at once.
 
 Pick `'input'` for a field that needs live feedback while typing (a username with an async check); keep `'edited'` elsewhere.
@@ -33,7 +33,7 @@ Pick `'input'` for a field that needs live feedback while typing (a username wit
 | An error no field owns (`refine` without a path, `''` in `validate`) | `field('').error` |
 | Every message for a field | `field('password').errors` |
 | A live checklist before the field is touched | `field('password').allErrors` |
-| A summary at the top | `errorList` (shown errors, `{ path, message }`, in order) |
+| A summary at the top | `errorList` (shown errors, `{ path, message }`, in order; one entry per message, so a path can repeat, and `''` is the form's own) |
 | Everything, shown or not | `allErrors`; `valid` is false when anything is wrong |
 | Which step has problems | `field('profile').valid` |
 
@@ -41,8 +41,9 @@ Error summary linking to each field:
 
 ```vue
 <ul v-if="errorList.length">
-  <li v-for="e in errorList" :key="e.path">
-    <a :href="`#${form.field(e.path as never).id}`">{{ e.message }}</a>
+  <li v-for="(e, i) in errorList" :key="`${e.path}:${i}`">
+    <a v-if="e.path" :href="`#${form.field(e.path as never).id}`">{{ e.message }}</a>
+    <template v-else>{{ e.message }}</template>
   </li>
 </ul>
 ```
@@ -72,7 +73,7 @@ app.use(i18n)
 app.use(formPlugin, { i18n: i18n.global })
 ```
 
-Your schemas stay as they are (`z.string().min(8)`). Zod, Valibot and ArkType report what went wrong and the form looks up the matching key when it shows the error. A locale switch updates errors already on screen without validating again; messages merged later (`mergeLocaleMessage`) show too.
+Your schemas stay as they are (`z.string().min(8)`). Zod (4, Mini, 3), Valibot and ArkType report what went wrong and the form looks up the matching key when it shows the error. A locale switch checks the form again and updates errors already on screen; messages merged later (`mergeLocaleMessage`) show too.
 
 The catalog (copy, translate, drop what you don't need):
 
@@ -123,8 +124,8 @@ The catalog (copy, translate, drop what you don't need):
 ```
 
 - The most specific key is tried first (`tooSmall.string`, then `tooSmall.default`); a key your catalog lacks shows the library's own text.
-- `required` covers a missing value, an empty string or list under `min(1)`, an empty text input where a number or date is expected, and (since 0.0.3) a choice not made yet: an unchosen radio or cleared select (Zod `enum`/`literal`, Valibot `picklist`/`literal`/`enum`/`variant`, ArkType unions of values). A value outside the options is `invalidValue`.
-- Parameters: `{field}`, `{minimum}`, `{maximum}`, `{expected}`, `{format}`, `{divisor}`, `{keys}`, `{count}` (picks the plural form where the i18n library has one).
+- `required` covers a missing value, an empty string or list under `min(1)`, an empty text input where a number or date is expected, and a choice not made yet: an unchosen radio or cleared select (Zod `enum`/`literal`, Valibot `picklist`/`literal`/`enum`/`variant`, ArkType unions of values). A value outside the options is `invalidValue`.
+- Parameters: every message gets `{field}` and `{path}`. The rest depend on the error: `{minimum}`, `{maximum}`, `{expected}`, `{format}`, `{divisor}`, `{keys}`, `{values}`, `{origin}`, Zod's `{prefix}`, `{suffix}`, `{includes}` (Valibot gives these as `{requirement}`, so write `{requirement}` in those three keys if you use Valibot), and `{count}` (picks the plural form where the i18n library has one).
 - `{field}` is the label from `labels` (itself a key: `labels: { email: 'labels.email' }`) or the name made readable (`firstName` → "First name").
 - Move the namespace: `formPlugin, { i18n, keyPrefix: 'myForms' }`.
 - The catalog readers load in a small lazy chunk; until they arrive (first error read, or at once when an i18n instance exists) the library's own text shows.
@@ -151,4 +152,4 @@ declare module 'vael-form' {
 }
 ```
 
-Per tree: `provideFormConfig(computed(() => ({ i18n })))`. Per form: `useForm({ i18n })`.
+Per tree: `provideFormConfig(computed(() => ({ i18n })))`, which replaces the app's config there (repeat `showErrors` or `keyPrefix` if you set them). Per form: `useForm({ i18n })`.

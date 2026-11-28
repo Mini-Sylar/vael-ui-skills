@@ -16,6 +16,30 @@ import { CascadeSelect } from 'vael-ui' // or 'vael-ui/vapor'
 </Field>
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- (no `ui` key) `<div>` `.ui-cascade-select`: root, takes a plain scoped class
+  - (no `ui` key) `<Menu>`: #item, #footer
+    - into its `#header`: #header
+      - `filter` `<div>`: takes a plain scoped class
+        - (no `ui` key) `<Input>`
+          - into its `#start`
+            - `filterIcon` `<svg>`: takes a plain scoped class
+    - into its `#trigger`
+      - `trigger` `<div>`: gets your `class`
+        - `start` `<span>`: #start
+        - (no `ui` key) `<div>` `.ui-cascade-select-control`
+          - `value` `<span>`: #value
+        - `end` `<span>`: #end
+        - `clear` `<button>`
+        - `chevron` `<svg>`
+    - into its `#default`
+      - (no `ui` key) `<div>` `.ui-cascade-select-empty`: #empty
+  - (no `ui` key) `<input type="hidden">`: only when `!multiple`
+  - (no `ui` key) `<input>` `.ui-required-input`
+
 ## Props
 
 Name | Type | Default | Description
@@ -29,6 +53,7 @@ Name | Type | Default | Description
 `clearable` | `boolean \| undefined` | `false` | Shows a clear button in the trigger while a value is selected.
 `invalid` | `boolean \| undefined` | `false` | Standalone override; ORed with the nearest Field's `error` state.
 `size` | `"sm" \| "md" \| "lg" \| undefined` | `'md'` | Control size.
+`variant` | `"outline" \| "ghost" \| undefined` | `'outline'` | `'ghost'` drops the trigger's border and background, for a select inline in a row or toolbar; the chevron stays (hide it with `ui.chevron`).
 `name` | `string \| undefined` |  | Renders hidden inputs so a plain `<form>` post carries the selection.
 `side` | `'top' \| 'right' \| 'bottom' \| 'left' \| undefined` | `'bottom'` | Which side of the trigger the panel opens on.
 `align` | `'start' \| 'end' \| 'center' \| undefined` | `'start'` | How the panel aligns against the trigger along that side.
@@ -65,8 +90,8 @@ Name | Type | Description
 
 Name | Type | Description
 --- | --- | ---
-`open-change` | `[value: boolean, details: PopoverOpenChangeDetails]` | Fires before the panel closes, with the reason; `details.cancel()` keeps it open.
 `select` | `[item: T, path: CascadeSelectPath]` | Fires when a leaf is picked or unpicked, with the item and its root-to-leaf path.
+`open-change` | `[value: boolean, details: PopoverOpenChangeDetails]` | Fires before the panel closes, with the reason; `details.cancel()` keeps it open.
 `change` | `[value: V]` | Fires when you change the selection: picking a leaf, removing a chip, or clearing.
 `update:modelValue` | `[value: V \| undefined]` | Fires when `modelValue` changes (`v-model`).
 `update:open` | `[value: boolean]` | Fires when `open` changes (`v-model:open`).

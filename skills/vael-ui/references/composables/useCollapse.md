@@ -36,14 +36,16 @@ const { style, state } = useCollapse(open, { el: panelEl })
 
 Name | Type | Description
 --- | --- | ---
-`open` | `Ref<boolean>` | First argument. Every change starts a transition from the panel's current height.
+`open` | `Ref<boolean>` | Whether the panel is open (first argument). Every change starts a transition from the panel's current height.
 `el` | `Ref<HTMLElement \| null>` | The panel. It needs a `block-size` transition in your CSS. Without one, it opens and closes at once.
-`motion` | `() => boolean` | Return `false` to turn off the built-in animation. By default that hands the height over to you: no inline styles at all, open or closed, so your own tween is never cut off. `state` still reports `open` and `closed`.
-`handOff` | `() => boolean` | Only matters while `motion` returns `false`. Default `true` hands the height over. Return `false` to keep the collapsed styles and make the change instant instead, for an app-wide "no animations" setting.
+`motion` | `() => boolean` | Return `false` to turn off the built-in animation. By default that leaves the height to you: no inline styles at all, open or closed, so your own tween is never cut off. `state` still reports `open` and `closed`.
+`handOff` | `() => boolean` | What `motion: false` does. Default `true` leaves the height to you. Return `false` to keep the collapsed styles and make the change instant instead, for an app-wide "no animations" setting.
+`onFind` | `() => void` | Keeps closed content findable with the browser's find, through `hidden="until-found"`, and runs when a match is found there: open the panel here. Where the browser can't, the content stays hidden as without it.
 
 ## Returns
 
 Name | Type | Description
 --- | --- | ---
-`style` | `Ref<Record<string, string>>` | Bind it on the panel. Closed: `block-size: 0px`, `overflow: hidden`, `visibility: hidden`. Moving: a pinned `block-size` in px. Open and settled: empty.
+`style` | `Ref<Record<string, string>>` | Bind it on the panel. Closed: `block-size: 0px`, `overflow: hidden`, and `visibility: hidden` unless it is findable. Moving: a pinned `block-size` in px. Open and settled: empty.
 `state` | `Ref<'open' \| 'closed' \| 'opening' \| 'closing'>` | Where the panel is. It settles on `transitionend` for `block-size`, or after the longest transition duration plus delay and a 50 ms buffer, whichever comes first.
+`findable` | `Ref<boolean>` | With `onFind`: `true` while closed content is `hidden="until-found"`. It is then out of the tab order and the accessibility tree, so don't also make it `inert` or `aria-hidden`.

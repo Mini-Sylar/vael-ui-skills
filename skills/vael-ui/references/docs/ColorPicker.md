@@ -1,4 +1,22 @@
 # ColorPicker
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<div>`: root, takes a plain scoped class, gets your `class`
+  - (no `ui` key) `<span>` `.ui-color-picker-inline`
+    - `preset` `<button>`: #preset
+  - (no `ui` key) `<Popover>`
+    - into its `#trigger`: #trigger
+      - `swatch` `<button>`
+    - into its `#default`: #default
+      - (no `ui` key) `<Slider>`
+      - (no `ui` key) `<div>` `.ui-color-picker-row`
+        - (no `ui` key) `<Input>`
+      - `presets` `<div>`: takes a plain scoped class
+        - `preset` `<button>`: takes a plain scoped class, #preset
+  - (no `ui` key) `<input type="hidden">`
+
 ## Props
 
 Name | Type | Default | Description

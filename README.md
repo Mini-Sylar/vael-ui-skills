@@ -47,6 +47,10 @@ npx skills add Mini-Sylar/vael-ui-skills --skill vael-motion   # install next to
 npx skills add Mini-Sylar/vael-ui-skills --skill vael-form
 ```
 
+## Checking the code blocks
+
+`node scripts/check-code-blocks.mjs` type-checks every `vue` and `ts` code block in `skills/**/*.md` with vue-tsc, against the built vael-ui and vael-form. It expects both repos next to this one (`../u-ui/packages/ui` and `../vael-form/packages/vael-form`), built, or set `VAEL_UI_DIR` and `VAEL_FORM_DIR`. It fills in what a snippet leaves out (a `<template>` around markup, imports, free names as `any`), fails on a wrong prop, import or type, and lists blocks that are only incomplete separately. Put `<!-- check:skip -->` on the line before a block that can't compile on its own, such as a list of signatures.
+
 ## Updating
 
 Each skill is versioned and released independently of its library. Updating a skill doesn't require a new library release, and a new library release doesn't require updating the skill unless the conventions it documents actually changed.

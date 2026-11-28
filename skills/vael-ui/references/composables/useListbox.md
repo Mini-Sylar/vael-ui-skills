@@ -2,7 +2,7 @@
 
 The headless engine behind `<Select>`.
 
-The active option and keyboard engine behind `<Select>` and `<Combobox>`. Focus stays on the trigger or input, and the active option travels through `aria-activedescendant`. The composable only tracks an index: it renders nothing and reads no DOM. `<Select>` adds the popover, filtering, virtualization and the option markup. Use it to build a listbox of your own with the same keyboard behaviour.
+The active option and keyboard engine behind `<Select>` and `<Combobox>`. Focus stays on the trigger or input, and `aria-activedescendant` points at the active option. The composable only tracks an index: it renders nothing and reads no DOM. `<Select>` adds the popover, filtering, virtualization and the option markup. Use it to build a listbox of your own with the same keyboard behavior.
 
 ```ts
 import { useListbox } from 'vael-ui' // or 'vael-ui/vapor'
@@ -65,10 +65,10 @@ Name | Type | Description
 --- | --- | ---
 `items` | `MaybeRefOrGetter<readonly T[]>` | The visible options, in order. Pass the filtered list when you filter, as `<Combobox>` does.
 `getLabel` | `(item: T) => string` | The text typeahead matches against.
-`isDisabled` | `(item: T) => boolean` | Disabled options are skipped by the arrow keys and typeahead, and Enter ignores them.
-`onSelect` | `(item: T, index: number) => void` | Required. Fires when Enter commits the active option.
+`isDisabled` | `(item: T) => boolean` | Marks options as disabled. The arrow keys and typeahead skip them, and Enter ignores them.
+`onSelect` | `(item: T, index: number) => void` | Fires when Enter commits the active option. Required.
 `onActiveChange` | `(index: number) => void` | Fires before `activeIndex` changes. A virtualized list scrolls the row into the DOM here, so `aria-activedescendant` never points at a missing id.
-`listboxId` | `string` | Required. The listbox element's id. Option ids derive from it.
+`listboxId` | `string` | The listbox element's id. Option ids are built from it. Required.
 
 ## Returns
 
@@ -79,4 +79,4 @@ Name | Type | Description
 `onKeydown` | `(event: KeyboardEvent) => void` | Bind it on the focused element. Up and Down move between enabled options and wrap; with no active option, Down starts at the first and Up at the last. Home and End jump to the ends. Enter selects. Printable keys run a typeahead that resets after 500 ms. Space isn't handled, so a text input keeps it.
 `setActive` | `(index: number) => void` | Makes `index` active from code, such as when the list opens. Calls `onActiveChange` first, so the list can scroll to it.
 `point` | `(index: number) => void` | Makes `index` active without calling `onActiveChange`. Use it for a pointer moving over the options: the option is already on screen, and scrolling would move the list out from under the pointer.
-`optionId` | `(index: number) => string` | The id to put on the option at `index`: `${listboxId}-opt-${index}`.
+`optionId` | `(index: number) => string` | Returns the id to put on the option at `index`: `${listboxId}-opt-${index}`.

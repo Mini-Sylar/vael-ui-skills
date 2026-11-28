@@ -56,4 +56,3 @@ Name | Type | Description
 --- | --- | ---
 `moveTreeNode(nodes, value, to, accessors?)` | `boolean` | `true` when the node moved. `false` when nothing moved: the node or the parent wasn't found, or the parent is the node itself or inside its subtree. Check it before you emit or save anything.
 `isDescendantOf(nodes, ancestorValue, candidateValue, accessors?)` | `boolean` | `true` when `candidateValue` is anywhere under `ancestorValue`. A node is not its own descendant. Use it to guard a drop handler of your own.
-

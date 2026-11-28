@@ -2,7 +2,7 @@
 
 The headless engine behind `<SwipeToReveal>`.
 
-The pure open or close decision `useSwipeReveal` makes on release. A flick faster than 0.11 px/ms opens when it moved toward open and closes when it moved away. A slower drag opens when more than half the panel shows. Use it to give a gesture of your own the same feel.
+Decides whether a released row opens or closes, as `useSwipeReveal` does. A flick faster than 0.11 px/ms opens when it was moving toward open as it was let go, and closes when it was moving away. A slower drag opens when more than half the panel shows. Use it to give a gesture of your own the same feel.
 
 ```ts
 import { resolveSwipeCommit } from 'vael-ui' // or 'vael-ui/vapor'
@@ -28,9 +28,9 @@ shouldOpen(0.05, false, 60, 100) // true: a slow drag past halfway stays open
 
 Name | Type | Description
 --- | --- | ---
-`velocity` | `number` | Drag speed in px/ms, never negative. `useSwipeReveal` passes the distance moved divided by the time since the press.
-`towardOpen` | `boolean` | Whether the drag moved toward the open side overall.
-`openFraction` | `number` | How far open the panel is at release, as a fraction of the panel's width. It can go below 0 or above 1 while rubber-banding.
+`velocity` | `number` | The release speed in px/ms, never negative. `useSwipeReveal` passes the speed over the last 100 ms of the drag, so a slow drag that ends in a flick counts as a flick.
+`towardOpen` | `boolean` | Whether it was moving toward open when let go.
+`openFraction` | `number` | How far open the panel is at release, as a fraction of its width. It can go below 0 or above 1 while rubber-banding.
 
 ## Returns
 

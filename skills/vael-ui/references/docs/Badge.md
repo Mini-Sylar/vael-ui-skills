@@ -6,6 +6,21 @@ A small dot, count, or label overlaid on the corner of another element.
 import { Badge } from 'vael-ui' // or 'vael-ui/vapor'
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<span>`: root, takes a plain scoped class, gets your `class`
+  - (no `ui` key) `<span>` `.ui-badge-content`: #default
+
+## CSS variables
+
+Set them on the component (its `class` or `ui.root`) or any element around it.
+
+Variable | Default | Description
+--- | --- | ---
+`--ui-badge-count-from` | `-0.25rem` |
+
 ## Props
 
 Name | Type | Default | Description

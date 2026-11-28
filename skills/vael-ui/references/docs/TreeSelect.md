@@ -6,6 +6,25 @@ A dropdown whose panel is a Tree, for picking one or more nodes from a hierarchy
 import { TreeSelect } from 'vael-ui' // or 'vael-ui/vapor'
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `trigger` `<div>`: root, takes a plain scoped class, gets your `class`
+  - `start` `<span>`: #start
+  - (no `ui` key) `<div>` `.ui-select-control`
+    - `value` `<span>`: #value
+  - `end` `<span>`: #end
+  - `clear` `<button>`
+  - `chevron` `<span>`
+- `positioner` `<div>`: teleported to `body`, takes a plain scoped class
+  - `panel` `<div>`: takes a plain scoped class, gets your `class`
+    - `header` `<div>`: takes a plain scoped class, #header
+    - (no `ui` key) `<Tree>`: #node, #label, #empty
+    - `footer` `<div>`: takes a plain scoped class, #footer
+- (no `ui` key) `<input type="hidden">`: only when `selectionMode === 'single'`
+- (no `ui` key) `<input>` `.ui-required-input`
+
 ## Props
 
 Name | Type | Default | Description
@@ -18,6 +37,7 @@ Name | Type | Default | Description
 `clearable` | `boolean \| undefined` | `false` | Shows a clear button once something is selected.
 `invalid` | `boolean \| undefined` | `false` | Marks the field invalid. ORed with the nearest Field's `error` state.
 `size` | `"sm" \| "md" \| "lg" \| undefined` | `'md'` | Trigger size.
+`variant` | `"outline" \| "ghost" \| undefined` | `'outline'` | `'ghost'` drops the trigger's border and background, for a select inline in a row or toolbar; the chevron stays (hide it with `ui.chevron`).
 `filterable` | `boolean \| undefined` | `true` | Shows the built-in label search box atop the panel, auto-expanding ancestors of any match. `false` removes it entirely.
 `filterPlaceholder` | `string \| undefined` | `'Search...'` | Placeholder for the search box.
 `emptyText` | `string \| undefined` | `'No results found'` | Text shown when no nodes match the search or `items` is empty.
@@ -52,6 +72,7 @@ Name | Type | Description
 `value` | `{ selected: T[]; }` | Custom trigger content for the selected nodes.
 `header` | `any` | Content above the filter input (when `filterable` is on) or the tree.
 `node` | `{ node: T; depth: number; expanded: boolean; checked: boolean; indeterminate: boolean; disabled: boolean; toggleExpand: () => void; toggleSelect: () => void; findNode: (value: string \| number) => T \| undefined; findParent: (value: string \| number) => T \| null; removeNode: (value: string \| number) => boolean; }` | Custom row content for each node; the built-in row wrapper and behavior stay in place.
+`label` | `{ node: T; depth: number; expanded: boolean; checked: boolean; }` | Replaces a row's text only; its chevron, checkbox, indent and check mark stay.
 `empty` | `any` | Replaces `emptyText`.
 `footer` | `any` | Content below the tree.
 
@@ -59,8 +80,8 @@ Name | Type | Description
 
 Name | Type | Description
 --- | --- | ---
-`open-change` | `[value: boolean, details: PopoverOpenChangeDetails]` | Fires before the panel closes; `details.cancel()` keeps it open.
 `select` | `[node: T]` | Fires when you pick or toggle a node.
+`open-change` | `[value: boolean, details: PopoverOpenChangeDetails]` | Fires before the panel closes; `details.cancel()` keeps it open.
 `change` | `[value: string \| number \| (string \| number)[] \| null]` | Fires when you change the selection, including clear.
 `expand-change` | `[value: string \| number, expanded: boolean]` | Fires when a node expands or collapses, except during filter-driven auto-expansion.
 `update:modelValue` | `[value: string \| number \| (string \| number)[] \| null]` | Fires when `modelValue` changes (`v-model`).

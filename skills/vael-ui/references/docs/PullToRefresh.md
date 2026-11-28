@@ -6,6 +6,19 @@ A pull-down gesture at the top of a scroll container that triggers a refresh.
 import { PullToRefresh } from 'vael-ui' // or 'vael-ui/vapor'
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<div>`: root, takes a plain scoped class, gets your `class`
+  - `zone` `<div>`
+    - (no `ui` key) `<div>` `.ui-pull-to-refresh-center`
+      - `indicator` `<div>`: #indicator
+        - `bubble` `<div>`
+          - `arrow` `<svg>`
+        - `label` `<span>`
+  - (no `ui` key) `<div>` `.ui-pull-to-refresh-track`: #default
+
 ## Props
 
 Name | Type | Default | Description

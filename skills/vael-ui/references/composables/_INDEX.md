@@ -1,74 +1,76 @@
 # Composable reference index
 
-## Overlays & Confirmation
+## Overlays & confirmation
 
-- [confirmAction](./confirmAction.md): One function for async-aware confirm flows, either centered (`surface: 'dialog'`, the default) or anchored to a trigger (`surface: 'popover'`, requires `triggerEl`); a discriminated union on `surface` picks which options TypeScript actually offers you.
-- [useDialogService](./useDialogService.md): The imperative engine behind `<Dialog>` for dialogs opened from code instead of markup.
-- [usePopoverService](./usePopoverService.md): The imperative engine behind `<Popover>` for anchored popovers opened from code instead of markup.
-- [useToast](./useToast.md): Imperative toasts: call `toast(title, options)` from anywhere, no component context needed.
-- [useTour](./useTour.md): The headless state machine behind `<Tour>` — index/group bookkeeping, step navigation, and the `onBeforeEnter`-await sequencing, with zero DOM or rendering baked in.
+- [confirmAction](./confirmAction.md): A confirm step, shown as a centered dialog or a popover anchored to a trigger, that waits for your async handler before it closes.
+- [useDialogService](./useDialogService.md): Opens any component as a dialog from code instead of markup.
+- [usePopoverService](./usePopoverService.md): Opens any component as an anchored popover from code instead of markup.
+- [useToast](./useToast.md): Shows toast notifications from anywhere in your app, with variant shortcuts and a promise helper that swaps a loading toast for success or error.
+- [useTour](./useTour.md): The step and group navigation behind Tour, as headless state with no DOM or rendering.
+- [useOverlayState](./useOverlayState.md): Whether a vael-ui overlay is open, and whether a modal one covers the page.
 
-## Positioning & Data
+## Positioning & data
 
-- [useFloatingPosition](./useFloatingPosition.md): The positioning engine behind `Popover`, `Menu`, and `Tooltip`.
-- [useVirtualizer](./useVirtualizer.md): Windowed rendering for long lists: only the visible rows (plus overscan) exist in the DOM.
-
-## Motion
-
-- **The motion system** (`useMotion`, `vAnimate`, `settled`, `parseMotionStyle`, `MotionStyle`, the `*Motion` types): see the [Motion guide](../guides/motion.md). The composables below are the pieces behind it, for motion of your own.
-- [mapRange](./mapRange.md): Maps a number from one range onto another, held at the ends, with more points to bend the line. Feed it a getter to `v-animate` live values: `rotate: () => mapRange(drag.x.value, [-300, 300], [-20, 20])`.
-- [springEasing](./springEasing.md): A spring as a CSS `linear()` curve and settle time, for `element.animate()` or a transition; the curve behind `ConfigProvider`'s `:motion="{ spring }"`.
-- [useHaptic](./useHaptic.md): Haptic feedback with `selection`, `impact`, `notification`, `vibrate` and `intensity`; `ConfigProvider` `haptics` sets it app-wide and turns on vael-ui's own.
-- [useSpringValue](./useSpringValue.md): vael-ui's spring engine: the physics behind Sortable, Tree and DataTable reordering, and behind every sliding indicator set to spring mode. Also exports `createSpring` and `stepSpring`.
-- [useAnimate](./useAnimate.md): `animate()` and `useAnimate()`: motion an event starts, on one element or as a sequence of steps with typed `at` names; every option, the `at` forms and the controls.
-- [useTween](./useTween.md): A number that eases to each new value of its source, from wherever it is, on the app's spring or a duration you give: totals, percentages, values you draw.
-- [useScrollProgress](./useScrollProgress.md): Scroll progress as a ref from 0 to 1: the page's, from top to bottom, or an element's way through the screen (or a scrolling container). Feed it to `v-animate`'s `progress` as a getter.
-- [useScrollLength](./useScrollLength.md): How far the page or a container can scroll, in px, kept current; with `useScrollProgress`, the distance scrolled.
-- [settled](./settled.md): Resolves once nothing vael-ui started is still animating, for tests.
-- [useTabIndicator](./useTabIndicator.md): The sliding selection indicator behind Tabs, SelectButton, Pagination and MenuList, and behind the active option in Select, Combobox and CommandPalette.
-- [useHoverIndicator](./useHoverIndicator.md): The sliding hover highlight behind every vael-ui list: Select, Menu, Tree, DataTable, Tabs, Pagination, Calendar and the rest.
+- [useFloatingPosition](./useFloatingPosition.md): The positioning engine behind Popover, Menu and Tooltip.
+- [useVirtualizer](./useVirtualizer.md): Renders only the visible rows of a long list, so the DOM stays small.
 
 ## Utilities
 
-- [useAsyncLoading](./useAsyncLoading.md): Tracks every in-flight promise passed to `run()`.
-- [useColorScheme](./useColorScheme.md): Drives `document.documentElement.dataset.theme` from a `system` / `light` / `dark` mode.
-- [useNumberFormat](./useNumberFormat.md): Locale-aware number formatting and parsing, both directions kept perfectly in sync.
-- [useFieldControl](./useFieldControl.md): Wires a custom form control into the nearest `<Field>`: id/label association, `aria-describedby`/`aria-invalid`/`aria-required`, and reporting focus/filled state so Field can move a floating label or flip `data-filled`.
-- [useScrollLock](./useScrollLock.md): Locks scrolling on an element, `document.body` by default.
-- [preventFocusZoom](./preventFocusZoom.md): Stops iOS zooming into form fields under 16px by adding `maximum-scale=1` on iOS only; call it once in `main.ts`.
+- [useAsyncLoading](./useAsyncLoading.md): Tracks every async task you run through it, and stays loading until all of them settle.
+- [useColorScheme](./useColorScheme.md): Switches between light, dark and system modes, and can spread the new scheme in a circle from a click.
+- [useHaptic](./useHaptic.md): Plays haptic feedback on phones that support it: a light tick, a bump, a short success, warning or error pattern, or your own.
+- [preventFocusZoom](./preventFocusZoom.md): Stops iOS from zooming in when a form field gets focus, so fields can match the rest of your text size.
+- [useNumberFormat](./useNumberFormat.md): Formats and parses numbers for a locale with the same options, so typed text and its formatted display always match.
+- [useFieldControl](./useFieldControl.md): Connects a custom form control to the nearest Field: its id, ARIA attributes, and focus and filled state.
+- [useScrollLock](./useScrollLock.md): Locks scrolling on the page or any element without a layout shift, as dialogs do while they’re open.
 
-## Drag & Drop
+## Motion
 
-- [useDrag](./useDrag.md): Move one element freely and decide where it goes when let go: a card deck, a swipe to dismiss, a draggable dialog (`handle`). Springs on the throw's speed; `x`/`y` are live for `v-animate` getters.
-- [useWheel](./useWheel.md): A position along a list of items that you drag, throw, scroll or step with keys, and that rests on one item: a wheel picker, carousel, coverflow.
-- [usePanZoom](./usePanZoom.md): Pan and zoom one element: drag, pinch, double tap, ctrl and wheel, keys. A photo viewer, a map, a lightbox. `scale` is live.
-- [useDragSelect](./useDragSelect.md): Drag across empty space to select the items the band touches (rubber-band selection), with an optional spring and a `stretch` for a bowed band.
-- [useSortable](./useSortable.md): The spring-driven drag-to-reorder engine behind `<Sortable>`, `<Tree>`'s nested reorder, and `<DataTable>`'s column reorder — pointer and keyboard drive the same grabbed state, and all ordering/nesting decisions live in pure, independently-tested functions.
-- [useSortableGroup](./useSortableGroup.md): Cross-container drag — the primitive a Kanban-style board is built from, not a component.
-- [moveTreeNode](./moveTreeNode.md): Moves for a reorderable tree. Also exports `isDescendantOf`.
-- [useFileDrop](./useFileDrop.md): The drag-and-drop half of FileUpload.
+- **The motion system** (`useMotion`, `vAnimate`, `parseMotionStyle`, `MotionStyle`, the `*Motion` types): see the [Motion guide](../guides/motion.md). The pages below are the pieces behind it, for motion of your own.
 
-## Headless engines
+- [useAnimate](./useAnimate.md): Plays motion from your code, for something an event starts: a wrong code shaking, an item flying to the cart, a success card building in.
+- [useSpringValue](./useSpringValue.md): Interruptible spring physics in three forms: a reactive value, an imperative spring that writes each frame without re-rendering, and the pure step function behind both.
+- [useTween](./useTween.md): A number that eases to each new value of its source, from wherever it is: a cart total, a percentage, a value you draw yourself.
+- [useScrollProgress](./useScrollProgress.md): Scroll progress as a ref from 0 to 1: the page's, or an element's way through the screen.
+- [useScrollLength](./useScrollLength.md): How far the page or a container can scroll, in px, as a ref.
+- [settled](./settled.md): Resolves once nothing vael-ui started is still animating, everywhere or on one element.
+- [useTabIndicator](./useTabIndicator.md): The sliding selection indicator behind Tabs, SelectButton, MenuList and Pagination.
+- [useHoverIndicator](./useHoverIndicator.md): The sliding hover and keyboard highlight behind vael-ui’s lists.
+- [springEasing](./springEasing.md): Turns a spring into a CSS linear() curve and its settle time.
+- [mapRange](./mapRange.md): Turns one number into another by lining up two ranges: a drag's offset into a tilt, a scroll into an opacity.
+
+## Drag & drop
+
+- [useDrag](./useDrag.md): A drag that decides on release: the element follows the pointer, then goes where you return on a spring that keeps the throw's speed.
+- [useWheel](./useWheel.md): A position you drag, throw, scroll or step along a line of items, resting on one: a picker drum, a carousel, a pager.
+- [usePanZoom](./usePanZoom.md): Pans, pinches and zooms content in a box: an image, a map, a diagram.
+- [useDragSelect](./useDragSelect.md): Drag across empty space in a box to select what the band touches.
+- [useSortable](./useSortable.md): The drag-to-reorder engine behind `<Sortable>`, nested reordering in `<Tree>` and column reordering in `<DataTable>`, with rows that move on springs.
+- [useSortableGroup](./useSortableGroup.md): Moves items between lists, the building block for a Kanban-style board.
+- [moveTreeNode](./moveTreeNode.md): Moves a node and its subtree to a new parent and index, in place.
+- [useFileDrop](./useFileDrop.md): Turns any element into a drop target for files, with a drag-over state that holds steady over child elements and ignores dragged text or links.
+
+## Used with a component
 
 Each drives one component and renders nothing. Reach for one when a component's slots can't give you the markup you need.
 
-- [useTabs](./useTabs.md) (`<Tabs>`): The keyboard engine behind `<Tabs>`: selection, roving focus and arrow key navigation from the APG tabs pattern.
+- [useTabs](./useTabs.md) (`<Tabs>`): The keyboard engine behind `<Tabs>`: selection, roving focus and arrow key navigation from the ARIA Authoring Practices Guide (APG) tabs pattern.
 - [useMenu](./useMenu.md) (`<Menu>`): The keyboard engine behind `<Menu>`, `<MenuList>` and the SpeedDial actions: roving focus, wrapping arrow keys, Home and End, and typeahead.
-- [useListbox](./useListbox.md) (`<Select>`): The active option and keyboard engine behind `<Select>` and `<Combobox>`.
-- [useToolbar](./useToolbar.md) (`<Toolbar>`): The engine behind `<Toolbar>`: one Tab stop for the whole toolbar, arrow keys between its controls (APG toolbar pattern), and Priority+ overflow.
-- [useCollapse](./useCollapse.md) (`<Collapsible>`): The height animation behind `<Collapsible>` and `<AccordionItem>`.
+- [useListbox](./useListbox.md) (`<Select>`): Tracks the active option while focus stays on a trigger or input, for a select or combobox of your own with Select’s keyboard behavior.
+- [useToolbar](./useToolbar.md) (`<Toolbar>`): The engine behind `<Toolbar>`: one Tab stop for the whole toolbar, arrow keys between its controls (the APG toolbar pattern), and Priority+ overflow.
+- [useCollapse](./useCollapse.md) (`<Collapsible>`): Animates any element of yours open and shut to its content height, with the timing from your own CSS transition.
 - [useTooltip](./useTooltip.md) (`<Tooltip>`): The headless tooltip behind `<Tooltip>`: open and close delays, a warm group in which the next tooltip opens at once and glides from the last one, hover onto the tooltip, Escape, and touch long-press.
-- [useTooltipCore](./useTooltipCore.md) (`<Tooltip>`): `useTooltip` without its trigger hover, focus and press listeners, so one tooltip can serve many triggers through event delegation.
-- [usePopover](./usePopover.md) (`<Popover>`): The headless popover behind `<Popover>`, `<Menu>`, `<Select>`, `<Combobox>`, `<DatePicker>` and `<TreeSelect>`.
+- [usePopover](./usePopover.md) (`<Popover>`): Positions a panel you open yourself and closes it on Escape or an outside press, for an anchored panel of your own markup.
 - [useDialog](./useDialog.md) (`<Dialog>`): The headless modal behavior behind `<Dialog>`: a cancelable close, Escape through the shared layer stack, a Tab focus trap, scroll lock, initial focus and focus return, and optional back-button dismiss.
 - [useDataTableContext](./useDataTableContext.md) (`<DataTable>`): Reaches the nearest `<DataTable>`'s sort and selection state from a component rendered inside it, such as a custom cell.
-- [useSlider](./useSlider.md) (`<Slider>`): The headless engine behind `<Slider>`.
+- [useSlider](./useSlider.md) (`<Slider>`): Turns a drag or the arrow keys into a value or a range on a track, for a scrubber or range picker of your own that Slider can’t draw.
 - [useKnob](./useKnob.md) (`<Knob>`): The headless engine behind `<Knob>`: a value on a 270° sweep, from −135° to +135° with the gap at the bottom.
 - [useDial](./useDial.md) (`<Dial>`): The headless engine behind `<Dial>`: a value you turn like a jog wheel, with no fixed sweep.
-- [useResizable](./useResizable.md) (`<Resizable>`): The headless drag and keyboard engine behind `<Resizable>`.
-- [useDock](./useDock.md) (`<Dock>`): The magnification engine behind `<Dock>`.
-- [dockFalloff, dockItemSize, dockItemSizes](./dockFalloff.md) (`<Dock>`): The pure, DOM-free size math `useDock` runs on every pointer move.
-- [useSwipeReveal](./useSwipeReveal.md) (`<SwipeToReveal>`): The drag engine behind `<SwipeToReveal>`.
-- [resolveSwipeCommit](./resolveSwipeCommit.md) (`<SwipeToReveal>`): The pure open or close decision `useSwipeReveal` makes on release.
-- [useSheetDrag](./useSheetDrag.md) (`<BottomSheet>`): The drag and snap engine behind `<BottomSheet>`.
-- [usePullToRefresh](./usePullToRefresh.md) (`<PullToRefresh>`): The gesture engine and state machine behind `<PullToRefresh>`.
+- [useResizable](./useResizable.md) (`<Resizable>`): Resizes a panel from a drag handle or the arrow keys, for a sidebar, split view or window whose handle lives apart from the panel.
+- [useDock](./useDock.md) (`<Dock>`): Grows the items near the pointer and spreads their neighbors apart, for a magnifying dock or toolbar of your own markup.
+- [dockItemSizes](./dockItemSizes.md) (`<Dock>`): The pure, DOM-free size math `useDock` runs on every pointer move.
+- [useSwipeReveal](./useSwipeReveal.md) (`<SwipeToReveal>`): Drags a row sideways to uncover the actions behind it, for swipe-to-delete or archive rows of your own markup.
+- [resolveSwipeCommit](./resolveSwipeCommit.md) (`<SwipeToReveal>`): Decides whether a released row opens or closes, as `useSwipeReveal` does.
+- [useSheetDrag](./useSheetDrag.md) (`<BottomSheet>`): Drags a panel between snap points and dismisses it on a flick down, for a bottom sheet of your own.
+- [usePullToRefresh](./usePullToRefresh.md) (`<PullToRefresh>`): Pulls a list down from its top and runs your refresh on release, for a pull-to-refresh with an indicator of your own.
+- [useTooltipCore](./useTooltipCore.md) (`<Tooltip>`): `useTooltip` without its trigger hover, focus and press listeners, so one tooltip can serve many triggers through event delegation.

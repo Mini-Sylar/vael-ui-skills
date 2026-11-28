@@ -6,6 +6,30 @@ Wraps a form control with a label, help text, and error message, wired together 
 import { Field } from 'vael-ui' // or 'vael-ui/vapor'
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<div>`: root, takes a plain scoped class, gets your `class`
+  - `control` `<div>`
+    - `label` `<label>`: #label
+    - `group` `<div>`: only when `$slots.prepend || $slots.append`, #default
+      - `prepend` `<span>`: #prepend
+      - `append` `<span>`: #append
+  - `description` `<p>`: #description
+  - `error` `<p>`: #error
+
+## CSS variables
+
+Set them on the component (its `class` or `ui.root`) or any element around it.
+
+Variable | Default | Description
+--- | --- | ---
+`--ui-field-cell-bg` | `var(--ui-muted)` | Joined cells (an `attached` label, `#prepend`, `#append`) take their colors from `--ui-field-cell-bg` and `--ui-field-cell-color`.
+`--ui-field-cell-color` | `var(--ui-text-muted)` | Joined cells (an `attached` label, `#prepend`, `#append`) take their colors from `--ui-field-cell-bg` and `--ui-field-cell-color`.
+`--ui-field-cell-font-size` | several, by variant or state |
+`--ui-field-cell-radius` | several, by variant or state |
+
 ## Props
 
 Name | Type | Default | Description

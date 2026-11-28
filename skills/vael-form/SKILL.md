@@ -4,10 +4,10 @@ description: Use whenever writing, editing, reviewing or debugging a Vue form th
 license: MIT
 metadata:
   author: Mini-Sylar
-  version: 1.0.0
+  version: 1.1.0
 ---
 
-# vael-form `vael-form@0.0.3`
+# vael-form `vael-form@0.0.4`
 
 Vue-first forms on [Standard Schema](https://standardschema.dev): Zod, Valibot, ArkType, Yup, Joi, Effect… One composable (`useForm`), no components, no directives, no dependency on vael-ui. Works with plain inputs and any component library, in VDOM and Vapor. Peer: `vue ^3.5.0 || ^3.6.0-0`.
 
@@ -23,14 +23,14 @@ Vue-first forms on [Standard Schema](https://standardschema.dev): Zod, Valibot, 
 ## Hard rules
 
 1. **Destructure `model`, then `v-model` the ref.** `const { email, address } = model` and `v-model="email"`, `v-model="address.street"`. `v-model="model.email"` in a template doesn't unwrap (Vue unwraps top-level refs only). In the script it's `email.value`.
-2. **Every input gets `v-bind="attrs.x"`.** It carries `id`, `name`, `aria-invalid`, `aria-describedby`, the schema's limits and `onFocusout`, which marks the field as left. Without it the default `'edited'` mode never shows the error and submit can't focus the field.
+2. **Every input gets `v-bind="attrs.x"`.** It carries `id`, `name`, `aria-invalid`, `aria-describedby`, the schema's limits and `onFocusout`, which marks the field as left. Without it the default `'edited'` mode shows no error before a submit, and submit can't focus the field.
 3. **The form is `<form novalidate @submit="handleSubmit">`.** No `.prevent` (it prevents for you). Don't put `required` on a control: that starts the browser's own validation. The schema is the truth; `attrs` adds `aria-required` from it, and vael-ui `Field`'s `required` is only the marker plus ARIA.
 4. **Give each error a home with its id.** Plain inputs: `<p :id="attrs.x.errorId">{{ errors.x }}</p>`, kept in the page with a `min-height` so it doesn't shift the layout. With vael-ui: `<Field :error="errors.x">` renders it and merges `aria-describedby`; don't add a second `<p>`.
-5. **No `role="alert"` or `aria-live` on field errors.** A failed submit focuses the first invalid field, which announces it with its description. (vael-ui 0.5.5's `Field` dropped `role="alert"` for this reason.)
-6. **A group of radios or checkboxes is one field.** `attrs.x` goes on the `<fieldset>` or the `RadioGroup`, `v-model` on each option. The field counts as left when focus leaves the group.
+5. **No `role="alert"` or `aria-live` on field errors.** A failed submit focuses the first invalid field (for a group, its checked radio or its first enabled control), which announces it with its description. (vael-ui 0.5.5's `Field` dropped `role="alert"` for this reason.)
+6. **A group of radios or checkboxes is one field.** `attrs.x` goes on the `<fieldset>` (with a `<legend>`) or the vael-ui `RadioGroup`, `v-model` on each option. The field counts as left when focus leaves the group. Never wrap a checkbox group in vael-ui's `Field`: it labels one control.
 7. **Lists live on `field('members')`.** `v-for="item in list.items" :key="item.key"`, bind `item.field.name.value` / `.attrs` / `.error`. Never key rows by index.
-8. **Async checks go in `rules`, sync checks in the schema.** A rule gets `{ signal }`, is debounced, aborted when stale, skipped while the schema already fails at that path, and sets `pending`. Don't write an async `refine` that calls an API.
-9. **Server errors go back with `form.setErrors({ email: '…' })`.** They show at once, clear when that field changes, and clear on the next submit. Don't keep them in your own ref.
+8. **Async checks go in `rules`, sync checks in the schema.** A rule gets `{ signal }`, waits `debounce` ms (default 0), is aborted when stale, skipped while the schema already fails at that path, and sets `pending`. Don't write an async `refine` that calls an API.
+9. **Server errors go back with `form.setErrors({ email: '…' })`.** They show at once, clear when that field (or a field inside that group, or a list operation on that list) changes, and clear on the next submit. Don't keep them in your own ref.
 10. **`handleSubmit(fn)` is made in the script.** `const save = handleSubmit(fn)` then `@submit="save"`. An inline `@submit="handleSubmit(fn)"` only creates the handler.
 11. **Call `form.watch(path, …)` through the form** (or rename it): destructured `watch` shadows Vue's. `email.watch` / `form.watch` hear user edits and `setValue` only, not `reset()`, `setValues()` or loaded defaults.
 12. **Messages come from your catalog, not an error map.** Install `formPlugin` with your i18n once and put the keys under `formKit`; don't write a Zod error map or translate inside the schema. One custom message: `.min(8, 'Pick a longer name')`, or `msg('errors.key')` to translate it.
@@ -57,13 +57,13 @@ app.use(formPlugin, { i18n: i18n.global, showErrors: 'edited' })
 | Vapor | Nothing changes: same import, same API, in `<script setup vapor>` and Vapor-in-VDOM |
 | Nuxt | `modules: ['@nuxtjs/i18n', 'vael-form/nuxt']`, options under `vaelForm` (`showErrors`, `keyPrefix`, `i18n`, `autoImports`). Auto-imports `useForm`, `useFormContext`, `useField`, `msg` |
 | SSR | Ids come from `useId()`; the server render shows no errors. Forms made outside a component need `id` |
-| One subtree's config | `provideFormConfig(computed(() => ({ i18n })))` |
+| One subtree's config | `provideFormConfig(computed(() => ({ i18n })))`; replaces the app's config there, not merged |
 
 Details: [setup.md](./references/guides/setup.md).
 
 ### 2. Write the schema
 
-One schema holds every rule and always runs on every change; cross-field rules (`refine` with `path`) need nothing extra. Transforms live in the schema: the field keeps what the user typed, `onSubmit` gets the output (`z.coerce.number()` arrives as a number). Zod 4/Mini/3, Valibot and ArkType map to your catalog and give `attrs` their limits; Yup, Joi (`.prefs({ abortEarly: false })`) and Effect (`Schema.toStandardSchemaV1`) show their own text. No schema library: `validate: { email: [required, email] }`. [validation.md](./references/guides/validation.md).
+One schema holds every rule and always runs on every change; cross-field rules (`refine` with `path`) need nothing extra. Transforms live in the schema: the field keeps what the user typed, `onSubmit` gets the output (`z.coerce.number()` arrives as a number). Zod 4, Zod Mini, Zod 3, Valibot and ArkType map to your catalog; only Zod 4 (classic), Valibot and ArkType also give `attrs` their limits and make nested groups exist before the data. Yup, Joi (`.prefs({ abortEarly: false })`) and Effect (`Schema.toStandardSchemaV1` in Effect 4, `Schema.standardSchemaV1` in Effect 3) show their own text. No schema library: `validate: { email: [required, email] }`. [validation.md](./references/guides/validation.md).
 
 ### 3. Make the form
 
@@ -93,8 +93,8 @@ State is refs you can destructure: `valid`, `dirty`, `touched`, `pending`, `subm
 | Plain text, email, textarea, date, select | `<input v-model="email" v-bind="attrs.email" />` + `<p :id="attrs.email.errorId">{{ errors.email }}</p>` |
 | Number | `v-model.number`, or `z.coerce.number()` in the schema |
 | One checkbox | `v-model` on a `boolean` field |
-| Checkbox group / radios | list (or enum) field; `v-model` + `:value` on each, `attrs` on the `<fieldset>`; radios share a `name` |
-| vael-ui | `<Field label="Email" :error="errors.email"><Input v-model="email" v-bind="attrs.email" /></Field>`. Same for `Select`, `InputNumber`, `Textarea`, `Checkbox`, `Switch`; `RadioGroup` takes the `attrs`. The Field's id wins so its label still names the control |
+| Checkbox group / radios | list (or enum) field; `v-model` + `:value` on each, `attrs` on a `<fieldset>` with a `<legend>`, error `<p :id="attrs.x.errorId">`; radios share a `name` |
+| vael-ui | `<Field label="Email" :error="errors.email"><Input v-model="email" v-bind="attrs.email" /></Field>`. Same for `Select`, `InputNumber`, `Textarea`, one `Checkbox`, `Switch` and `RadioGroup` (which takes the `attrs` on its group). The Field's id wins so its label still names the control. A checkbox group is a `<fieldset>`, not a `Field` |
 | A library whose passed `id` replaces its own | `:name="attrs.email.name" @focusout="attrs.email.onFocusout"` only |
 | A reusable input | prop `field: Field<string>` from `form.field('email')`, or `useField(() => props.name)` |
 | A child component / step | `useFormContext<typeof schema>()` |

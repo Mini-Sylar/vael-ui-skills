@@ -15,6 +15,30 @@ const items = ref([{ label: 'Bold', value: 'bold', checked: true, keepOpen: true
 function onSelect(item) { item.checked = !item.checked }
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- (no `ui` key) `<span>` `.ui-menu-trigger`: root, takes a plain scoped class, #trigger
+- `positioner` `<div>`: teleported to `body`, takes a plain scoped class
+  - `panel` `<div>`: takes a plain scoped class, gets your `class`
+    - `header` `<div>`: takes a plain scoped class, #header
+    - (no `ui` key) `<div>` `.ui-menu-body`
+      - (no `ui` key) `<button>` (its `as`) `.ui-menu-item`: #item
+        - `icon` `<span>`: takes a plain scoped class
+        - (no `ui` key) `<span>` `.ui-menu-item-label`: #label
+        - `chevron` `<span>`: takes a plain scoped class
+      - (no `ui` key) `<MenuSelf>`
+    - `footer` `<div>`: takes a plain scoped class, #footer
+
+## CSS variables
+
+Set them on the component (its `class` or `ui.root`) or any element around it.
+
+Variable | Default | Description
+--- | --- | ---
+`--ui-menu-icon-size` | `1em` |
+
 ## Props
 
 Name | Type | Default | Description
@@ -53,9 +77,9 @@ Name | Type | Description
 
 Name | Type | Description
 --- | --- | ---
+`select` | `[item: T]` | Fires when a data-driven row is activated, including rows in submenus.
 `active` | `[value: boolean]` | Fires when the pointer enters or leaves any submenu row or panel in this subtree; a parent menu uses it to stay open.
 `open-change` | `[value: boolean, details: PopoverOpenChangeDetails]` | Fires before the menu closes, with the reason; `details.cancel()` keeps it open.
-`select` | `[item: T]` | Fires when a data-driven row is activated, including rows in submenus.
 `collapse` | `[]` | Fires on ArrowLeft inside the menu (ArrowRight right to left); a parent menu uses it to close this submenu.
 `update:open` | `[value: boolean]` | Fires when `open` changes (`v-model:open`).
 

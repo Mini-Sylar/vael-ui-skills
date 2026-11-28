@@ -15,14 +15,7 @@ Each component's reference file ends with a **Motion** section: its motion type,
 
 ## Units
 
-| Value | Unit |
-| --- | --- |
-| `duration` | milliseconds, or a token by name such as `'enter'` |
-| `delay`, `stagger`, `spring.response` | seconds |
-| `x`, `y`, `blur` as a number | px (`x` mirrors in right-to-left layouts) |
-| `rotate` as a number | degrees |
-| `opacity`, `scale` | no unit; two-axis scale is a string: `scale: '0.9 1.1'` |
-| any other CSS property | as CSS writes it (`borderRadius: '12px'`, `backgroundColor: '#22c55e'`) |
+Every unit is in one table: [vael-motion: Units](../../../vael-motion/SKILL.md#units). Check it before you write a `duration`, `delay` or `stagger`.
 
 A string goes straight to CSS, so `y: '100%'` and `x: '2rem'` work.
 
@@ -66,7 +59,7 @@ Keep the built-in look and change only how it moves.
 
 Bind the values to refs to retune live. Crossfades such as AnimatedText keep their own short timing. `ConfigProvider`'s `indicator` sets the sliding indicators on their own: `'glide'` (default), `'instant'`, or a spring.
 
-On a component, a `duration` and `easing` work the same way: `:motion="{ duration: 180, easing: 'out' }"`. `ConfigProvider` takes only a spring, or a full style (see [App-wide styles](#app-wide-styles)).
+On a component, a `duration` and `easing` work the same way: `:motion="{ duration: 180, easing: 'out' }"`. `ConfigProvider` takes a spring, `valueSwap`, or a full style (see [App-wide styles](#app-wide-styles)).
 
 For your own CSS or `element.animate()`, `springEasing(spring)` turns a spring into a `linear()` easing and its settle time in ms:
 
@@ -95,7 +88,7 @@ const motion: DialogMotion = {
 <Dialog v-model:open="open" title="Invite a teammate" :motion="motion" />
 ```
 
-Leave `exit` unset and the part leaves quietly: a fade with a slight shrink (`scale: '0.97'`). Closes are capped at about 200 ms whatever the spring.
+Leave `exit` unset and the part leaves quietly: a fade with a slight shrink (`scale: '0.97'`). Closes play on the exit token (150 ms) whatever timing you give; a value with its own timing (`x: { value, spring }`) keeps it.
 
 A value written as a function receives `where`: `direction` in a swap (`1` forward, `-1` back), `index` and `count` in a list.
 
@@ -104,6 +97,7 @@ A value written as a function receives `where`: `direction` in a swap (`1` forwa
 `states` animates a part while the component is in a state. A plain value is **held** while the state is on. An array **plays once** each time the state turns on.
 
 ```ts
+import { computed } from 'vue'
 import type { AccordionMotion, ButtonMotion, InputMotion, SwitchMotion } from 'vael-ui'
 
 // Pressed: held while pressed
@@ -112,10 +106,11 @@ const press: ButtonMotion = { states: { active: { root: { scale: '0.96' } } } }
 // Invalid: plays once on entering the state
 const shake: InputMotion = { states: { invalid: { root: { x: [0, -6, 6, -3, 0] } } } }
 
-// And again on each wrong code while it stays invalid: `replay` plays it again while it's on
-const again: InputMotion = {
+// And again on each wrong code while it stays invalid: `replay` plays it again while it's on.
+// A computed, so `replay` changes with `attempts`.
+const again = computed<InputMotion>(() => ({
   states: { invalid: { root: { x: [0, -6, 6, -3, 0] }, replay: attempts.value } },
-}
+}))
 
 // Open: the chevron turns, on a spring
 const chevron: AccordionMotion = {
@@ -127,8 +122,6 @@ const chevron: AccordionMotion = {
 const squash: SwitchMotion = { states: { active: { thumb: { scale: '1.15 0.9' } } } }
 ```
 
-To shake again on a second failed submit, the state has to turn off and on: set `invalid` to `false`, then back to `true` on the next frame.
-
 Each component's reference lists its states. Some to know: `hover` reacts to a mouse only, never to touch. `active` is pressed (pointer, Space or Enter). Switch, Checkbox and Radio have `unchecked`, so turning one off can animate too. Toaster plays its states (`loading`, `success`, `error`, `warning`, `info`) when a toast changes variant, such as a promise toast that ends in `error`.
 
 **Repeated parts** play their states one element at a time: a Stepper's `current`, `completed` and `upcoming` circles, each Dock item's `hover` and `selected`, each OtpInput `cell`. Write the value as a function to use the element's `index`:
@@ -139,7 +132,7 @@ import type { OtpInputMotion, StepperMotion } from 'vael-ui'
 // Only the step that becomes current pops
 const steps: StepperMotion = {
   states: {
-    current: { circle: { scale: { value: [1, 1.15, 1], duration: 400, easing: 'ease-out' } } },
+    current: { circle: { scale: { value: [1, 1.15, 1], duration: 400, easing: 'out' } } },
   },
 }
 
@@ -311,11 +304,11 @@ async function guard() {
 
 **Keep content mounted.** `force-mount` keeps the content and its state while closed (shown with `v-show`). The built-in look then doesn't play; give `motion` values or hooks if you want it to animate.
 
-**Lifecycle.** Dialog and Popover emit `after-enter` and `after-leave`, and their default slot gets `phase` (`'entering' | 'entered' | 'leaving' | 'left'`). A component that's open on page load renders open, without animating.
+**Lifecycle.** Dialog and Popover emit `after-enter` and `after-leave`. Their default slot, and Drawer's, gets `phase` (`'entering' | 'entered' | 'leaving' | 'left'`). A component that's open on page load renders open, without animating.
 
 ### Your elements inside an overlay
 
-Name your elements in `targets` and mark them with the slot's `target('name')` (Dialog, Drawer, BottomSheet, Popover) or with `v-animate:name` (any overlay). `after` times them against each other and against the component's own parts.
+Name your elements in `targets` and mark them with the slot's `target('name')` (Dialog, Drawer, Popover) or with `v-animate:name` (any overlay; BottomSheet content uses this). `after` times them against each other and against the component's own parts.
 
 ```vue
 <script setup lang="ts">
@@ -452,14 +445,20 @@ On one element, a component's `:motion` wins over `v-animate`.
 For motion an event starts (a wrong code shakes the field, an added item bumps the cart badge), `animate(target, values, options)` plays `v-animate`'s values and timing from code. The target is an element, a component, an array, or a selector. It goes from where the element is (or through your keyframes), and the end stays as the element's own style; a new call on the same element carries on from where the last one is. It follows the `ConfigProvider` spring, `motion: false` (jumps to the end) and reduced motion (only fades and colors animate).
 
 ```ts
-import { animate, useAnimate } from 'vael-ui/motion'
+import { animate } from 'vael-ui/motion'
 
 const run = animate(field.value, { x: [0, -8, 8, -4, 0] }, { duration: 300 })
 await run // finished; never for repeat: Infinity
 run.pause(); run.play(); run.reverse(); run.stop(); run.finish()
-run.time = 120; run.speed = 2
+run.time = 120 // ms
+run.speed = 2
+```
 
-// Selectors inside an element of the component; runs stop on unmount.
+```ts
+import { useTemplateRef } from 'vue'
+import { useAnimate } from 'vael-ui/motion'
+
+// In a component: selectors inside one of its elements; runs stop on unmount.
 const { animate } = useAnimate(useTemplateRef('row'))
 animate('.badge', { scale: [1, 1.4, 1] }, { spring: 'bouncy' })
 animate('.item', { opacity: [0, 1] }, { stagger: 0.05 })
@@ -499,7 +498,7 @@ Dragging has its own section: [Gestures](#gestures).
 
 ### Tween a number
 
-`useTween(source, options?)` is a number that eases to each new value of its source, from wherever it is: a total, a percentage, something you draw. It rides the app's spring unless you give a `spring`, or a `duration` and `easing`, and jumps with motion off or reduced motion. For a value that should keep its speed through a change (one following a drag), use `useSpringValue`.
+`useTween(source, options?)` is a number that eases to each new value of its source, from wherever it is: a total, a percentage, something you draw. It rides the app's spring (the nearest `ConfigProvider`'s, else vael-ui's default) unless you give a `spring`, or a `duration` and `easing`, and jumps with motion off or reduced motion. For a value that should keep its speed through a change (one following a drag), use `useSpringValue`.
 
 ```ts
 import { useTween } from 'vael-ui/motion'
@@ -620,7 +619,7 @@ const drag = useDrag({
 
 **Rules for every gesture:**
 
-1. **Tracking is 1:1.** While the pointer is down the element is the finger: no easing, no spring, no CSS `transition`. `useDrag`, `useWheel` and `usePanZoom` write `translate` directly. Don't re-render per move: read `x`, `y`, `scale` and `position` in `v-animate` getters.
+1. **Tracking is 1:1.** While the pointer is down the element is the finger: no easing, no spring, no CSS `transition`. `useDrag` and `usePanZoom` write `translate` directly; `useWheel` writes a CSS variable on each item. Don't re-render per move: read `x`, `y`, `scale` and `position` in `v-animate` getters.
 2. **Release on a spring that keeps the speed.** Decide from `projected` (where the throw would land), not from where the finger lifted: a short fast flick commits, a slow drag past the middle commits, a slow drag short of it goes home. Distance or speed, not distance only.
 3. **Bounce only on a hand's release.** The composables give a thrown element a little give and settle `throwTo`, `reset` and keys without any: a button applied no force. Don't give a button's move a bouncier spring.
 4. **Catch it mid-flight.** A new press takes over from where the element is. Never use a keyframe animation on anything a gesture can touch.
@@ -716,7 +715,7 @@ They run once a motion has played, so the next step never guesses a duration. Wi
 
 | Where | Callbacks | They get |
 | --- | --- | --- |
-| An overlay's `motion` (Dialog, Drawer, Popover, …) | `onAfterEnter` once fully open, `onAfterLeave` once fully closed, as its `@after-enter` / `@after-leave` | its parts by name |
+| An overlay's `motion` (Dialog, Drawer, Popover, …) | `onAfterEnter` once fully open, `onAfterLeave` once fully closed (Dialog and Popover also emit `@after-enter` / `@after-leave`) | its parts by name |
 | A list's `motion` (Toaster, FileUpload, SpeedDial, DataTable, …) | `onAfterEnter`, `onAfterLeave`, per item | the item's parts, `{ index }` |
 | A swap (Dialog, Popover, Calendar) | `onAfterSwap` once the new view is in | that view (Calendar: its grid), `{ direction }` |
 | A state | `states.invalid.onAfterEnter` once on and played; `.onAfterLeave` once off and settled back | parts by name; a repeated part (OtpInput's `cell`) is an array |
@@ -726,7 +725,7 @@ They run once a motion has played, so the next step never guesses a duration. Wi
 
 ```vue
 <!-- Close once the success tick has drawn in -->
-<svg v-if="saved" v-animate="{ initial: { scale: 0.25, opacity: 0 }, duration: 500, onAfterEnter: close }" />
+<svg v-if="saved" v-animate="{ initial: { scale: '0.9', opacity: 0 }, duration: 500, onAfterEnter: close }" />
 ```
 
 Chain them so each step plays on a still page: the tick's `onAfterEnter` closes the dialog, and the dialog's `onAfterLeave` applies the result (adds the row, shows the toast). Applied while the dialog fades, the page moves under it, the exit reads as a cut, and the new row's entrance is hidden.
@@ -743,6 +742,7 @@ const DIALOG: DialogMotion = {
 }
 ```
 
+<!-- check:skip -->
 ```ts
 // Start over once the shake has played
 states: {
@@ -854,11 +854,11 @@ export const appMotion: MotionStyle = {
 </ConfigProvider>
 ```
 
-- **Roles** take plain values, not parts: `overlay` (with `morph`, `surface`, `exitOrder`, `swap`, `resize`), `list` (with `stagger`, `leaving`, `appear`), `reveal`, `press` (`active`, `hover`) and `content` (your targets inside components). The `overlay` look is for centred overlays: a Drawer, or a Dialog on a side or edge, keeps its slide from the edge and takes only the `drawer` or `dialog` key and its own `motion`.
+- **Roles** take plain values, not parts: `overlay` (with `morph`, `surface`, `exitOrder`, `swap`, `resize`), `list` (with `stagger`, `leaving`, `appear`), `reveal`, `press` (`active`, `hover`) and `content` (your targets inside components). The `overlay` look is for centred overlays: a Drawer, or a Dialog on a side or edge, keeps its slide from the edge and takes only the `drawer` (or a BottomSheet's `bottomSheet`) and `dialog` keys and its own `motion`.
   - `overlay`: Dialog, Drawer, BottomSheet, Popover, Menu, Tooltip, and the Select, Combobox, DatePicker and TreeSelect panels
   - `list`: Toaster, Timeline, FileUpload, SpeedDial, DataTable rows, CommandPalette rows, Breadcrumb, AvatarGroup
   - `press`: Button; `reveal`: Message and your own `useMotion('reveal')`
-- **Component keys** (`dialog`, `toaster`, `select`, `button`, `switch`, …) take that component's motion shape, by part, and beat the role. `drawer` sits over `dialog`, so drawers can move apart from dialogs.
+- **Component keys** (`dialog`, `toaster`, `select`, `button`, `switch`, …) take that component's motion shape, by part, and beat the role. `drawer` and `bottomSheet` sit over `dialog`, and `contextMenu` and `splitButton` over `menu`, so each can move apart from the component it wraps.
 - **Presets** are your own `v-animate` entrances by name: `presets: { wiggle: {…} }` makes `v-animate.wiggle` (or `v-animate="'wiggle'"`) work inside the provider; a built-in name (`rise`) replaces that entrance there. Type the names with `import 'vael-ui/motion'` and `declare module 'vael-ui/motion' { interface MotionPresets { wiggle: true } }`, so they autocomplete and a typo fails vue-tsc.
 - **`valueSwap: false`** shows a value picked in Select, Combobox, TreeSelect, CascadeSelect or DatePicker without its crossfade, keeping the panel's motion. It works without a full style too (`:motion="{ valueSwap: false }"` on ConfigProvider), and on one field's own `motion`.
 - **Filters** name SVG filters the provider puts on the page: `filters: { goo: { blur: 8, contrast: [18, -7] } }`, used with `filter: url(#goo)`, such as on a Popover's `surface`.
@@ -927,11 +927,11 @@ expect(screen.getByRole('dialog')).toBeVisible()
 
 ### Server rendering
 
-- A `v-animate` entrance is written into the server HTML as CSS, so it plays before any script loads and doesn't replay on hydration. Content stays visible if JavaScript never loads.
+- An unnamed `v-animate` entrance of plain `opacity`, `x`, `y`, `scale` or `blur` values is written into the server HTML as CSS, so it plays before any script loads and doesn't replay on hydration. Content stays visible if JavaScript never loads. A named one (`v-animate:rows`), a preset given as a string (`v-animate="'rise'"`), or one with keyframes, a value with its own timing (`y: { value: 8, spring }`), `after`, `steps`, `layoutId` or `when: 'visible'` shows as it is on load. The CSS plays on the nearest `ConfigProvider`'s spring, and stays still under `motion: false`.
 - A component's `initial` never plays on hydration, and list `appear` never does either.
 - An overlay that's open on load renders open, without animating.
 - The runtime writes no styles before mount, so server and client markup match.
-- Nuxt: the `vael-ui/nuxt` module registers `v-animate`. A `<script setup vapor>` component imports `vAnimate` from `'vael-ui/vapor'`.
+- Nuxt: the `vael-ui/nuxt` module registers `v-animate`. A `<script setup vapor>` component imports `vAnimateVapor as vAnimate` from `'vael-ui/motion'`.
 
 ### What never animates
 
@@ -956,12 +956,7 @@ The built-in motion already follows these rules. Apply them when you add or chan
 
 ### 1. Should it animate at all?
 
-| How often people see it | Decision |
-| --- | --- |
-| Hundreds of times a day: keyboard shortcuts, a command palette, typing | No motion. Keep it instant. |
-| Tens of times a day: hover, list navigation, tabs | Built-in only, or quieter. Don't add. |
-| Now and then: dialogs, drawers, toasts, menus | The built-in look, retimed or restyled |
-| Rarely: onboarding, success, a five-star rating | Room for a flourish |
+Use the frequency table in [vael-motion: Step 1](../../../vael-motion/SKILL.md#step-1-should-it-move-and-why). It's the only one.
 
 Anything triggered from the keyboard should feel instant. vael-ui already jumps the highlight on long keyboard moves and keeps typing unanimated.
 
@@ -1002,7 +997,7 @@ Don't add a CSS `transition` or `@keyframes` to something vael-ui animates, and 
 ### 4. Enter quickly, leave quicker
 
 - Enter and exit both ease **out**: they start fast, so the response feels immediate. Never ease **in** on UI; it delays the moment people are watching.
-- Leaving is faster and quieter than entering: less distance, no bounce. vael-ui caps closes at about 200 ms, and an unset `exit` is already a quiet fade (a `v-animate` element leaves back the way it came, at half the distance). Inside a closing panel, content without its own `exit` simply leaves with the panel.
+- Leaving is faster and quieter than entering: less distance, no bounce. vael-ui plays closes on the exit token (150 ms), and an unset `exit` is already a quiet fade (a `v-animate` element leaves back the way it came, at half the distance). Inside a closing panel, content without its own `exit` simply leaves with the panel.
 - Leave the way it came. A toast that drops in from the top leaves through the top. A drawer slides back to its edge.
 - Don't delay a close or a hover-out. Dismissal must feel instant.
 - **Symmetric exceptions.** A motion that reads as one reversible move keeps the same timing and easing both ways: a page swap, a sliding tab or hover indicator, an accordion, an icon or text swap. Don't split those into a slow open and a fast close.
@@ -1040,7 +1035,7 @@ Values by what moves. Start here, and go quieter for anything frequent:
 | Tooltip | 125 ms, after a short intent delay | 100 ms | 4 px | `0.98` | none |
 | Menu, select, popover | 150–250 ms | 150 ms | 6–8 px | `0.97` | none |
 | Dialog | 200–250 ms | 150 ms | 12–16 px | `0.96` | none |
-| Drawer, sheet | 500 ms or a spring | 350 ms | its own size (`100%`) | none | none |
+| Drawer, sheet | 500 ms or a spring | a spring with no bounce | its own size (`100%`) | none | none |
 | Toast | 400 ms | 200 ms | its own height | `0.95` behind the front one | none |
 | Text or icon swap | 150 ms, both ways | 150 ms | 4 px | none | 2 px |
 | Page, step or tab panel | 200–250 ms | 120–150 ms | 8–12 px | none | 0–3 px |
@@ -1060,6 +1055,7 @@ Rules:
 | vael-ui's default | `{ damping: 1, response: 0.32 }` | most motion |
 | Snappy | `{ damping: 1, response: 0.25 }` | small, frequent changes |
 | Smooth | `{ damping: 1, response: 0.4 }` | larger panels, repositioning |
+| Gentle | `{ damping: 0.9, response: 0.7 }` | slow, a little give: a drawer or sheet that should feel calm |
 | A touch of life | `{ damping: 0.8, response: 0.35 }` | after a flick, a drag release, a sheet |
 | Bouncy | `{ damping: 0.55, response: 0.45 }` | rare, playful moments only |
 
@@ -1088,6 +1084,7 @@ leave: ({ panel }) => gsap.to(panel, { opacity: 0, y: 8, duration: 0.15 })
 
 Never animate from `scale: 0`. Start at `0.9` or higher, with opacity. Small surfaces barely scale (tooltips `0.98`), larger ones a little more (menus `0.97`, dialogs `0.96`). Below about `0.9` it reads as a zoom.
 
+<!-- check:skip -->
 ```ts
 // Wrong: pops out of a point
 initial: { panel: { scale: '0' } }
@@ -1113,8 +1110,9 @@ A delay is right for three things only: a stagger, filtering an accidental trigg
 
 ### 10. Respect reduced motion
 
-vael-ui handles it: under `prefers-reduced-motion`, built-in motion and your values keep their fades and drop movement and scale, and your hooks don't run. Don't fight it:
+vael-ui handles it: under `prefers-reduced-motion`, built-in motion and your values keep their fades and drop movement and scale, and a component's `enter` / `leave` hooks are skipped. Don't fight it:
 
+- A `v-animate` `enter` / `leave` hook still runs. Check its `reducedMotion` and drop movement yourself.
 - Don't set `reducedMotion: 'run'` unless the hook already drops movement when `context.reducedMotion` is `true`.
 - Reduced motion means gentler, not none. Keep fades that explain a change.
 - Keep `:motion="false"` for a real "no animation" setting or tests.
@@ -1168,7 +1166,7 @@ While the pointer is down, the element is the finger: 1:1, no easing, no spring.
 | --- | --- |
 | `motionCss`, `motion-css` | Renamed `motion` in 0.5.0 |
 | `before-close="(done) => …"` to animate a close | `before-close` is a guard returning `boolean` or a promise. Animate with `exit` or a `leave` hook. |
-| `@item-enter`, `@card-leave`, `@row-enter`, `@chip-leave`, `@action-enter` | Removed. Use `enter` / `leave` hooks in `motion` (`motion.items`, `motion.chips` for CommandPalette rows and chips). |
+| `@item-enter`, `@card-leave`, `@row-enter`, `@chip-leave`, `@action-enter` | Removed. Use `enter` / `leave` hooks in `motion` (`motion.items` for CommandPalette rows, `motion.chips` for the Select family's chips). |
 | `force-mount` to take over the animation | It only keeps content mounted. Use `motion` values or hooks. |
 | Overriding a component's CSS `transition` with `!important` | Use `:motion`: values, a spring, or hooks. |
 | `<AnimatePresence>` or a `<Transition>` wrapped around a vael-ui panel | The component owns presence. Use `motion` hooks, or `v-animate` inside. |
@@ -1181,13 +1179,13 @@ While the pointer is down, the element is the finger: 1:1, no easing, no spring.
 | Bounce on a close, or on a plain click | `damping: 1` there; bounce only after momentum |
 | Stagger on a command palette or anything frequent | Keep the built-in, quiet look |
 | A list stagger that takes a second to finish | 0.03 to 0.05 s, total under about 300 ms |
-| A shake that plays only once while the field stays invalid | Give the state a `replay` that changes on each attempt: `invalid: { root: { x: […] }, replay: attempts }` |
+| A shake that plays only once while the field stays invalid | Give the state a `replay` that changes on each attempt, in a `computed` (or inline in the template): `invalid: { root: { x: […] }, replay: attempts.value }` |
 | A `MotionStyle` without `version: 1` | Add it; `{ spring }` alone is the retime-only short form |
 | `linked` in a ConfigProvider style | Set it on the Dialog, Drawer or BottomSheet |
 | `reducedMotion: 'run'` with full movement | Check `context.reducedMotion` and drop movement |
 | Tests that wait with `setTimeout` | `await settled()`, or `:motion="false"` |
 | Code that waits a fixed `setTimeout` for an animation to end | `onAfterEnter` / `onAfterLeave` on what animates: the element, the state, the overlay or the list |
-| `v-animate` imported from `'vael-ui/vapor'` in a VDOM template | Import it from the build the template compiles as |
+| `v-animate` imported from `'vael-ui/vapor'` (it isn't exported there) | Both from `'vael-ui/motion'`: `vAnimate` in a VDOM component, `vAnimateVapor as vAnimate` in a `<script setup vapor>` one |
 | VueUse's `useDraggable`, or hand-written `pointermove`, with a CSS transition to settle | `useDrag` (free), `useWheel` (rests on items), `usePanZoom`, `v-draggable` (reorder) |
 | A spring or `transition` on an element while it is being dragged | None: tracking is 1:1. The composable springs it on release. |
 | Deciding a swipe from the offset alone | `projected` in `onRelease`: a flick counts |

@@ -20,13 +20,30 @@ import { Button } from 'vael-ui' // or 'vael-ui/vapor'
 
 **Toggles.** `v-model:pressed` makes one Button a toggle (a row of them is a `ButtonGroup` with a `v-model`). A `ghost`, `outline` or `secondary` toggle already looks pressed when it's on. For your own on-state look, bind a class from the same value (`:class="{ starred }"`); to style every toggle at once, target `[aria-pressed='true']`, which Button sets for you. Don't add `:aria-pressed` or a click handler yourself.
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<span>` `.ui-button-badge-wrapper`: root, takes a plain scoped class, gets your `class`, only when `$slots.badge || badgePlacement !== undefined`, #leading, #default, #trailing, #badge
+  - (no `ui` key) `<span>` `.ui-button-loader`: #loader
+
+## CSS variables
+
+Set them on the component (its `class` or `ui.root`) or any element around it.
+
+Variable | Default | Description
+--- | --- | ---
+`--ui-button-press-scale` | several, by variant or state | `--ui-button-press-scale` sets how far a press shrinks the button, less on a `block` one so a wide button moves only a few pixels.
+`--ui-button-border` | several, by variant or state |
+`--ui-button-bg` | several, by variant or state |
+
 ## Props
 
 Name | Type | Default | Description
 --- | --- | --- | ---
 `loading` | `boolean \| "auto" \| undefined` | `false` | `true` and `false` set the loading state directly. With `'auto'`, the button stays loading until every overlapping promise your `@click` handler returns settles.
 `disabled` | `boolean \| undefined` | `false` | Disables the button and blocks interaction.
-`variant` | `'primary' \| 'secondary' \| 'outline' \| 'ghost' \| 'link' \| 'text' \| 'danger' \| undefined` | `'primary'` | Visual style of the button.
+`variant` | `'primary' \| 'link' \| 'text' \| 'secondary' \| 'outline' \| 'ghost' \| 'danger' \| undefined` | `'primary'` | Visual style of the button.
 `size` | `'sm' \| 'md' \| 'lg' \| undefined` | `'md'` | Button size.
 `loader` | `'overlay' \| 'inline' \| undefined` | `'overlay'` | `'overlay'` centers the loader over the fading content; `'inline'` slides a spinner in at the start.
 `loaderType` | `LoaderSource \| undefined` | `'ring'` | The loading animation: a built-in name, or your own component. Unset, it follows the nearest ConfigProvider's `loaderType`.
@@ -34,12 +51,12 @@ Name | Type | Default | Description
 `pill` | `boolean \| undefined` | `false` | Gives the button a fully rounded pill shape.
 `block` | `boolean \| undefined` | `false` | Stretches the button to its container's full inline size.
 `type` | `"button" \| "submit" \| "reset" \| undefined` | `'button'` | Native `type` attribute; applied only when `as` is `'button'`.
-`as` | `string \| undefined` | `'button'` | Root tag, such as `as="a"` for a link styled as a button.
+`as` | `string \| Component \| undefined` | `'button'` | Root tag or component, such as `as="a"` or your router's link component for a link styled as a button.
 `badgePlacement` | `"top-start" \| "top-end" \| "bottom-start" \| "bottom-end" \| undefined` | `'top-end'` | Where the `#badge` slot sits. Setting it reserves the wrapper up front, so a `v-if`'d `#badge` keeps a stable DOM position.
 `value` | `string \| number \| undefined` |  | In a `ButtonGroup` with a `v-model`, what this button turns on and off. Still the native `value` attribute, for a submit button in a form. Style the on state with `[aria-pressed='true']`, or Tailwind's `aria-pressed:`.
 `hold` | `number \| boolean \| undefined` | `false` | Acts only after a press and hold, for a destructive action: a fill sweeps across while you hold, and `@click` fires when it completes. Letting go early cancels. `true` holds for 1200ms; a number sets the milliseconds. Space and Enter hold too.
-`ui` | `Partial<{ root: UiPartValue; leading: UiPartValue; trailing: UiPartValue; content: UiPartValue; label: UiPartValue; badge: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
-`motion` | `ButtonMotion \| undefined` |  | Animates its states, like a label that sinks while pressed: `{ states: { active: { label: { scale: '0.94' } } } }`.
+`ui` | `Partial<{ root: UiPartValue; inner: UiPartValue; leading: UiPartValue; trailing: UiPartValue; content: UiPartValue; label: UiPartValue; badge: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
+`motion` | `ButtonMotion \| undefined` |  | Animates its states, like a label that sinks while pressed: `{ states: { active: { label: { scale: '0.94' } } } }`. `false` also turns off the press scale.
 `pressed` | `boolean \| undefined` |  | Opt-in standalone toggle: `v-model:pressed` turns it on and off and sets `aria-pressed`. Style the on state with `[aria-pressed='true']`, or Tailwind's `aria-pressed:`.
 
 ## Slots

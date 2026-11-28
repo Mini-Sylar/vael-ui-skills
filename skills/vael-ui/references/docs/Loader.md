@@ -8,6 +8,12 @@ import { Loader } from 'vael-ui' // or 'vael-ui/vapor'
 
 Every type is pure CSS in a 1em square that follows `currentColor`, so swapping one never moves the layout. `ConfigProvider`'s `loaderType` sets the type for every spinner inside: Loader, Button's loading state, list loading rows, loading toasts and PullToRefresh. Button takes its own `loaderType` too.
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<span>`: root, takes a plain scoped class, gets your `class`
+
 ## Props
 
 Name | Type | Default | Description

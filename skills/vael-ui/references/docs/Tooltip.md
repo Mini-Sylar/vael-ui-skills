@@ -8,6 +8,23 @@ import { Tooltip } from 'vael-ui' // or 'vael-ui/vapor'
 
 `v-tooltip` (with `<TooltipHost />` mounted once) is the lighter form for most targets. Its value is a string, or `{ content, props, follow, side, align, sideOffset, openDelay, closeDelay, keys, beforeClose, forceMount }`. `content` is text or a component for markup, such as a status dot or a progress bar, with its `props`: `v-tooltip="{ content: ProjectTip, props: { project } }"`. It's drawn in the one shared tooltip, so it still opens at once and glides between targets. `follow: true` tracks a mouse or pen along a wide target, such as a timeline bar, and stops at its ends; from the keyboard it stays centred. The tooltip is for text: put links and buttons in a Popover.
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `positioner` `<div>`: teleported to `body`, takes a plain scoped class
+  - `panel` `<div>`: takes a plain scoped class, gets your `class`
+    - (no `ui` key) `<span>` `.ui-tooltip-content`: #default
+
+## CSS variables
+
+Set them on the component (its `class` or `ui.root`) or any element around it.
+
+Variable | Default | Description
+--- | --- | ---
+`--ui-tooltip-color` | `var(--ui-primary-contrast)` | Set `--ui-tooltip-bg` and `--ui-tooltip-color` on `panel` to recolour it.
+`--ui-tooltip-bg` | `var(--ui-primary)` | Set `--ui-tooltip-bg` and `--ui-tooltip-color` on `panel` to recolour it.
+
 ## Props
 
 Name | Type | Default | Description

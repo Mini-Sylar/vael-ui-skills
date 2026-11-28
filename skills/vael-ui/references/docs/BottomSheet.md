@@ -6,6 +6,23 @@ A panel that slides up from the bottom edge, common on touch layouts.
 import { BottomSheet } from 'vael-ui' // or 'vael-ui/vapor'
 ```
 
+## Parts
+
+It renders a `<Dialog>` and passes `ui` on to it. Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- (no `ui` key) `<div>` `.ui-dialog`: teleported to `body`, takes a plain scoped class
+  - `overlay` `<div>`: takes a plain scoped class
+  - `panel` `<div>`: takes a plain scoped class, gets your `class`
+    - `maximize` `<button>`: takes a plain scoped class
+    - `close` `<button>`: takes a plain scoped class
+    - `body` `<div>`: takes a plain scoped class
+      - `handleZone` `<div>`: takes a plain scoped class
+        - `handle` `<div>`: takes a plain scoped class
+      - `header` `<div>`: takes a plain scoped class, #header
+        - `title` `<h2>`: takes a plain scoped class
+        - `close` `<button>`: takes a plain scoped class
+      - `content` `<div>`: takes a plain scoped class, #default
+
 ## Props
 
 Name | Type | Default | Description

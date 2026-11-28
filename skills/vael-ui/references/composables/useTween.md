@@ -29,4 +29,3 @@ Name | Type | Description
 Name | Type | Description
 --- | --- | ---
 `value` | `Readonly<ShallowRef<number>>` | The number as it eases, every frame. Bind it in a template or read it in a computed.
-

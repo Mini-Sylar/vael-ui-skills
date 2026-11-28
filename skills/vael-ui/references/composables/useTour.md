@@ -41,20 +41,20 @@ Name | Type | Description
 `onStepChange` | `(details: TourStepChangeDetails) => void` | Fires after a step change settles, including the first step (`reason: 'open'`). `details` is `{ index, step, reason, previousIndex, previousStep, id }`.
 `onSkip` | `(details: TourEndDetails) => void` | Fires when you call `skip()`. `details` is `{ index, step, id }`.
 `onFinish` | `(details: TourEndDetails) => void` | Fires when you call `next()` on the last step. `details` is `{ index, step, id }`.
+`close` | `() => void` | How finishing and skipping close the tour. Default `open.value = false`. `<Tour>` passes one that closes through its Popover, so its `before-close` guard runs.
 
 ## Returns
 
 Name | Type | Description
 --- | --- | ---
 `id` | `string \| undefined` | The `options.id` you passed in.
-`currentIndex` | `Ref<number>` | 
-`currentStep` | `ComputedRef<TourStep \| undefined>` | 
-`currentGroup` | `ComputedRef<string \| undefined>` | 
+`currentIndex` | `Ref<number>` |
+`currentStep` | `ComputedRef<TourStep \| undefined>` |
+`currentGroup` | `ComputedRef<string \| undefined>` |
 `groups` | `ComputedRef<TourGroup[]>` | The steps grouped as `{ group, steps }[]`, in first-seen order.
-`total / isFirst / isLast` | `ComputedRef` | 
+`total / isFirst / isLast` | `ComputedRef` |
 `isTransitioning` | `Ref<boolean>` | `true` while the next step's `onBeforeEnter` is pending. `currentIndex` doesn't change until it settles, so keep the previous step's UI mounted until then.
-`next / prev` | `() => Promise<void>` | Moves one step. On the last step, `next()` calls `onFinish` and sets `open.value = false` instead.
-`skip` | `() => void` | Ends the tour: calls `onSkip` and sets `open.value = false`.
-`goTo` | `(index: number) => Promise<void>` | 
+`next / prev` | `() => Promise<void>` | Moves one step. On the last step, `next()` calls `onFinish` and closes the tour through `close` instead.
+`skip` | `() => void` | Ends the tour: calls `onSkip` and closes it through `close`.
+`goTo` | `(index: number) => Promise<void>` |
 `goToGroup` | `(group: string) => Promise<void>` | Jumps to the group's first step.
-

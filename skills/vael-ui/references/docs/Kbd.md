@@ -6,6 +6,12 @@ Styles a keyboard shortcut so it reads like a physical key.
 import { Kbd } from 'vael-ui' // or 'vael-ui/vapor'
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<kbd>`: root, takes a plain scoped class, gets your `class`, #default
+
 ## Props
 
 Name | Type | Default | Description

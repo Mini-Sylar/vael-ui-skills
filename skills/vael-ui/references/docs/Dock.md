@@ -6,6 +6,13 @@ A macOS-style row of icons that magnify as the pointer approaches them.
 import { Dock } from 'vael-ui' // or 'vael-ui/vapor'
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<div>`: root, takes a plain scoped class, gets your `class`
+  - `item` `<button>`
+
 ## Props
 
 Name | Type | Default | Description

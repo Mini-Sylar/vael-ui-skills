@@ -4,12 +4,12 @@ description: Build, change or review motion in a Vue app that uses vael-ui. Deci
 license: MIT
 metadata:
   author: Mini-Sylar
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # vael-ui motion
 
-One job: turn a request for motion into code that plays on vael-ui's motion system and would pass a strict review the first time. It does not install the library or pick components (that's `vael-ui`), and it doesn't write motion for apps without vael-ui (that's `animate`).
+One job: turn a request for motion into code that plays on vael-ui's motion system and would pass a strict review the first time. It does not install the library or pick components (that's `vael-ui`), and it doesn't write motion for apps without vael-ui (that's a general web animation skill).
 
 Two failure modes, and the first is worse:
 
@@ -26,8 +26,8 @@ Make the call, state the reasoning in one line, write the code. Don't present mo
 4. **Never hand-roll a drag.** Free drag is `useDrag`, a picker or carousel `useWheel`, pan and zoom `usePanZoom`, band selection `useDragSelect`, reordering `Sortable` or `v-draggable`.
 5. **A number drives a look through a live value** (`animate: { rotate: () => … }`), never `el.style.transform`.
 6. **Values come from the tables here or the guide.** Never invent a curve, a spring or a duration.
-7. **Reduced motion and `motion: false` are handled.** Don't add your own checks. In tests, `await settled()`.
-8. **The project's taste wins.** If the repo has a `DESIGN.md` (or a CLAUDE.md / AGENTS.md section) with Motion rules, they beat these defaults. When the user corrects a value, follow it and say it's worth recording with `/learn-taste`.
+7. **Reduced motion and `motion: false` are handled.** Don't add your own checks, with one exception: a `v-animate` `enter` / `leave` hook still runs under reduced motion, so drop movement when its `reducedMotion` is `true`. A component's hooks are skipped for you. In tests, `await settled()`.
+8. **The project's taste wins.** If the repo has a `DESIGN.md` (or a CLAUDE.md / AGENTS.md section) with Motion rules, they beat these defaults. When the user corrects a value, follow it and say it's worth recording in the project's `DESIGN.md`.
 
 ## Step 1: Should it move, and why?
 
@@ -68,7 +68,9 @@ Walk down and stop at the first that fits.
 <article v-animate="{ animate: { rotate: () => mapRange(drag.x.value, [-300, 300], [-20, 20]) } }" />
 ```
 
-Imports: components, their motion types and the gesture composables from `vael-ui`; everything for your own elements (`vAnimate`, `animate`, `useAnimate`, `mapRange`, `useTween`, `settled`, `useSpringValue`) from `vael-ui/motion`. Inside a component use `useAnimate()`; plain `animate` is for helpers and tests that already hold an element. Name an element (`v-animate:rows`) only when something else must point at it: a stagger group, `after`, or a component's `targets`.
+Imports: components, their motion types and the gesture composables from `vael-ui`; everything for your own elements (`vAnimate`, `animate`, `useAnimate`, `mapRange`, `useTween`, `settled`, `useSpringValue`) from `vael-ui/motion`. Inside a component use `useAnimate()`; plain `animate` is for helpers and tests that already hold an element. Name an element (`v-animate:rows`) only when something else must point at it: a stagger group, `after`, a component's `targets`, a page swap with `swap: 'wait'`, or `appear: 'once'`.
+
+Vapor: a `<script setup vapor>` component imports `vAnimateVapor as vAnimate` from `vael-ui/motion`. `vael-ui/vapor` doesn't export it.
 
 ## Step 4: Values
 
@@ -77,9 +79,22 @@ Imports: components, their motion types and the gesture composables from `vael-u
 | Tooltip | about 125 ms, `scale: '0.98'` | faster |
 | Menu, select | 150 to 250 ms, `scale: '0.97'`, 6 to 8 px | faster |
 | Dialog | 200 to 250 ms, `scale: '0.96'`, 12 to 16 px | faster |
-| Drawer, sheet, anything grabbable | a spring: `'snappy'` or `'smooth'`; `'bouncy'` only after a flick | never bounces |
+| Drawer, sheet, anything grabbable | built in: 500 ms on the drawer curve. Retime with a spring: `'snappy'`, `'smooth'`, or `'gentle'` for a calm one; a little give (`{ damping: 0.8, response: 0.35 }`) only after a flick, never `'bouncy'` | never bounces |
 
-Units: `duration` in ms; `delay`, `stagger` and `spring.response` in seconds. A spring and a duration never go together. Entrances by name: `fade`, `rise`, `drop`, `pop`, `blur`.
+A spring and a duration never go together. Entrances by name: `fade`, `rise`, `drop`, `pop`, `blur`.
+
+### Units
+
+| Value | Unit |
+| --- | --- |
+| `duration` | ms, or a token by name (`'enter'`, `'exit'`, `'drawer'`, …) |
+| `delay`, `stagger`, `repeatDelay`, `spring.response`, an indicator's `stretch.delay` | seconds |
+| `animate()`'s `time` (read or seek) | ms |
+| A `MotionEngine`'s `duration` and `delay` | seconds (the one place `duration` isn't ms) |
+| `x`, `y`, `blur` as a number | px (`x` mirrors in right-to-left layouts) |
+| `rotate`, `rotateX`, `rotateY`, `skewX`, `skewY` as a number | degrees |
+| `opacity`, `scale` | no unit; two-axis scale is a string: `scale: '0.9 1.1'` |
+| any other CSS property, or any string | as CSS writes it (`y: '100%'`, `borderRadius: '12px'`) |
 
 Ease out both ways, never ease in. Leave faster than you enter, under 300 ms. Never scale from 0 (`'0.95'` or more, with `opacity: 0`). Delay only to stagger, to filter an accidental trigger, or to sequence; never delay a close. Animate `x`, `y`, `scale`, `rotate`, `opacity`; never `width`, `height`, `top` (use `.size`, `resize`, `layout`). A page swap, sliding indicator, accordion or icon swap keeps the same timing both ways.
 

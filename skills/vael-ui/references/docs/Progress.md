@@ -15,6 +15,25 @@ A ring's diameter is the `--ui-progress-ring-size` custom property on the root (
 <Progress type="circle" :sweep="180" :value="72" v-slot="{ percent }">{{ Math.round(percent) }}%</Progress>
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<div>`: root, takes a plain scoped class, gets your `class`
+  - `track` `<div>`
+    - `fill` `<div>`
+  - `legend` `<ul>`
+    - `legendItem` `<li>`: #legend
+
+## CSS variables
+
+Set them on the component (its `class` or `ui.root`) or any element around it.
+
+Variable | Default | Description
+--- | --- | ---
+`--ui-progress-color` | several, by variant or state |
+`--ui-progress-ring-size` | several, by variant or state |
+
 ## Props
 
 Name | Type | Default | Description

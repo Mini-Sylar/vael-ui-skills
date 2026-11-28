@@ -10,6 +10,24 @@ import { Pagination } from 'vael-ui' // or 'vael-ui/vapor'
 
 The page-size select is named by the `uiKit.pagination.pageSize` message ("Rows per page").
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<nav>`: root, takes a plain scoped class, gets your `class`
+  - `list` `<ul>`
+    - (no `ui` key) `<li>` `.ui-pagination-indicator-labels`
+      - (no `ui` key) `<span>` `.ui-pagination-labels-spacer`
+        - `ellipsis` `<span>`
+        - `button` `<button>`
+    - `button` `<Button>`
+    - `button` `<Button>`
+    - `ellipsis` `<span>`
+    - `button` `<Button>`
+    - `button` `<Button>`
+    - `button` `<Button>`
+  - `sizeSelect` `<Select>`
+
 ## Props
 
 Name | Type | Default | Description

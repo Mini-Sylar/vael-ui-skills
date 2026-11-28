@@ -8,10 +8,34 @@ import { Dialog } from 'vael-ui' // or 'vael-ui/vapor'
 
 The backdrop's colour is `--ui-overlay` (set it on `:root` or on the Dialog); a `background` on `ui.overlay` doesn't change it. The body's padding under a header comes from a layered `.ui-dialog-header + .ui-dialog-body` rule: an unlayered class on `ui.body` overrides it. In a `<style scoped>` block, write it as `:deep(.x-body)` or put it in a global stylesheet: Vue adds the scope attribute only to a child component's root, never to the Dialog's teleported body, so a plain scoped `.x-body` never matches.
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- (no `ui` key) `<div>` `.ui-dialog`: teleported to `body`, takes a plain scoped class
+  - `overlay` `<div>`: takes a plain scoped class
+  - `panel` `<div>`: takes a plain scoped class, gets your `class`
+    - `maximize` `<button>`: takes a plain scoped class
+    - `close` `<button>`: takes a plain scoped class
+    - `header` `<header>`: takes a plain scoped class, #header
+      - `title` `<h2>`: takes a plain scoped class
+      - `description` `<p>`: takes a plain scoped class
+    - `body` `<div>`: takes a plain scoped class, #default
+    - `footer` `<footer>`: takes a plain scoped class, #footer
+
+## CSS variables
+
+Set them on the component (its `class` or `ui.root`) or any element around it.
+
+Variable | Default | Description
+--- | --- | ---
+`--ui-dialog-t` | unset |
+
 ## Props
 
 Name | Type | Default | Description
 --- | --- | --- | ---
+`title` | `string \| undefined` |  | Renders the default header and wires `aria-labelledby` automatically.
 `size` | `'sm' \| 'md' \| 'lg' \| undefined` | `'md'` | Panel width: `'sm'` is 22rem, `'md'` is 28rem, `'lg'` is 38rem.
 `ui` | `Partial<{ overlay: UiPartValue; panel: UiPartValue; header: UiPartValue; title: UiPartValue; description: UiPartValue; body: UiPartValue; footer: UiPartValue; maximize: UiPartValue; close: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
 `closeOnEsc` | `boolean \| undefined` | `true` | Escape key closes the panel.
@@ -21,7 +45,6 @@ Name | Type | Default | Description
 `scrollFade` | `boolean \| undefined` | `true` | Masks the panel's top/bottom edge as its content scrolls under it, signaling there's more.
 `position` | `'top' \| 'right' \| 'bottom' \| 'left' \| 'center' \| undefined` | `'center'` | Where the panel anchors in the viewport.
 `container` | `DOMTarget \| undefined` |  | Scopes the panel to an element instead of the viewport. The overlay, scroll lock and modality apply only inside it. It's also the teleport target unless you set `teleportTo`.
-`title` | `string \| undefined` |  | Renders the default header and wires `aria-labelledby` automatically.
 `description` | `string \| undefined` |  | Muted line under the title; wires `aria-describedby` automatically.
 `role` | `"dialog" \| "alertdialog" \| undefined` | `'dialog'` | Use `'alertdialog'` for urgent messages that need a response, such as confirmations. Screen readers announce it more assertively.
 `origin` | `"trigger" \| "center" \| undefined` | `'center'` | `'trigger'` zooms the panel out of the element that opened it, and back into it on close, for a dialog that expands from a card or a button. Centred dialogs only.

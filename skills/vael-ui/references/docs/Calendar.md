@@ -18,6 +18,31 @@ import { Calendar } from 'vael-ui' // or 'vael-ui/vapor'
 </Calendar>
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<div>`: root, takes a plain scoped class, gets your `class`
+  - `header` `<div>`
+    - `navButton` `<button>`
+    - `navButton` `<button>`
+    - `label` `<button>`
+      - (no `ui` key) `<span>` `.ui-calendar-label-text`: #label
+    - `navButton` `<button>`
+    - `navButton` `<button>`
+  - (no `ui` key) `<div>` `.ui-calendar-body`
+    - (no `ui` key) `<div>` `.ui-calendar-level`
+      - (no `ui` key) `<div>` `.ui-calendar-panes`: only when `navLevel === 'date'`
+        - (no `ui` key) `<div>` `.ui-calendar-pane`
+          - (no `ui` key) `<div>` `.ui-calendar-pane-head`
+            - `label` `<button>` `.ui-calendar-pane-label`: #label
+          - `weekdays` `<div>`
+            - `weekday` `<span>`
+          - (no `ui` key) `<div>` `.ui-calendar-grid-wrap`
+            - `grid` `<div>`
+              - (no `ui` key) `<div>` `.ui-calendar-week`
+                - `cell` `<div>`: #day
+
 ## Props
 
 Name | Type | Default | Description

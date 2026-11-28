@@ -10,6 +10,16 @@ import { OtpInput } from 'vael-ui' // or 'vael-ui/vapor'
 
 `aria-label`, `aria-labelledby` and `aria-describedby` go on the hidden native `<input>` that takes the typing, not the wrapper; a surrounding `Field` label works too.
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<div>`: root, takes a plain scoped class, gets your `class`
+  - `cells` `<div>`
+    - `separator` `<span>`: #separator
+    - `cell` `<span>`: #cell
+  - `input` `<input>`
+
 ## Props
 
 Name | Type | Default | Description
@@ -25,7 +35,7 @@ Name | Type | Default | Description
 `name` | `string \| undefined` |  | Native `name` on the input, for plain `<form>` submission.
 `groups` | `number \| number[] \| undefined` |  | Splits the cells into groups with a separator between them: a group size (`3` for `123-456`), or each group's size (`[3, 4]`).
 `motion` | `OtpInputMotion \| undefined` |  | Animates its states, like a shake when the code is wrong: `{ states: { invalid: { root: { x: [0, -6, 6, -3, 0] } } } }`.
-`ui` | `Partial<{ root: UiPartValue; input: UiPartValue; cell: UiPartValue; separator: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
+`ui` | `Partial<{ root: UiPartValue; input: UiPartValue; cells: UiPartValue; cell: UiPartValue; separator: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
 `modelValue` | `string \| undefined` | `''` | Entered code.
 
 ## Slots

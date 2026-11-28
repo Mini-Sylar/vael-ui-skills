@@ -6,6 +6,21 @@ A draggable handle for letting the user resize a panel between a min and max siz
 import { Resizable } from 'vael-ui' // or 'vael-ui/vapor'
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<div>`: root, takes a plain scoped class, gets your `class`, #default
+  - `handle` `<div>`: #handle
+
+## CSS variables
+
+Set them on the component (its `class` or `ui.root`) or any element around it.
+
+Variable | Default | Description
+--- | --- | ---
+`--ui-resizable-handle-color` | `var(--ui-primary)` | Its line shows on hover and while dragging; set `--ui-resizable-handle-color` here or on `root` to recolour it.
+
 ## Props
 
 Name | Type | Default | Description

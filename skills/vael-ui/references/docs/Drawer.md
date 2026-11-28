@@ -8,11 +8,27 @@ import { Drawer } from 'vael-ui' // or 'vael-ui/vapor'
 
 The backdrop's colour is `--ui-overlay`; a `background` on `ui.overlay` doesn't change it.
 
+## Parts
+
+It renders a `<Dialog>` and passes `ui` on to it. Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- (no `ui` key) `<div>` `.ui-dialog`: teleported to `body`, takes a plain scoped class
+  - `overlay` `<div>`: takes a plain scoped class
+  - `panel` `<div>`: takes a plain scoped class, gets your `class`
+    - `maximize` `<button>`: takes a plain scoped class
+    - `close` `<button>`: takes a plain scoped class
+    - `header` `<header>`: takes a plain scoped class, #header
+      - `title` `<h2>`: takes a plain scoped class
+      - `description` `<p>`: takes a plain scoped class
+    - `body` `<div>`: takes a plain scoped class, #default
+    - `footer` `<footer>`: takes a plain scoped class, #footer
+
 ## Props
 
 Name | Type | Default | Description
 --- | --- | --- | ---
 `side` | `'top' \| 'right' \| 'bottom' \| 'left' \| undefined` | `'right'` | Which viewport edge the panel slides in from.
+`title` | `string \| undefined` |  | Renders the default header and wires `aria-labelledby` automatically.
 `size` | `'sm' \| 'md' \| 'lg' \| undefined` | `'md'` | Panel width: `'sm'` is 22rem, `'md'` is 28rem, `'lg'` is 38rem.
 `ui` | `Partial<{ overlay: UiPartValue; panel: UiPartValue; header: UiPartValue; title: UiPartValue; description: UiPartValue; body: UiPartValue; footer: UiPartValue; maximize: UiPartValue; close: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
 `motion` | `DialogMotion \| undefined` |  | How it moves: `false` for instantly, `{ spring }` to retime the built-in motion, states by part (`initial: { panel: { … } }`), your `targets`, or `enter`/`leave` hooks for a library. Unset, it follows the nearest ConfigProvider's style.
@@ -22,7 +38,6 @@ Name | Type | Default | Description
 `teleportTo` | `string \| undefined` |  | Teleport target: a CSS selector. Wins over `container` either way.
 `scrollFade` | `boolean \| undefined` | `true` | Masks the panel's top/bottom edge as its content scrolls under it, signaling there's more.
 `container` | `DOMTarget \| undefined` |  | Scopes the panel to an element instead of the viewport. The overlay, scroll lock and modality apply only inside it. It's also the teleport target unless you set `teleportTo`.
-`title` | `string \| undefined` |  | Renders the default header and wires `aria-labelledby` automatically.
 `description` | `string \| undefined` |  | Muted line under the title; wires `aria-describedby` automatically.
 `role` | `"dialog" \| "alertdialog" \| undefined` | `'dialog'` | Use `'alertdialog'` for urgent messages that need a response, such as confirmations. Screen readers announce it more assertively.
 `origin` | `"trigger" \| "center" \| undefined` | `'center'` | `'trigger'` zooms the panel out of the element that opened it, and back into it on close, for a dialog that expands from a card or a button. Centred dialogs only.
@@ -41,7 +56,7 @@ Name | Type | Default | Description
 
 Name | Type | Description
 --- | --- | ---
-`default` | `{ close: () => void; open: boolean; isClosing: boolean; cancelClose: () => void; panelEl: HTMLElement \| null; }` | Panel content.
+`default` | `{ close: () => void; open: boolean; isClosing: boolean; cancelClose: () => void; panelEl: HTMLElement \| null; target: (name: string) => MotionRef; phase: MotionPhase; }` | Panel content; receives `close`, `open`, `isClosing`, `cancelClose`, `panelEl`, `target` and `phase`.
 `header` | `{ close: () => void; }` | Replaces the default title and description header.
 `footer` | `{ close: () => void; }` | Action row at the end of the panel.
 

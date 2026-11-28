@@ -10,6 +10,13 @@ import { ContextMenu } from 'vael-ui' // or 'vael-ui/vapor'
 
 Keyboard users open the menu with Shift+F10 or the Menu key, which fire `contextmenu` on the focused element. Make the wrapped target focusable (`tabindex="0"`) and give it an accessible name.
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- (no `ui` key) `<span>` `.ui-context-menu-trigger`: root, takes a plain scoped class, #default
+- (no `ui` key) `<Menu>`: gets your `class`, #header, #item, #label, #footer
+
 ## Props
 
 Name | Type | Default | Description
@@ -46,8 +53,8 @@ Name | Type | Description
 
 Name | Type | Description
 --- | --- | ---
-`open-change` | `[value: boolean, details: PopoverOpenChangeDetails]` | Fires before the menu closes, with the reason; `details.cancel()` keeps it open.
 `select` | `[item: T]` | Fires when a data-driven row is activated, including rows in submenus.
+`open-change` | `[value: boolean, details: PopoverOpenChangeDetails]` | Fires before the menu closes, with the reason; `details.cancel()` keeps it open.
 `update:open` | `[value: boolean]` | Fires when `open` changes (`v-model:open`).
 
 ## Exposed

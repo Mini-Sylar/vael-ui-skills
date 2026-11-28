@@ -6,8 +6,9 @@
 pnpm add vael-form zod   # or valibot, arktype, yup, joi, effect
 ```
 
-Vue `^3.5.0` (or a `3.6` prerelease). Nothing from vael-ui is needed; vael-form works with plain inputs and any component library. A form needs no plugin: `useForm` alone works. Install `formPlugin` only for translated messages or an app-wide `showErrors`.
+Vue `^3.5.0 || ^3.6.0-0` (3.6 prereleases included). Nothing from vael-ui is needed; vael-form works with plain inputs and any component library. A form needs no plugin: `useForm` alone works. Install `formPlugin` only for translated messages or an app-wide `showErrors`.
 
+<!-- check:skip -->
 ```ts
 // main.ts
 import { createApp } from 'vue'
@@ -22,7 +23,7 @@ app.mount('#app')
 ```
 
 - `i18n.global` works in composition and legacy mode. Without vue-i18n, pass any `{ t, locale }`: `t(key, params?, options?)` returning the key when missing, `locale` a ref or getter.
-- One component tree with its own config: `provideFormConfig(computed(() => ({ i18n })))` in that tree's root setup.
+- One component tree with its own config: `provideFormConfig(computed(() => ({ i18n })))` in that tree's root setup. It replaces the app's config below it, not merged: repeat `showErrors` or `keyPrefix` if the app sets them.
 - One form: `useForm({ i18n, showErrors })`. A form's `showErrors` replaces the app's, it isn't merged.
 
 ## VDOM and Vapor
@@ -94,4 +95,4 @@ const { email } = model
 
 ## Size
 
-About 8.2 KB gzipped. `rules`, the catalog readers, the schema's limits and the plain validator are separate chunks loaded only when a form uses them.
+About 8.6 KB gzipped. `rules`, the catalog readers, the schema's limits and the plain validator are separate chunks loaded only when a form uses them.

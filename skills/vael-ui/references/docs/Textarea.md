@@ -6,11 +6,26 @@ A multi-line text field that can auto-grow with its content.
 import { Textarea } from 'vael-ui' // or 'vael-ui/vapor'
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<div>`: root, takes a plain scoped class, gets your `class`
+  - `start` `<span>`: #start
+  - `textarea` `<textarea>`
+  - (no `ui` key) `<span>` `.ui-textarea-display`
+    - (no `ui` key) `<span>` `.ui-textarea-display-track`: #display
+  - `end` `<span>`: #end
+  - (no `ui` key) `<div>` `.ui-textarea-bottom`
+    - `bottomStart` `<span>`: #bottom-start
+    - `bottomEnd` `<span>`: #bottom-end
+
 ## Props
 
 Name | Type | Default | Description
 --- | --- | --- | ---
 `size` | `"sm" \| "md" \| "lg" \| undefined` | `'md'` | Control size.
+`variant` | `"outline" \| "ghost" \| "plain" \| undefined` | `'outline'` | `'ghost'` drops the frame's border and background, like Input's, for a field inline in a row or card; hover fills it and focus brings the border back. `'plain'` drops the whole frame (border, background, padding, hover and focus ring), for a field inside your own frame; keyboard focus still rings the textarea itself.
 `disabled` | `boolean \| undefined` | `false` | Disables the textarea and blocks interaction. A disabled parent Field also disables it.
 `readonly` | `boolean \| undefined` | `false` | Makes the value read-only while keeping it focusable and selectable.
 `invalid` | `boolean \| undefined` | `false` | Standalone override; ORed with the nearest Field's `error` state.

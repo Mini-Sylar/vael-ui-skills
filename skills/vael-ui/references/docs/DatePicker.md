@@ -6,6 +6,31 @@ A text field paired with a calendar popover for picking a date or range.
 import { DatePicker } from 'vael-ui' // or 'vael-ui/vapor'
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<div>`: root, takes a plain scoped class, gets your `class`
+  - `start` `<span>`: #start
+  - `input` `<input>`
+  - (no `ui` key) `<span>` `.ui-input-display`
+    - (no `ui` key) `<span>` `.ui-input-display-track`: #display
+  - `clear` `<button>`
+  - `end` `<span>`
+    - `icon` `<button>`
+- `positioner` `<div>`: teleported to `body`, takes a plain scoped class
+  - `panel` `<div>`: takes a plain scoped class, gets your `class`
+    - (no `ui` key) `<Calendar>`: #day, #label
+    - `time` `<div>`: takes a plain scoped class
+      - (no `ui` key) `<span>` `.ui-time-field`
+        - (no `ui` key) `<input type="text">` `.ui-time-field-input`
+      - (no `ui` key) `<SelectButton>`
+    - `footer` `<div>`: takes a plain scoped class, #footer
+      - (no `ui` key) `<Button>`
+      - (no `ui` key) `<Button>`
+- (no `ui` key) `<input type="hidden">`
+- (no `ui` key) `<input>` `.ui-required-input`
+
 ## Props
 
 Name | Type | Default | Description
@@ -16,6 +41,7 @@ Name | Type | Default | Description
 `disabled` | `boolean \| undefined` | `false` | Disables the input and keeps the panel from opening. A disabled parent Field also disables it.
 `invalid` | `boolean \| undefined` | `false` | Standalone override; ORed with the nearest Field's `error` state.
 `size` | `"sm" \| "md" \| "lg" \| undefined` | `'md'` | Input size.
+`variant` | `"outline" \| "ghost" \| "plain" \| undefined` | `'outline'` | `'ghost'` drops the field's border and background, like Input's, for a field inline in a row or toolbar. `'plain'` drops the whole frame, for a field inside your own frame.
 `minDate` | `Date \| undefined` |  | Earliest selectable date (inclusive); the calendar disables earlier days, months and years.
 `maxDate` | `Date \| undefined` |  | Latest selectable date (inclusive); the calendar disables later days, months and years.
 `disabledDates` | `CalendarDisabledDates \| undefined` |  | List of unavailable dates, or a predicate function. Matching compares calendar days and ignores time.
@@ -37,6 +63,7 @@ Name | Type | Default | Description
 `teleportTo` | `string \| HTMLElement \| undefined` | `'body'` | Teleport target: a CSS selector or element.
 `motion` | `DatePickerMotion \| undefined` | `true` | How the panel moves, like Popover's: `false` opens and closes it at once, and skips Calendar's month slide. An object retimes it (`{ spring }`), or gives values for the `panel` part or `enter` / `leave` hooks for your own library.
 `showButtonBar` | `boolean \| undefined` | `false` | Shows built-in Today (`single` mode only) and Clear buttons below the calendar. Has no effect once you provide the `#footer` slot, which renders instead.
+`clearable` | `boolean \| undefined` | `false` | Shows a × button in the field while a date is set, which clears it, as Input's `clearable`.
 `showYearButtons` | `boolean \| undefined` | `false` | Adds « and » beside the month arrows to jump a year at a time. See Calendar's `showYearButtons`.
 `showWeekNumbers` | `boolean \| undefined` | `false` | Shows each week's number (ISO 8601) at the start of its row.
 `showTime` | `boolean \| undefined` | `false` | Adds an hour/minute row below the calendar (`single` mode only). Picking a date then keeps the panel open so you can set the time.

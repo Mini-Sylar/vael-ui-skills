@@ -6,14 +6,25 @@ A bordered container for grouping related content, with optional title and actio
 import { Card } from 'vael-ui' // or 'vael-ui/vapor'
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<div>`: root, takes a plain scoped class, gets your `class`
+  - `header` `<div>`: #header
+    - `title` `<h3>`
+    - `description` `<p>`
+  - `body` `<div>`: #default
+  - `footer` `<div>`: #footer
+
 ## Props
 
 Name | Type | Default | Description
 --- | --- | --- | ---
 `title` | `string \| undefined` |  | Default header title; the `#header` slot replaces it.
 `description` | `string \| undefined` |  | Default header description; the `#header` slot replaces it.
-`as` | `string \| undefined` | `'div'` | Root tag; use `'a'` or `'button'` for a fully interactive card.
-`interactive` | `boolean \| undefined` | `false` | Adds a hover and press affordance. Always on when `as` is `'a'` or `'button'`.
+`as` | `string \| Component \| undefined` | `'div'` | Root tag or component; use `'a'`, `'button'` or your router's link component for a fully interactive card.
+`interactive` | `boolean \| undefined` | `false` | Adds a hover and press affordance. Always on when the card renders as a link or button.
 `motion` | `CardMotion \| undefined` |  | How it moves: its parts' appearance (`{ initial: { root: { opacity: 0, y: 8 } } }`) and, on an interactive card, its press states (`{ states: { active: { root: { scale: '0.98' } } } }`). `false` turns its own animation off.
 `ui` | `Partial<{ root: UiPartValue; header: UiPartValue; title: UiPartValue; description: UiPartValue; body: UiPartValue; footer: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
 

@@ -6,6 +6,20 @@ Renders the notifications created by toast(). Mount it once, anywhere in your ap
 import { Toaster } from 'vael-ui' // or 'vael-ui/vapor'
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- (no `ui` key) `<section>`: teleported to `body`
+  - `root` `<ol>`: takes a plain scoped class
+    - `toast` `<li>`: takes a plain scoped class, #default
+      - `icon` `<span>`: takes a plain scoped class
+      - `content` `<div>`: takes a plain scoped class
+        - `title` `<p>`: takes a plain scoped class
+        - `description` `<p>`: takes a plain scoped class
+      - `action` `<button>`: takes a plain scoped class
+      - `close` `<button>`: takes a plain scoped class
+
 ## Props
 
 Name | Type | Default | Description

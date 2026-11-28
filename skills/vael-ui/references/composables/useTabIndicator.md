@@ -31,4 +31,4 @@ Name | Type | Description
 --- | --- | ---
 `style` | `Ref<Record<string, string \| undefined>>` | The position and size in px, to bind on the indicator element, with `opacity: 0` while nothing matches. On first paint, on first appearance and past `maxGlide`, it sets the position and size durations to `0ms`, so the indicator doesn't grow in from the edge. Those overrides go slot by slot, so list your transition as position, size, then opacity, the order the `ui-indicator` classes use. With a spring, it holds only `transition-property: opacity`.
 `update` | `() => void` | Measures again before the next paint. Several calls in a row measure once.
-
+`placed` | `Readonly<Ref<boolean>>` | Becomes `true` once the indicator has been placed. Until then, as in server-rendered HTML, style the selected item to show the same look itself.

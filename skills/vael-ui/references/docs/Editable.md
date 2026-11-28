@@ -1,4 +1,14 @@
 # Editable
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<div>`: root, takes a plain scoped class, gets your `class`
+  - `edit` `<span>`: #edit
+    - (no `ui` key) `<Input>`
+  - `actions` `<span>`: #actions
+  - `preview` `<button>`: #preview
+
 ## Props
 
 Name | Type | Default | Description
@@ -10,6 +20,7 @@ Name | Type | Default | Description
 `maxlength` | `number \| undefined` |  | Native `maxlength` on the input.
 `disabled` | `boolean \| undefined` | `false` | Blocks editing.
 `size` | `"sm" \| "md" \| "lg" \| undefined` | `'md'` | Control size, as on Input.
+`variant` | `"outline" \| "ghost" \| "plain" \| undefined` | `'outline'` | `'ghost'` edits in a field without border or background, like Input's, so the text stays where it sat. `'plain'` edits with no frame at all, inside your own.
 `motion` | `EditableMotion \| undefined` | `true` | How it moves: its appearance (`{ initial: { root: { opacity: 0, y: 4 } } }`) and its states (`{ states: { editing: { root: { scale: '1.01' } } } }`). `false` skips the swap transition; use the exposed `previewEl` and `inputEl` for your own.
 `ui` | `Partial<{ root: UiPartValue; preview: UiPartValue; edit: UiPartValue; input: UiPartValue; actions: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
 `modelValue` | `string \| undefined` | `''` | The text. Updates when an edit is submitted, not on every keystroke.

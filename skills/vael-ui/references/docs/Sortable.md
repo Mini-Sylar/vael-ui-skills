@@ -54,6 +54,16 @@ Fixed-height columns that scroll: put the height and `overflow-y: auto` on the S
 .column :deep(.ui-sortable-item[data-sortable-source] > *) { opacity: 0.4; }
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<div>`: root, takes a plain scoped class, gets your `class`
+  - (no `ui` key) `<ul>` `.ui-sortable-list`
+    - `item` `<li>`
+      - `handle` `<button>`: #handle
+      - `content` `<div>`: #item
+
 ## Props
 
 Name | Type | Default | Description
@@ -66,15 +76,15 @@ Name | Type | Default | Description
 `autoScroll` | `boolean \| undefined` | `true` | Scrolls the list, any scrollable ancestor, or the page while a drag nears its edge.
 `restrictToList` | `boolean \| undefined` | `false` | For lists in a `group`: keeps the dragged row inside the part of the list it's over that's on screen, so it never hangs past a fixed-height column. Leave it off for lists that grow with their rows.
 `disabled` | `boolean \| undefined` | `false` | Turns off dragging, so rows stay static.
-`virtualize` | `number \| boolean \| undefined` | `false` | For long lists: only rows near the screen render their `#item` content; the others keep a row of their measured size, so dragging, autoscroll and moving between grouped lists work as before. The page or any scrolling box around the list can scroll it. `true`, or the size in px to hold for a row not seen yet (its height, or its width with `axis="x"`).
+`virtualize` | `number \| boolean \| undefined` | `false` | For long lists: only the rows on screen, and a little past it, render; the others are empty space of their measured size, so the scrollbar stays true and dragging, autoscroll and moving between grouped lists work as before. The page or any scrolling box around the list can scroll it. `true`, or the size in px to hold for a row not seen yet (its height, or its width with `axis="x"`). Rows that wrap onto more lines, as a grid, all render.
 `handle` | `"button" \| "item" \| undefined` | `'button'` | What you drag by. `'button'` is the grip at the start of each row. `'item'` is the whole row, as a board's cards: a press that moves drags it, one that doesn't is a click on what's inside. From the keyboard, Space picks a row up and Enter opens it (a click on its content). Rows then take a touch hold (`touchDragDelay`, 150 ms unset) so the list still scrolls.
-`variant` | `"card" \| "plain" \| undefined` | `'card'` | `'card'` draws each row as a card: a border, padding and a background. `'plain'` draws no box, so rows look like your content; a held row lifts with a background and a shadow.
+`variant` | `"plain" \| "card" \| undefined` | `'card'` | `'card'` draws each row as a card: a border, padding and a background. `'plain'` draws no box, so rows look like your content; a held row lifts with a background and a shadow.
 `motion` | `SortableMotion \| undefined` | `true` | How it moves: its appearance, row by row (`{ initial: { item: { opacity: 0, y: 8 } }, stagger: 0.04 }`), and its states (`{ states: { dragging: { root: { scale: '1.01' } } } }`). `false` skips the built-in springs, so rows snap to their new slots. Use it when you drive the motion yourself.
 `group` | `SortableGroupHandle \| undefined` |  | Handle from `useSortableGroup()`. Lists that share it, `<Sortable>` or `useSortable()`, let items cross between them.
 `groupId` | `string \| number \| undefined` |  | This list's identity within `group`. Unset, Sortable assigns one.
-`previewMode` | `"element" \| "clone" \| undefined` | `'element'` | What follows the pointer. `'element'` moves the real item; `'clone'` floats a copy from the start of the drag, for content that can't leave its layout. The original is the placeholder: it moves to where the row will land and carries `data-sortable-source` (hidden by default; style it to show it dimmed or outlined).
+`previewMode` | `"element" \| "clone" \| undefined` | `'element'` | What follows the pointer. `'element'` moves the real item; `'clone'` floats a copy from the start of the drag, for content that can't leave its layout. The original is the placeholder: it moves to where the row will land and carries `data-sortable-source` (hidden by default; style it to show it dimmed or outlined). The floating copy carries `data-sortable-preview`, to style it apart from the rows in the list.
 `touchDragDelay` | `number \| undefined` | `0` | Milliseconds a touch must hold a row still before a drag starts. Unset, drags start at once. Set it only when `#item` or `#handle` content is also tappable; the built-in handle never needs it.
-`ui` | `Partial<{ root: UiPartValue; item: UiPartValue; handle: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
+`ui` | `Partial<{ root: UiPartValue; item: UiPartValue; handle: UiPartValue; content: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
 `items` | `T[] \| undefined` | `[]` | The list, in order. Sortable assigns a new array when a drop commits, so bind it with `v-model:items`.
 
 ## Slots
@@ -111,7 +121,7 @@ Name | Type | Description
 
 `motion` takes `SortableMotion` (exported from `'vael-ui'`); `false` turns it off. Sortable: its appearance, row by row, and states.
 
-- Parts: `root`, `item`
+- Parts: `root`, `item`, `handle`
 - States: `dragging`, `settling`
 - Keys: `spring`, `duration`, `easing`, `initial`, `states`, `replay`, `appear`, `onAfterEnter`, `stagger`
 

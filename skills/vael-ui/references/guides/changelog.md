@@ -2,6 +2,73 @@
 
 What changed in each release, newest first. Read this when upgrading an app, or when code written for an older version behaves differently. For the current API, the component and composable references are the source of truth.
 
+## 0.5.9
+
+Nothing breaks at runtime; one type change. **`v-model` on Select, RadioGroup and Checkbox writes back the type you bind**, so `<Select v-model="role">` type-checks with `strictTemplates` for a `'designer' | 'engineer'` field. Select adds `null` only when it can write it: `clearable` on a single select, or an item whose `value` is `null`. Such a Select needs a model that can hold `null`, as InputNumber does. A Checkbox bound to an array writes that array, and its `value` must be one of the array's items (`value="gold"` on a `number[]` is an error):
+
+<!-- check:skip -->
+```ts
+// Before: a clearable Select accepted a model that can't be empty
+const role = ref<'designer' | 'engineer'>('designer')
+// After: clearable writes null, so the model holds it
+const role = ref<'designer' | 'engineer' | null>('designer')
+```
+
+New: alignment and truncation on a Button reach its label and icons, so a full-width row is plain CSS (`<Button block class="justify-start truncate">`; `justify-between` puts a trailing icon at the end and keeps a leading icon beside the label); `ui.inner` styles the row that holds the label, icons and loader; `:motion="false"`, or a ConfigProvider with `motion: false`, also turns off the press scale and sets `data-motion="off"`. `variant="ghost"` on Select, TreeSelect, CascadeSelect, Input, Textarea, InputNumber, Combobox, DatePicker, PasswordInput and Editable drops the border and background: hover fills it, focus brings the border back on the text fields, an invalid field keeps its red border, and the chevron stays (`ui.chevron` hides it). Select-family triggers carry `data-disabled` while disabled. Popover `ui.body` styles the element around your content, which carries the `1rem` padding; the panel is a non-modal `role="dialog"` named by the `#trigger`, with `data-state="open"` or `"closed"`, and a `role`, `aria-label` or `aria-labelledby` you set replaces these. Sortable `ui.content` wraps each row's `#item`, `motion` takes a `handle` part, and the floating copy carries `data-sortable-preview`. Radio `ui.frame` (the box that sizes the circle) and `ui.dot`, for a colour swatch. OtpInput `ui.cells` (the row of cells and separators). Tree and TreeSelect take a `#label` slot that replaces a row's text and keeps its chevron, checkbox and indent; Tree adds `ui.branch` (a row and its children) and `ui.group` (a folder's children); `--ui-tree-selected-bg` recolours the selected row on both. `--ui-resizable-handle-color` sets the colour of Resizable's handle line.
+
+Also new: `variant="plain"` on Input, Textarea, InputNumber, Combobox, DatePicker, PasswordInput and Editable drops the whole frame (border, background, padding, hover fill, focus ring) for a field inside your own frame; keyboard focus still rings the input. `useFileDrop` `browse()` opens the file picker and passes the picked files to `onFiles`, so an Upload button needs no hidden `<input type="file">`; call `useFileDrop({ onFiles, accept })` with no element for a picker alone, and `multiple: false` keeps one file. Tabs with no default slot renders its own tabs from `items`, labelled by `#tab="{ item, active }"` and styled by `ui.item`; your own tabs in the default slot can be vael-ui Buttons (`<Button v-bind="itemProps(item)">`). ButtonGroup `:attached="false"` keeps the buttons apart with a gap and lets them wrap, still one group with `v-model`. Radio `ui.text` wraps the label and description, for a tile. Checkbox `ui.check` styles the mark, and `#indicator="{ checked, indeterminate }"` replaces it. `as` takes a component (your router's link) on Button, Card, BreadcrumbItem, Breadcrumb `items`, and Menu and MenuList items: `:as="RouterLink" to="/docs"`. useResizable and Resizable ease the panel onto where a drag settles (a `step`, `min` or `max`), and onto Escape and arrow-key steps; your refs hold the final value at once. Every component's `ui` prop has an exported type (`SelectUi`, `ButtonUi`, `TabsUi`, …): `const ui = { … } satisfies SelectUi`. A `<style scoped>` class reaches teleported panels (every overlay, tooltips and toasts, panels from `openDialog`, `confirmAction` and `openPopover` called in setup) and Sortable's drag copy; `:deep(.x)` reaches parts inside them.
+
+Overrides you can delete: `:global(...)` or global CSS that styled a teleported panel or the drag copy (move it to `<style scoped>`); a `transition` on a resizable panel; a hidden file input behind an Upload button; native `<button role="tab">` inside Tabs; a touch-screen `font-size` on `.ui-select-trigger` or another field, built in since 0.4.6 (`--ui-touch-font-size`, `preventFocusZoom()`).
+
+Fixed: a component's own `ui` merges with `theme.<component>.ui` part by part (classes join, the theme's first, so `twMerge` as `class-merge` lets yours win per utility; styles merge, yours winning per property), where it used to drop the theme's classes and styles for that part; Button `as="a"` has no underline (the `link` variant still underlines on hover); a Drawer or BottomSheet open and close follow your `motion.spring`, a motion style's `drawer`, `bottomSheet` or `dialog` key or its `spring`, or a ConfigProvider's `{ spring }` (without one, the open keeps the drawer timing and the close leaves on a quick spring with no bounce); Drawer's default slot types include `target` and `phase`, so `:ref="target('rows')"` type-checks; `await settled()` right after the first `animate()` call waits for the motion code to load instead of resolving at once; a `@click` on Checkbox, Radio or Switch fires once per click, with the MouseEvent; `useTween`, `v-animate`, `animate()` and the gesture composables inside a teleported overlay, and part values with no timing of their own, ride the nearest ConfigProvider's `{ spring }`; a motion style's `bottomSheet`, `contextMenu`, `splitButton`, `accordion`, `dock`, `swipeToReveal`, `toaster` and `sortable` keys retime those components.
+
+## 0.5.8
+
+Nothing breaks at the type level; one behaviour change. **A closed overlay renders no panel** (Popover, Dialog, Drawer, BottomSheet, CommandPalette, Tooltip, Menu, Select, Combobox, DatePicker, TreeSelect, ColorPicker, Tour). The panel mounts the first time it opens, and the first open animates as before. Code that reads a closed panel's DOM passes `forceMount`, which also hands the open and close motion to you:
+
+```vue
+<!-- Before: the panel was in the DOM while closed -->
+<Popover v-model:open="open">…</Popover>
+<!-- After, for code that reads it while closed -->
+<Popover v-model:open="open" force-mount :motion="{ initial: { panel: { opacity: 0 } } }">…</Popover>
+```
+
+New: `useColorScheme` takes `motion`, written like a component's: the old page leaves to `exit.old`, the new scheme comes in from `initial.new` (type `ColorSchemeMotion`). `setMode(mode, { motion })` overrides it once, `motion: false` switches at once, and `from` is now optional (the switch then starts from the centre of the screen):
+
+<!-- check:skip -->
+```ts
+// Before
+setMode('dark', { from: event })
+// After: a switch of your own, from the click or from the centre
+const { setMode } = useColorScheme({ motion: { duration: 800, exit: { old: { scale: 0, rotate: -180 } } } })
+setMode('dark')
+```
+
+`useDragSelect` `items` takes a selector for items at any depth, such as a board's cards (`items: '.card'`); `selected` lists matches in document order. Menu and ContextMenu submenus have a safe triangle: heading diagonally to an open submenu no longer opens the rows you pass over, and a hovered row opens its submenu after 100 ms. Combobox says `No results for "kiwi"` when the text matches nothing (message `combobox.emptyFor`, `{query}` replaced).
+
+Fixed: `animate()` stops only the values a new call names (`animate(el, { y: 50 })` keeps `x`); a live value in `v-animate`'s `animate` shows where it says during the entrance; `layout` content no longer slides when something around it enters; the hover highlight goes where the row rests, whatever moved it; overlays inside a nested ConfigProvider keep the outer theme; `useColorScheme` plays your own `::view-transition-*(root)` animation, switches at once under `motion: false`, and times the reveal from `--ui-duration-drawer` / `--ui-ease-drawer`; a BottomSheet in a `container` slides up, and a touch drag from its content moves it from where the finger landed; a `useDragSelect` band stays anchored where you pressed; `useDrag` catches a thrown element anywhere and follows 1:1 after earlier moves; Sortable `virtualize` in a scrolling column draws every row; a Tour step that opens an overlay keeps focus in the callout; a Tooltip with its own `motion` turns back mid-fade; Select and Combobox listboxes carry the field's name; `v-scroll-mask` ignores a child moved by a transform; Resizable handles have `aria-controls`.
+
+Faster: Select and Combobox with 1,000 options open in 14 ms instead of 284 ms; floating panels load what only an open panel needs on their own, so Select ships 25.9 KB gzipped instead of 39.7 KB; components mount 8–49% faster; a closed overlay mounts no Teleport, Transition, observers or listeners.
+
+## 0.5.7
+
+Nothing breaks. Fixed: a `useDrag` release that moves one axis no longer reports `onRest` before the other lands, and an axis that `onRelease` keeps stays put; removing a Dock item leaves no slot behind; `Card as="button"` uses the page's font and starts its text at the start edge.
+
+## 0.5.6
+
+Nothing breaks. New: `useResizable` takes a pair of sizes for one handle that drags both axes, such as a window's corner. Each axis takes the options one size does; `disabled`, `step` and `onCommit` at the top apply to both. A handle is named by where it sits (`'n'`, `'se'`, …): a side pulls one axis, a corner pulls both.
+
+```ts
+// Before: two instances, one per axis
+const w = useResizable(width, { min: 240 })
+const h = useResizable(height, { direction: 'vertical', min: 140 })
+// After: one, with a corner handle
+const resize = useResizable({ horizontal: width, vertical: height }, { horizontal: { min: 240 }, vertical: { min: 140 } })
+// <div @pointerdown="resize.onHandlePointerdown($event, 'se')" />
+```
+
+A Dialog with `modal` off comes to the front when pressed or focused, so several sit side by side as windows; Escape closes the front one. Fixed: a Dialog eases its size only while it maximizes or restores, so a size set from state follows the pointer at once, and a `v-model:maximized` flipped from your own button eases like the built-in one; maximize and collapse settle on their transition's end in Chrome.
+
 ## 0.5.5
 
 Nothing breaks. Compiled against Vue `3.6.0-rc.16`. New: `v-tooltip` `follow: true` (and `Tooltip follow`) keeps the tooltip over the pointer along a wide target such as a timeline bar, centred from the keyboard; `v-tooltip` `content` can be a component with its `props` (`{ content: ProjectTip, props: { project } }`), still drawn in the one shared tooltip; `useResizable` drives a span: `offset` (where it starts), `onMovePointerdown` / `onMoveKeydown` (move the whole span), `bounds`, `scrollEl` (edge autoscroll that the drag follows; `scroll-padding` marks a sticky column), and a handle pulled past `min` flips the span; `step` on `useResizable` and `Resizable` (snaps on release, an arrow key moves one step); Escape during a resize drag puts it back; `useMenu` `roving: false` (every item its own Tab stop).

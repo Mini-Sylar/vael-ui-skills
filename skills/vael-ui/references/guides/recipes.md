@@ -2,7 +2,7 @@
 
 Start from the recipe, then adapt. Each one names the frequency tier, the purpose and the tool, then gives the code and the values, so two agents asked for the same motion produce the same motion.
 
-Read [Motion](./motion.md) for the API and the rules behind these values. Every recipe passes the gate in SKILL.md: how often it's seen, what it's for, which tool, which properties, then curve and timing.
+Read [Motion](./motion.md) for the API and the rules behind these values. Every recipe passes the gate in [vael-motion](../../../vael-motion/SKILL.md): how often it's seen, what it's for, which tool, which properties, then curve and timing.
 
 **Pick the tool in this order, and stop at the first that fits:**
 
@@ -13,7 +13,7 @@ Read [Motion](./motion.md) for the API and the rules behind these values. Every 
 5. A finger drives it: `useDrag`, `useWheel`, `usePanZoom`, `useDragSelect`.
 6. Your own engine, only when the user asks for GSAP or motion: `enter` / `leave` hooks that return the animation.
 
-Frequency tiers: **many times a day** (menus, tabs, command palettes, list navigation) keeps the built-in look or none; **occasional** (dialogs, drawers, toasts, settings) gets standard motion; **rare** (onboarding, success, celebration) is where delight belongs.
+Frequency tiers come from [vael-motion: Step 1](../../../vael-motion/SKILL.md#step-1-should-it-move-and-why). Each recipe below names its tier from that table.
 
 ## Already built in
 
@@ -30,13 +30,13 @@ Before you animate it yourself, check whether a component plays it. These are th
 | A switch, a checkbox draw | `Switch`, `Checkbox` |
 | A menu, a tooltip, a modal, a toast | `Menu`, `Tooltip`, `Dialog`, `toast()` |
 | Hold to delete | `Button hold` |
-| Avatars that spread on hover | `AvatarGroup` |
+| An avatar that lifts on hover | `AvatarGroup hover-lift` |
 
 ---
 
 ## Press and hover feedback
 
-Many times a day. Feedback. Button and the other controls already press and hover; don't add motion to them. For your own pressable:
+Tens a day. Feedback. Button and the other controls already press and hover; don't add motion to them. For your own pressable:
 
 ```vue
 <div v-animate="{ states: { hover: { scale: 1.03 }, active: { scale: 0.97 } } }">…</div>
@@ -46,7 +46,7 @@ Press `0.95` to `0.98`, hover at most `1.03`. Never animate a keyboard-driven co
 
 ## Menu, select, popover, tooltip
 
-Many times a day. Spatial consistency. Built in: the panel scales from its trigger (`0.97`, 6 to 8 px, 150 to 250 ms), and a tooltip is faster still, opening at once after the first. Don't wrap them in `<Transition>`. To make a popover grow out of its button, once per page:
+Hundreds a day, or from the keyboard. Spatial consistency. Built in: the panel scales from its trigger (from `0.97` in 200 ms, back to `0.99` in 150 ms), and a tooltip is faster still, opening at once after the first. Don't wrap them in `<Transition>`. To make a popover grow out of its button, once per page:
 
 ```vue
 <Popover v-model:open="open" open-on-trigger-click :motion="{ morph: 'trigger' }">…</Popover>
@@ -54,7 +54,7 @@ Many times a day. Spatial consistency. Built in: the panel scales from its trigg
 
 ## Dialog, drawer, bottom sheet
 
-Occasional. Spatial consistency. Built in (Dialog `0.96` and 12 to 16 px, 200 to 250 ms; Drawer and BottomSheet on a spring). Retime or retune, never rebuild:
+Occasional. Spatial consistency. Built in (Dialog from `0.96`, or 12 px from its edge at `position` top or bottom, in 200 ms; Drawer and BottomSheet 500 ms on the drawer curve, or your spring or the app's, open and close). Retime or retune, never rebuild:
 
 ```vue
 <Drawer v-model:open="open" :motion="{ spring: 'gentle' }" />
@@ -93,7 +93,7 @@ Rare. Preventing a jarring change. Plays once on first sight, and a number sweep
 
 ```vue
 <section v-animate.rise="{ when: 'visible' }">…</section>
-<div v-animate="{ animate: { opacity: [0.3, 1, 0.3] }, progress: () => progress, spring: 'smooth' }" />
+<div ref="panel" v-animate="{ animate: { opacity: [0.3, 1, 0.3] }, progress: () => progress, spring: 'smooth' }" />
 ```
 
 ```ts
@@ -130,7 +130,7 @@ await animate([
 ])
 ```
 
-Start the second move just before the first ends, so it reads as one gesture. Under reduced motion it jumps to the end.
+Start the second move just before the first ends, so it reads as one gesture. Under reduced motion the fades still play; movement and the check's draw jump to the end.
 
 ## Hold to confirm
 
@@ -196,6 +196,173 @@ const drag = useDrag({ el: panel, handle: '.drag-header', onRelease: ({ projecte
 ```
 
 Give the handle `touch-action: none`, and a grip button that moves it with the arrow keys through `drag.throwTo`.
+
+## Windows and a dock
+
+Occasional. Spatial consistency. Non-modal dialogs you move, resize, maximize and minimize into a dock while the page stays live. `Dialog :modal="false"` brings the pressed one to the front. `useDrag` moves it on `translate` and folds the move into `x` and `y` at rest. `useResizable` takes a pair of sizes, and minimize morphs into the window's dock icon:
+
+```vue
+<!-- AppWindow.vue -->
+<script setup lang="ts">
+import { computed, nextTick, shallowRef, useId, useTemplateRef } from 'vue'
+import { Button, Dialog, useDrag, useResizable } from 'vael-ui'
+
+const props = defineProps<{ title: string; dock: () => HTMLElement | undefined }>()
+const emit = defineEmits<{ closed: [] }>()
+const open = defineModel<boolean>('open', { default: true })
+
+const HANDLES = ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw'] as const
+const titleId = useId()
+const dialog = useTemplateRef('dialog')
+const panel = computed(() => dialog.value?.panelEl ?? null)
+const maximized = shallowRef(false)
+const x = shallowRef(80)
+const y = shallowRef(80)
+const width = shallowRef(420)
+const height = shallowRef(280)
+
+// Once minimized it comes and goes from its dock icon; a first open and a close stay in place.
+const docked = shallowRef(false)
+let closing = false
+const motion = computed(() =>
+  docked.value ? { morph: { from: props.dock, hide: false }, resize: false } : { resize: false },
+)
+const frame = computed(() => ({
+  position: 'fixed' as const,
+  margin: 0,
+  maxBlockSize: 'none',
+  insetInlineStart: maximized.value ? '0' : `${x.value}px`,
+  insetBlockStart: maximized.value ? '0' : `${y.value}px`,
+  inlineSize: maximized.value ? '100dvw' : `${width.value}px`,
+  blockSize: maximized.value ? '100dvh' : `${height.value}px`,
+}))
+
+const within = (start: number, size: number, room: number) =>
+  Math.min(Math.max(start, 0), Math.max(room - size, 0))
+
+const resize = useResizable(
+  { horizontal: width, vertical: height },
+  {
+    horizontal: { offset: x, flip: false, min: 240, bounds: () => [0, innerWidth] },
+    vertical: { offset: y, flip: false, min: 140, bounds: () => [0, innerHeight] },
+  },
+)
+const move = useDrag({
+  el: panel,
+  handle: '.win-header',
+  disabled: maximized,
+  // Lands where it was thrown, kept on screen.
+  onRelease: ({ projected }) => ({
+    x: within(x.value + projected.x, width.value, innerWidth) - x.value,
+    y: within(y.value + projected.y, height.value, innerHeight) - y.value,
+  }),
+  onRest: (offset) => {
+    if (!offset.x && !offset.y) return
+    x.value += offset.x
+    y.value += offset.y
+    move.reset({ animate: false })
+  },
+})
+
+async function hide(toDock: boolean) {
+  docked.value = toDock
+  closing = !toDock
+  await nextTick() // the motion is in place before it leaves
+  open.value = false
+}
+defineExpose({ focus: () => panel.value?.focus() })
+</script>
+
+<template>
+  <Dialog
+    ref="dialog"
+    v-model:open="open"
+    v-model:maximized="maximized"
+    :modal="false"
+    :show-close="false"
+    :close-on-esc="false"
+    :aria-labelledby="titleId"
+    :motion="motion"
+    :style="frame"
+    :ui="{ header: 'win-header' }"
+    @after-leave="closing && emit('closed')"
+  >
+    <template #header>
+      <div class="win-bar">
+        <h2 :id="titleId" class="win-title">{{ title }}</h2>
+        <Button variant="ghost" size="sm" @click="hide(true)">Minimize</Button>
+        <Button variant="ghost" size="sm" @click="maximized = !maximized">
+          {{ maximized ? 'Restore' : 'Maximize' }}
+        </Button>
+        <Button variant="ghost" size="sm" @click="hide(false)">Close</Button>
+      </div>
+    </template>
+    <slot />
+    <template v-if="!maximized">
+      <span
+        v-for="handle in HANDLES"
+        :key="handle"
+        :class="['edge', `edge-${handle}`]"
+        v-bind="handle === 'se' ? { role: 'button', tabindex: 0, 'aria-label': 'Resize window' } : { 'aria-hidden': true }"
+        @pointerdown="resize.onHandlePointerdown($event, handle)"
+        @keydown="resize.onHandleKeydown($event, handle)"
+      />
+    </template>
+  </Dialog>
+</template>
+```
+
+```vue
+<!-- Desktop.vue -->
+<script setup lang="ts">
+import { computed, markRaw, reactive, useTemplateRef } from 'vue'
+import type { Component } from 'vue'
+import { Button, Dock } from 'vael-ui'
+import { PhImage, PhNotePencil } from '@phosphor-icons/vue'
+import AppWindow from './AppWindow.vue'
+
+interface Win { id: string; title: string; icon: Component; open: boolean }
+const APPS: Record<string, Omit<Win, 'id' | 'open'>> = {
+  notes: { title: 'Notes', icon: markRaw(PhNotePencil) },
+  preview: { title: 'Preview', icon: markRaw(PhImage) },
+}
+
+const wins = reactive<Win[]>([])
+const frames: Record<string, { focus: () => void } | null> = {}
+const dock = useTemplateRef('dock')
+const items = computed(() => wins.map(({ title, icon }) => ({ label: title, icon })))
+
+// A launch or a dock click opens the window, or brings an open one to the front.
+function show(id: string) {
+  const win = wins.find((w) => w.id === id)
+  if (!win) wins.push({ id, ...APPS[id]!, open: true })
+  else if (win.open) frames[id]?.focus()
+  else win.open = true
+}
+</script>
+
+<template>
+  <Button v-for="(app, id) in APPS" :key="id" variant="outline" @click="show(id)">{{ app.title }}</Button>
+  <AppWindow
+    v-for="(win, i) in wins"
+    :key="win.id"
+    :ref="(el) => (frames[win.id] = el as { focus: () => void } | null)"
+    v-model:open="win.open"
+    :title="win.title"
+    :dock="() => dock?.itemEls()[i]"
+    @closed="wins.splice(i, 1)"
+  >
+    <p>{{ win.title }} stays open while you work behind it.</p>
+  </AppWindow>
+  <Teleport to="body">
+    <div v-if="wins.length" class="dock-shell">
+      <Dock ref="dock" :items="items" :base-size="40" :max-size="56" tooltip-side="top" @select="(_, i) => show(wins[i]!.id)" />
+    </div>
+  </Teleport>
+</template>
+```
+
+CSS: `.win-bar` is a flex row with the title at `flex: 1`. `.win-header` gets `cursor: grab; touch-action: none; user-select: none`. Each `.edge` is `position: absolute; touch-action: none`, an 8 px band along its side or a 16 px square at its corner, with the matching `ns-resize`, `ew-resize`, `nesw-resize` or `nwse-resize` cursor. `.dock-shell` is `position: fixed; inset-block-end: 1rem; inset-inline: 0; display: flex; justify-content: center`. For keyboard moves, add a grip button to the header that calls `move.throwTo` on the arrow keys, as in the recipe above. The Dialog docs page plays the full version, with a cascade and dock icons that come and go.
 
 ## A wheel picker, a carousel
 

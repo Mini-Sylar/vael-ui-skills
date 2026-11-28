@@ -5,12 +5,12 @@
 Pass a ref (from `useFetch`, a query, or your own). The form is usable while it's `undefined`, takes the data when it arrives, and keeps what the user already typed.
 
 ```ts
-const { data: user } = useQuery(…)
+const { data: user } = useQuery({ queryKey: ['user'], queryFn: getUser })
 const form = useForm({ schema, defaultValues: user })
 ```
 
 - Data arriving before an edit replaces the values and clears `dirty`. After an edit, the user's edit wins (`form.reset(user.value)` overwrites on purpose).
-- Nested groups (`notify.email`) work while loading with Zod, Valibot or ArkType; with another library give them a default.
+- Nested groups (`notify.email`) work while loading with Zod 4 (classic), Valibot or ArkType; with Zod Mini, Zod 3 or another library give them a default.
 - Show a skeleton with the query's own `isLoading`. With Suspense, `defaultValues: await load()` is a plain value.
 - After a save, `form.reset(saved)` makes the saved values the new defaults.
 - Don't `watch(data, (d) => setValues(d))`: that bypasses the "user's edit wins" rule.
