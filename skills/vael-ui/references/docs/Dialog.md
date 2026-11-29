@@ -40,7 +40,7 @@ Name | Type | Default | Description
 `ui` | `Partial<{ overlay: UiPartValue; panel: UiPartValue; header: UiPartValue; title: UiPartValue; description: UiPartValue; body: UiPartValue; footer: UiPartValue; maximize: UiPartValue; close: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
 `closeOnEsc` | `boolean \| undefined` | `true` | Escape key closes the panel.
 `beforeClose` | `BeforeClose<DialogCloseReason> \| undefined` |  | Runs before the dialog closes. Return `true` to close it, `false` to keep it open, or a promise of either, like `() => confirmAction(…).result`. The dialog stays open while the promise is pending.
-`forceMount` | `boolean \| undefined` | `false` | Keeps it mounted while closed, toggled with `v-show`, so its content keeps its state. vael-ui then leaves its motion to you.
+`forceMount` | `boolean \| undefined` | `false` | Keeps it mounted while closed, toggled with `v-show`, so its content keeps its state. It opens and closes with its own motion, as without it.
 `teleportTo` | `string \| undefined` |  | Teleport target: a CSS selector. Wins over `container` either way.
 `scrollFade` | `boolean \| undefined` | `true` | Masks the panel's top/bottom edge as its content scrolls under it, signaling there's more.
 `position` | `'top' \| 'right' \| 'bottom' \| 'left' \| 'center' \| undefined` | `'center'` | Where the panel anchors in the viewport.
@@ -84,7 +84,7 @@ Name | Type | Description
 --- | --- | ---
 `panelEl` | `HTMLElement \| null` | Panel element (`null` while closed).
 `phase` | `MotionPhase` | `'entering' \| 'entered' \| 'leaving' \| 'left'`.
-`overlayEl` | `HTMLElement \| null` | Backdrop element. `null` while closed or when `modal` is `false`. With `forceMount`, an inline `opacity` on it replaces the built-in fade.
+`overlayEl` | `HTMLElement \| null` | Backdrop element. `null` while closed or when `modal` is `false`.
 `isClosing` | `boolean` | `true` while a `beforeClose` close is pending.
 `close` | `() => void` | Closes the dialog, running `@open-change` and `beforeClose` first.
 `cancelClose` | `() => void` | Cancels a close pending in `beforeClose` and keeps the dialog open.

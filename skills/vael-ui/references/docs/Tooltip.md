@@ -40,7 +40,7 @@ Name | Type | Default | Description
 `interactive` | `boolean \| undefined` | `true` | Hovering the tooltip itself keeps it open, so its text can be selected. Keyboard users can't reach it, so put links and buttons in a Popover.
 `closeOnEsc` | `boolean \| undefined` | `true` | Escape key closes the tooltip.
 `beforeClose` | `BeforeClose<TooltipCloseReason> \| undefined` |  | Runs before the tooltip closes. Return `true` to close it, `false` to keep it open, or a promise of either, like `() => confirmAction(…).result`. The tooltip stays open while the promise is pending.
-`forceMount` | `boolean \| undefined` | `false` | Keeps it mounted while closed, toggled with `v-show`, so its content keeps its state. vael-ui then leaves its motion to you.
+`forceMount` | `boolean \| undefined` | `false` | Keeps it mounted while closed, toggled with `v-show`, so its content keeps its state. It opens and closes with its own motion, as without it.
 `motion` | `TooltipMotion \| undefined` |  | How it moves. `false` shows and hides it at once. An object moves it your way, like Popover's: values for the `panel` part, `{ spring }`, or `enter` / `leave` hooks. A warm open, right after another tooltip, stays instant either way.
 `teleportTo` | `string \| HTMLElement \| undefined` | `'body'` | Teleport target: a CSS selector or element.
 `ui` | `Partial<{ positioner: UiPartValue; panel: UiPartValue; }> \| undefined` |  | Class and style overrides for each part. Set `--ui-tooltip-bg` and `--ui-tooltip-color` on `panel` to recolour it.

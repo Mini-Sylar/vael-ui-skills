@@ -41,7 +41,7 @@ Name | Type | Default | Description
 `closeOnEsc` | `boolean \| undefined` | `true` | Escape key closes the panel.
 `closeOnOverlay` | `boolean \| undefined` | `true` | Clicking the overlay closes the panel. Has no effect when `modal` is `false`, since there's no overlay.
 `beforeClose` | `BeforeClose<DialogCloseReason> \| undefined` |  | Runs before the palette closes. Return `true` to close it, `false` to keep it open, or a promise of either, like `() => confirmAction(…).result`. The palette stays open while the promise is pending. CommandPalette passes it to its Dialog.
-`forceMount` | `boolean \| undefined` | `false` | Keeps it mounted while closed, toggled with `v-show`, so its content keeps its state. vael-ui then leaves its motion to you. Forwarded to the underlying Dialog.
+`forceMount` | `boolean \| undefined` | `false` | Keeps it mounted while closed, toggled with `v-show`, so its content keeps its state. It opens and closes with its own motion, as without it. Forwarded to the underlying Dialog.
 `motion` | `CommandPaletteMotion \| undefined` | `true` | How it moves. `false` skips all of it: opening, closing, and the results easing to their new height as you type (rows change at once). An object moves the dialog your way, like Dialog's: values for its parts, `{ spring }`, or `enter` / `leave` hooks. `items` animates the rows (`{ items: { initial: { item: { opacity: 0 } } } }`).
 `teleportTo` | `string \| undefined` |  | Teleport target: a CSS selector. Takes precedence over `container`.
 `container` | `DOMTarget \| undefined` |  | Scopes the palette to one element instead of the viewport. Forwarded to the underlying Dialog.

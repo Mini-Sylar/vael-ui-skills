@@ -59,7 +59,7 @@ Name | Type | Default | Description
 `closeOnEsc` | `boolean \| undefined` | `true` | Escape key closes the panel.
 `closeOnOutside` | `boolean \| undefined` | `true` | Clicking outside the panel closes it.
 `beforeClose` | `BeforeClose<PopoverCloseReason> \| undefined` |  | Runs before the panel closes. Return `true` to close it, `false` to keep it open, or a promise of either, like `() => confirmAction(…).result`. The panel stays open while the promise is pending.
-`forceMount` | `boolean \| undefined` | `false` | Keeps it mounted while closed, toggled with `v-show`, so its content keeps its state. vael-ui then leaves its motion to you.
+`forceMount` | `boolean \| undefined` | `false` | Keeps it mounted while closed, toggled with `v-show`, so its content keeps its state. It opens and closes with its own motion, as without it.
 `teleportTo` | `string \| HTMLElement \| undefined` | `'body'` | Teleport target: a CSS selector or element.
 `motion` | `DatePickerMotion \| undefined` | `true` | How the panel moves, like Popover's: `false` opens and closes it at once, and skips Calendar's month slide. An object retimes it (`{ spring }`), or gives values for the `panel` part or `enter` / `leave` hooks for your own library.
 `showButtonBar` | `boolean \| undefined` | `false` | Shows built-in Today (`single` mode only) and Clear buttons below the calendar. Has no effect once you provide the `#footer` slot, which renders instead.

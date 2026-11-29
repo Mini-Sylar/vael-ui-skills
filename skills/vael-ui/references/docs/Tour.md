@@ -29,7 +29,7 @@ Name | Type | Default | Description
 `teleportTo` | `string \| HTMLElement \| undefined` |  | Teleport target: a CSS selector or element. Wins over `container` either way.
 `container` | `DOMTarget \| undefined` |  | Scopes the tour to an element. The spotlight dims only that box and the callout teleports there. Scroll lock and inert apply only inside it. Omit it for a page-level tour.
 `scrollTarget` | `DOMTarget \| undefined` |  | Element to scroll-lock while open. Defaults to `container`, then `document.body`.
-`forceMount` | `boolean \| undefined` | `false` | Keeps it mounted while closed, toggled with `v-show`, so its content keeps its state. vael-ui then leaves its motion to you.
+`forceMount` | `boolean \| undefined` | `false` | Keeps it mounted while closed, toggled with `v-show`, so its content keeps its state. It opens and closes with its own motion, as without it.
 `beforeClose` | `BeforeClose<PopoverCloseReason> \| undefined` |  | Runs before the tour closes. Return `true` to close it, `false` to keep it open, or a promise of either, like `() => confirmAction(…).result`. The tour stays open while the promise is pending.
 `motion` | `TourMotion \| undefined` | `true` | How the callout moves, like Popover's, and whether the spotlight glides between steps. `false` turns both off, so you can animate `spotlightEl` yourself. An object moves the callout your way: values for the `panel` part, `{ spring }`, or `enter` / `leave` hooks. Its `{ duration, easing }` or `{ spring }` also times the glide between steps. Unset, the glide is quick to a nearby target and longer across the screen.
 `ui` | `Partial<{ spotlight: UiPartValue; positioner: UiPartValue; panel: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
