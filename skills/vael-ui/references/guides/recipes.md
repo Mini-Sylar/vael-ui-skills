@@ -105,7 +105,9 @@ const progress = useScrollProgress(useTemplateRef('panel')) // 0 to 1 through th
 Occasional. The old page leaves as the new one comes in:
 
 ```vue
-<component :is="Component" :key="route.path" v-animate:page="{ initial: { opacity: 0, y: 8 }, swap: 'wait' }" />
+<RouterView v-slot="{ Component, route }">
+  <component :is="Component" :key="route.path" v-animate:page="{ initial: { opacity: 0, y: 8 }, swap: 'wait' }" />
+</RouterView>
 ```
 
 ## A shared element (lightbox, card to detail)

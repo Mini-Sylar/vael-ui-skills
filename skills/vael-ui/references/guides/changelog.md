@@ -2,7 +2,7 @@
 
 What changed in each release, newest first. Read this when upgrading an app, or when code written for an older version behaves differently. For the current API, the component and composable references are the source of truth.
 
-## 0.5.9
+## 0.6.0
 
 Nothing breaks at runtime; one type change. **`v-model` on Select, RadioGroup and Checkbox writes back the type you bind**, so `<Select v-model="role">` type-checks with `strictTemplates` for a `'designer' | 'engineer'` field. Select adds `null` only when it can write it: `clearable` on a single select, or an item whose `value` is `null`. Such a Select needs a model that can hold `null`, as InputNumber does. A Checkbox bound to an array writes that array, and its `value` must be one of the array's items (`value="gold"` on a `number[]` is an error):
 

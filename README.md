@@ -6,6 +6,7 @@ AI agent skills for two Vue 3 libraries by the same author, in the shared [Agent
 | --- | --- | --- |
 | [`vael-ui`](./skills/vael-ui) | [vael-ui](https://github.com/Mini-Sylar/vael-ui), a component library with full Vue Vapor support and one motion system you can take over part by part | yes |
 | [`vael-motion`](./skills/vael-motion) | Motion in vael-ui apps: decides whether something should move, then picks the tool (the `motion` prop, `v-animate`, live values, gesture composables) and the values. Reads the `vael-ui` references | with `vael-ui` |
+| [`vael-theme`](./skills/vael-theme) | Themes in vael-ui apps: one typed object on `ConfigProvider` for brand and neutral colours, dark mode, font, radius, and any component by its parts, states, variants and sizes | with `vael-ui` |
 | [`vael-form`](./skills/vael-form) | [vael-form](https://github.com/Mini-Sylar/vael-form), Vue-first forms on Standard Schema (Zod, Valibot, ArkType…), with `v-model`, i18n and accessibility built in | yes |
 
 The two libraries don't depend on each other: install the skill for the one you use, or both.
@@ -20,6 +21,10 @@ The motion half of the library, as its own narrow skill so a motion task loads a
 
 Version 2 targets vael-ui 0.5. It replaces the 0.4 animation hand-off (`motionCss`, `beforeClose(done)`, list events) and includes upgrade notes for code written against it.
 
+## vael-theme
+
+Theming as its own narrow skill. It walks a ladder and stops early (seeds, colours, dark mode, a component's parts, code on a part), says which tool fits a request, explains each dev warning, and ends with what to check in light and dark. Version 1 targets vael-ui 0.6, where the theme API is experimental.
+
 ## vael-form
 
 Teaches an agent how to build forms with vael-form: setup (VDOM and Vapor, `formPlugin`, the Nuxt module, vue-i18n), `useForm` with a schema or plain `validate` functions, binding `model`, `attrs` and `errors` to plain inputs, vael-ui's `Field` and controls or other component libraries, when errors show, async `rules`, lists, steps and unions, submitting with server errors, FormData and TanStack Query, translated messages, SSR, the accessibility contract, testing, and a mapping for moving forms from vee-validate. It has the full API in `references/api.md`.
@@ -32,7 +37,7 @@ Version 1 targets vael-form 0.0.3.
 
 ```
 /plugin marketplace add Mini-Sylar/vael-ui-skills
-/plugin install vael-ui@vael-ui-skills   # includes vael-ui and vael-motion
+/plugin install vael-ui@vael-ui-skills   # includes vael-ui, vael-motion and vael-theme
 /plugin install vael-form@vael-ui-skills
 ```
 

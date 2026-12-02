@@ -610,10 +610,10 @@ const theme = { dialog: { ui: { header: 'app-dialog-header', body: 'app-dialog-b
 These worked around gaps that are now built in. Remove them when you meet one:
 
 - a touch-screen `font-size` on `.ui-select-trigger` or a field: `--ui-touch-font-size` and `preventFocusZoom()` do it (since 0.4.6);
-- a `transition` on a `useResizable` or Resizable panel: it eases onto a snap, a bound, Escape and arrow keys itself (0.5.9);
-- `:global(...)` or global CSS for a teleported panel or Sortable's drag copy: `<style scoped>` reaches them (0.5.9);
-- a hidden `<input type="file">` behind an Upload button: `useFileDrop().browse()` (0.5.9);
-- native `<button role="tab">` in Tabs: Tabs renders its own from `items`, or takes `<Button v-bind="itemProps(item)">` (0.5.9).
+- a `transition` on a `useResizable` or Resizable panel: it eases onto a snap, a bound, Escape and arrow keys itself (0.6.0);
+- `:global(...)` or global CSS for a teleported panel or Sortable's drag copy: `<style scoped>` reaches them (0.6.0);
+- a hidden `<input type="file">` behind an Upload button: `useFileDrop().browse()` (0.6.0);
+- native `<button role="tab">` in Tabs: Tabs renders its own from `items`, or takes `<Button v-bind="itemProps(item)">` (0.6.0).
 
 ## Advanced: joining your own control to a Field
 

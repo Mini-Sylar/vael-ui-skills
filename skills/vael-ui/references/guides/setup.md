@@ -7,7 +7,7 @@ Install, the two builds, auto-import, Vapor, Nuxt, SSR, hosts and fonts. Read th
 npm install vael-ui vue
 ```
 
-Vue `^3.5.0`. The Vapor build needs Vue `^3.6.0` and `createVaporApp`; Vapor is pre-1.0, so **pin the exact prerelease** `vael-ui@0.5.8` is compiled against (`npm install vue@3.6.0-rc.17 --save-exact`). A floating `rc` tag causes compiler/runtime mismatches, often inside `<Transition>`. In Vapor a component's ref holds only what it exposes, not its element: when you pass your own component to `setTriggerEl`, `triggerEl` or `scrollEl`, give it `defineExpose({ el })`, or pass a ref to an element. Every vael-ui component with a root element exposes `el`.
+Vue `^3.5.0`. The Vapor build needs Vue `^3.6.0` and `createVaporApp`; Vapor is pre-1.0, so **pin the exact prerelease** `vael-ui@0.6.0` is compiled against (`npm install vue@3.6.0-rc.17 --save-exact`). A floating `rc` tag causes compiler/runtime mismatches, often inside `<Transition>`. In Vapor a component's ref holds only what it exposes, not its element: when you pass your own component to `setTriggerEl`, `triggerEl` or `scrollEl`, give it `defineExpose({ el })`, or pass a ref to an element. Every vael-ui component with a root element exposes `el`.
 
 ```vue
 <!-- App.vue -->
@@ -27,7 +27,7 @@ import { Button, Toaster, toast } from 'vael-ui/vapor'
 | Toasts, tooltips, `openDialog()`, `openPopover()`, `confirmAction()` | Mount each host once, **inside** your `ConfigProvider` so what it shows takes its theme, motion, messages and size: `<Toaster />` for `toast()`; `<TooltipHost />` for `v-tooltip` and Progress segment `tooltip`; `<DialogHost />` for `openDialog()` and `confirmAction()`; `<PopoverHost />` for `openPopover()` and `confirmAction({ surface: 'popover' })` |
 | Tailwind v4 | `@import 'vael-ui/layers.css'` before `@import 'tailwindcss'`, so utilities beat component CSS: [Styling](./styling-and-layers.md) |
 | Fonts | Components use `font: inherit`: set `font-family` on `body` |
-| Plain Vite SSR | `ssr: { noExternal: ['vael-ui'] }`, inject `ctx.teleports?.body` before `</body>`. `v-animate` entrances are written as CSS on the server and never replay on hydration |
+| Plain Vite SSR | `ssr: { noExternal: ['vael-ui'] }`, inject `ctx.teleports?.body` right after the opening `<body>` tag (Vue hydrates a `body` teleport from the body's first child, so anywhere later replaces the app). vite-ssg drops teleports: mount `<Toaster />` and the other hosts after hydration, or write the markup in from `onPageRendered`. Under vite-ssg, vael-ui's CSS also needs registering per page, or components paint unstyled until their chunk loads. `v-animate` entrances are written as CSS on the server and never replay on hydration |
 | Nuxt | `vael-ui/nuxt` in `modules` (registers components and `v-animate`); `vaelUi: { variant: 'vapor' }` for the Vapor build (Nuxt 4.6+, Vue 3.6 pinned). Mount the hosts in `app.vue`, import composables from `'vael-ui'`, register `v-tooltip` in a plugin: `nuxtApp.vueApp.directive('tooltip', vTooltip)` |
 | Fields zooming on iOS | Call `preventFocusZoom()` once in `main.ts`: iOS stops zooming a focused field, pinch-zoom still works, and fields keep your text size. Or raise field text on touch screens with `--ui-touch-font-size: 16px` |
 | `vael-ui/style.css` | Don't import it by default; each component loads its own CSS |

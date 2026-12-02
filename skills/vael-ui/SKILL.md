@@ -7,7 +7,7 @@ metadata:
   version: 2.5.0
 ---
 
-# vael-ui `vael-ui@0.5.9`
+# vael-ui `vael-ui@0.6.0`
 
 A Vue 3 component library: 70 components, from buttons and form fields to overlays, data tables, drag-and-drop and gestures, plus composables, with one motion system you take over part by part. Two builds from one source: `vael-ui` (regular Vue) and `vael-ui/vapor` (Vue Vapor), same names, props and composables.
 
@@ -41,7 +41,7 @@ A Vue 3 component library: 70 components, from buttons and form fields to overla
 npm install vael-ui vue
 ```
 
-Vue `^3.5.0`. One build per app: `vael-ui` with `createApp`, or `vael-ui/vapor` (Vue `^3.6.0`, `createVaporApp`, the exact prerelease `vael-ui@0.5.9` is compiled against, `vue@3.6.0-rc.17`). Mount the hosts once, **inside** your `ConfigProvider`: `<Toaster />` for `toast()`, `<TooltipHost />` for `v-tooltip` and Progress segment tooltips, `<DialogHost />` for `openDialog()` and `confirmAction()`, `<PopoverHost />` for `openPopover()` and an anchored `confirmAction()`. Don't import `vael-ui/style.css`: each component loads its own CSS. Everything else (auto-import, a whole-app Vapor build and its tsconfig, Nuxt, plain Vite SSR, Tailwind, fonts, fields zooming on iOS) is in [Setup](./references/guides/setup.md); read it when you start an app or change how it builds.
+Vue `^3.5.0`. One build per app: `vael-ui` with `createApp`, or `vael-ui/vapor` (Vue `^3.6.0`, `createVaporApp`, the exact prerelease `vael-ui@0.6.0` is compiled against, `vue@3.6.0-rc.17`). Mount the hosts once, **inside** your `ConfigProvider`: `<Toaster />` for `toast()`, `<TooltipHost />` for `v-tooltip` and Progress segment tooltips, `<DialogHost />` for `openDialog()` and `confirmAction()`, `<PopoverHost />` for `openPopover()` and an anchored `confirmAction()`. Don't import `vael-ui/style.css`: each component loads its own CSS. Everything else (auto-import, a whole-app Vapor build and its tsconfig, Nuxt, plain Vite SSR, Tailwind, fonts, fields zooming on iOS) is in [Setup](./references/guides/setup.md); read it when you start an app or change how it builds.
 
 ### 2. Pick the component
 
