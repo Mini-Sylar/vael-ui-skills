@@ -8,6 +8,7 @@
 - [useToast](./useToast.md): Shows toast notifications from anywhere in your app, with variant shortcuts and a promise helper that swaps a loading toast for success or error.
 - [useTour](./useTour.md): The step and group navigation behind Tour, as headless state with no DOM or rendering.
 - [useOverlayState](./useOverlayState.md): Whether a vael-ui overlay is open, and whether a modal one covers the page.
+- [useHistoryEntry](./useHistoryEntry.md): Lets a back gesture close a panel of your own instead of leaving the page, on the same stack as the overlays.
 
 ## Positioning & data
 

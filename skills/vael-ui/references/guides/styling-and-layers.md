@@ -69,6 +69,8 @@ vael-ui reads only the variables in these tables and the component variables in 
 
 Each semantic color (`danger`/`success`/`warning`/`info`) also has its own `-hover` and `-contrast` variants, same pattern as `primary` above. Dark mode redefines the same variable names under `:root:not([data-theme="light"])`/`[data-theme="dark"]`, and adds dark-only tokens: `--ui-danger-solid`, `--ui-danger-solid-hover` and `--ui-info-solid` (fills for solid danger buttons and info badges, where the lighter dark-mode color is too light under white text) and `--ui-info-text` (info as text, a touch lighter). Components fall back to the base color in light mode. In dark mode `--ui-success-contrast` is `#18181b`, so success badges use dark text.
 
+**Page or section.** Dark mode belongs to the page: one `useColorScheme()` toggle sets `data-theme` on `<html>`, and that's what almost every app wants. A section that must differ is a ConfigProvider with `color-scheme`: `"dark"` for one that always is (a footer, a code panel), or the `mode` of `useColorScheme({ local: true })` for one with its own toggle (a theme preview). It redoes these variables, the theme's `dark` values and its parts' dark styles inside, panels that open from it included. Don't set `data-theme` on an inner element yourself: only `<html>` reads it.
+
 ### Shape
 
 | Variable | Default | Description |

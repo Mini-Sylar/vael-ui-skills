@@ -79,7 +79,8 @@ Any colour the browser reads works: hex, `oklch()`, `var(--brand)`, a constant y
 - `background`, `surface`, `muted`, `text`, `textMuted` and `border` flip by themselves: lightness inverts, hue stays.
 - `primary` and `danger` keep their colour. Lightness is a design choice there, so pick it: `dark: { primary: '#d0bcff' }`.
 - `dark` takes the same colour names and `panelShadow`. What you write there wins over the flip.
-- A theme drawn for one scheme only (a green-on-black terminal) sets `colorScheme: 'dark'`. Nothing flips, and native scrollbars and inputs match.
+- A theme drawn for one scheme only (a green-on-black terminal) sets `colorScheme: 'dark'`. It shows dark whatever the page's: nothing flips, vael-ui's own dark colours fill what it leaves out, and native scrollbars and inputs match.
+- The page's switch is the default: one `useColorScheme()` in the header, and every theme follows it. Reach for a section scheme only when one part of the page must differ: a dark footer or code panel is `<ConfigProvider color-scheme="dark">`; a preview with its own switch is `useColorScheme({ local: true })`, its `mode` on that provider's `:color-scheme`. Menus and popovers opened from inside follow it.
 
 ### 4. Components
 

@@ -24,7 +24,7 @@ Each `ui` key, its element and what sits inside it. Only the parts marked "takes
   - `panel` `<div>`: takes a plain scoped class, gets your `class`
     - `header` `<div>`: takes a plain scoped class, #header
     - (no `ui` key) `<div>` `.ui-menu-body`
-      - (no `ui` key) `<button>` (its `as`) `.ui-menu-item`: #item
+      - `item` `<button>` (its `as`): #item
         - `icon` `<span>`: takes a plain scoped class
         - (no `ui` key) `<span>` `.ui-menu-item-label`: #label
         - `chevron` `<span>`: takes a plain scoped class
@@ -51,6 +51,7 @@ Name | Type | Default | Description
 `alignOffset` | `number \| undefined` | `0` | Shifts the panel along the alignment axis, in pixels.
 `closeOnEsc` | `boolean \| undefined` | `true` | Escape key closes the panel.
 `closeOnOutside` | `boolean \| undefined` | `true` | Clicking outside the panel closes it.
+`closeOnHistoryBack` | `boolean \| undefined` | `false` | A back gesture closes the panel instead of leaving the page. Opening adds a history entry, and any other close removes it.
 `beforeClose` | `BeforeClose<PopoverCloseReason> \| undefined` |  | Runs before the menu closes. Return `true` to close it, `false` to keep it open, or a promise of either, like `() => confirmAction(…).result`. The menu stays open while the promise is pending.
 `forceMount` | `boolean \| undefined` | `false` | Keeps it mounted while closed, toggled with `v-show`, so its content keeps its state. It opens and closes with its own motion, as without it.
 `motion` | `MenuMotion \| undefined` |  | How it moves: `false` for instantly, `{ spring }` to retime the built-in motion, your own `initial` and `exit` for the panel, or `targets` for the rows (`select: '.ui-menu-item'`). Unset, it follows the nearest ConfigProvider's style.
@@ -59,7 +60,7 @@ Name | Type | Default | Description
 `maxPanelHeight` | `number \| undefined` |  | Caps the panel's height in pixels; the item list scrolls past it. Unset, only the viewport limits it.
 `panelWidth` | `PanelWidth \| undefined` |  | The panel's width: `'trigger'` for at least its trigger's width, as a select's is (longer rows still widen it), or a width in px or any CSS length (`'20rem'`). Unset, it fits its rows. Submenus keep their own width.
 `openPath` | `readonly string[] \| undefined` |  | Row path to reveal on open, as each row's `value` (or `label`): every submenu along it opens and its last row takes focus instead of the first, e.g. to show the current selection.
-`ui` | `Partial<{ positioner: UiPartValue; panel: UiPartValue; header: UiPartValue; footer: UiPartValue; icon: UiPartValue; chevron: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
+`ui` | `Partial<{ positioner: UiPartValue; panel: UiPartValue; header: UiPartValue; footer: UiPartValue; item: UiPartValue; icon: UiPartValue; chevron: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
 `open` | `boolean \| undefined` | `false` | Whether the menu is open.
 
 ## Slots

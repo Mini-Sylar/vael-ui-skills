@@ -11,11 +11,11 @@ import { SplitButton } from 'vael-ui' // or 'vael-ui/vapor'
 Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
 
 - `root` `<span>`: root, takes a plain scoped class, gets your `class`
-  - (no `ui` key) `<Button>`: #default
+  - (no `ui` key) `<Button>`: #leading, #default, #trailing
   - (no `ui` key) `<Menu>`: #header, #item, #label, #footer
     - into its `#trigger`
       - (no `ui` key) `<Button>`
-        - into its `#default`
+        - into its `#default`: #chevron
           - `chevron` `<svg>`
 
 ## Props
@@ -48,6 +48,9 @@ Name | Type | Default | Description
 Name | Type | Description
 --- | --- | ---
 `default` | `any` | Main action button content.
+`leading` | `any` | Icon before the main button's label, as Button's `#leading`.
+`trailing` | `any` | Icon after the main button's label, as Button's `#trailing`.
+`chevron` | `any` | Replaces the dropdown button's arrow.
 `header` | `any` | Forwarded to the dropdown Menu's own `#header`.
 `item` | `{ item: T; }` | Custom content for one dropdown row, keeping its behavior; forwarded to Menu's own `#item`.
 `label` | `{ item: T; }` | Override a row's text only; its icon and shortcut stay. Forwarded to Menu's own `#label`.

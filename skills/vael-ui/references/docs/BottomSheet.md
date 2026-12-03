@@ -28,7 +28,7 @@ It renders a `<Dialog>` and passes `ui` on to it. Each `ui` key, its element and
 Name | Type | Default | Description
 --- | --- | --- | ---
 `title` | `string \| undefined` |  | Renders the default header with a built-in close button, and names the sheet.
-`snapPoints` | `SheetSnapPoint[] \| undefined` |  | Snap points, ordered smallest to largest. Unset, the sheet snaps at 60% and 92% of viewport height, or fills it when `fullScreen` is set.
+`snapPoints` | `SheetSnapPoint[] \| undefined` |  | Snap points, ordered smallest to largest: a fraction of the viewport's height, or `'fit'` for as tall as the content, up to 92% (`[{ id: 'fit', height: 'fit' }]`). Unset, the sheet snaps at 60% and 92%, or fills the viewport when `fullScreen` is set.
 `initialSnap` | `string \| undefined` |  | `id` of the snap point to open at. Unset, the sheet opens at the first (smallest).
 `dismissible` | `boolean \| undefined` | `true` | Dragging past the smallest snap point closes the sheet.
 `width` | `"sm" \| "md" \| "lg" \| "full" \| undefined` | `'full'` | Panel width: `'full'` spans edge to edge; `'sm'`, `'md'` and `'lg'` cap and center it.

@@ -17,9 +17,9 @@ It renders a `<Dialog>` and passes `ui` on to it. Each `ui` key, its element and
     - `close` `<button>`: takes a plain scoped class
     - `body` `<div>`: takes a plain scoped class
       - `input` `<input type="text">`: takes a plain scoped class
-      - `list` `<ul>`: takes a plain scoped class
-        - `empty` `<li>`: takes a plain scoped class, #empty
-        - `item` `<li>`: takes a plain scoped class, #item
+      - `list` `<div>`: takes a plain scoped class
+        - `empty` `<div>`: takes a plain scoped class, #empty
+        - `item` `<div>`: takes a plain scoped class, #item
           - `icon` `<component :is="row.item.icon">`: takes a plain scoped class
           - (no `ui` key) `<span>` `.ui-command-palette-item-shortcut`
             - (no `ui` key) `<Kbd>`

@@ -17,6 +17,14 @@ Each `ui` key, its element and what sits inside it. Only the parts marked "takes
     - `connector` `<span>`
     - `content` `<div>`: #item
 
+## CSS variables
+
+Set them on the component (its `class` or `ui.root`) or any element around it.
+
+Variable | Default | Description
+--- | --- | ---
+`--ui-timeline-marker-size` | `1.25rem` |
+
 ## Props
 
 Name | Type | Default | Description
@@ -25,6 +33,7 @@ Name | Type | Default | Description
 `orientation` | `"horizontal" \| "vertical" \| undefined` | `'vertical'` | Lays the entries out in a row or a column.
 `motion` | `TimelineMotion \| undefined` | `true` | `false` turns off the connector fill and items coming and going. An object animates items your way: values for `item` or a step's own parts (`marker`, `connector`, `previousConnector`, `content`, `opposite`), `stagger`, or `enter` / `leave` hooks that get them all.
 `pulse` | `boolean \| undefined` | `false` | Adds a looping pulse ring to the active marker.
+`continues` | `boolean \| undefined` | `false` | Runs the line on past the last item, for a list that goes on (a feed with more below).
 `itemKey` | `((item: T, index: number) => string \| number) \| undefined` | `(item, index) => index` | Stable key for each item. Pass it when items can be reordered or removed.
 `completed` | `((item: T, index: number) => boolean) \| undefined` |  | Whether an item is done, which fills its dot and connector. Takes priority over `current`.
 `active` | `((item: T, index: number) => boolean) \| undefined` |  | Whether an item is the current one, which rings its marker (and pulses it with `pulse`). Independent of `completed`; takes priority over `current`.
