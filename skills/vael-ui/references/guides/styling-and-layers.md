@@ -206,7 +206,7 @@ A label with stacked lines takes `display: grid` instead of `flex`. `--ui-button
 
 ### An icon Button inside a chip or tile
 
-`icon` adds an invisible `::after` hit area of at least 2.5rem, so a lone icon button is easy to hit. Next to other targets (a chip's remove button, a tile's menu) that area covers its neighbours. There, leave `icon` off and size the button yourself: `.chip-remove { padding: 0; inline-size: 1.25rem; block-size: 1.25rem }`.
+`icon` adds an invisible hit area of at least 2.5rem (on the inner layer's `::after`, so the button's own `::after` stays free), so a lone icon button is easy to hit. Next to other targets (a chip's remove button, a tile's menu) that area covers its neighbours. There, leave `icon` off and size the button yourself: `.chip-remove { padding: 0; inline-size: 1.25rem; block-size: 1.25rem }`.
 
 ### A Select trigger's states
 

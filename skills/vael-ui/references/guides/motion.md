@@ -94,7 +94,7 @@ A value written as a function receives `where`: `direction` in a swap (`1` forwa
 
 ### States
 
-`states` animates a part while the component is in a state. A plain value is **held** while the state is on. An array **plays once** each time the state turns on.
+`states` animates a part while the component is in a state. A plain value is **held** while the state is on. An array **plays** each time the state turns on, then stays on its last frame until the state turns off and eases back, as Motion's `while*` props do. It always plays to its end first, so a ripple on a quick tap still shows in full.
 
 ```ts
 import { computed } from 'vue'
@@ -103,7 +103,7 @@ import type { AccordionMotion, ButtonMotion, InputMotion, SwitchMotion } from 'v
 // Pressed: held while pressed
 const press: ButtonMotion = { states: { active: { root: { scale: '0.96' } } } }
 
-// Invalid: plays once on entering the state
+// Invalid: plays on entering the state (it ends at 0, so nothing stays moved)
 const shake: InputMotion = { states: { invalid: { root: { x: [0, -6, 6, -3, 0] } } } }
 
 // And again on each wrong code while it stays invalid: `replay` plays it again while it's on.
@@ -464,7 +464,7 @@ animate('.badge', { scale: [1, 1.4, 1] }, { spring: 'bouncy' })
 animate('.item', { opacity: [0, 1] }, { stagger: 0.05 })
 ```
 
-Options: timing (`spring`, or `duration` + `easing`), `delay`, `stagger`, and for keyframes `times`, `repeat`, `repeatType`, `repeatDelay`, `onRepeat`. Prefer `states`, `animate` on `v-animate` or `replay` for motion that follows state; `animate()` is for events. Full reference: [useAnimate](../composables/useAnimate.md).
+Options: timing (`spring`, or `duration` + `easing`), `delay`, `stagger`, and for keyframes `times`, `repeat`, `repeatType`, `repeatDelay`, `onRepeat`. `pseudoElement: '::after'` animates the element's `::before` or `::after` (a step in a sequence too): it starts from the pseudo-element's value on screen, and its end stays until a later call on the same values replaces it. In `v-animate`'s `animate`, `states` and `progress`, and inside a part in a component's `states`, `'::before'` / `'::after'` (as CSS writes them; bare `after` is the sequencing option) hold a pseudo-element's values: `states: { hover: { '::after': { scale: '1 1' } } }` (motion only moves it: draw it in your CSS through a class, on a component too (`<Button class="ping">` with `.ping::after` in scoped CSS; the `ui` prop's style objects are inline and can't reach a pseudo-element), or with the theme's `'::after'` for every instance; entrances, exits and layout don't reach it). A press ping on Button: theme `button.root['::after']: { position: 'absolute', inset: 0, borderRadius: 'inherit', background: 'currentColor', opacity: 0 }`, motion `states: { active: { root: { '::after': { opacity: [0.2, 0], scale: ['0.6', '1.3'] } } } }`. Live values work there too: `animate: { '::after': { x: { value: () => pointer.x, spring: true } } }`. A value that isn't a property of its own (a gradient's centre) goes through a CSS variable on the element (`animate: { '--level': () => level.value }`), read in the pseudo-element's CSS. Prefer `states`, `animate` on `v-animate` or `replay` for motion that follows state; `animate()` is for events. Full reference: [useAnimate](../composables/useAnimate.md).
 
 ### In order
 
