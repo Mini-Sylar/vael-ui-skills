@@ -120,6 +120,8 @@ const theme = {
 
 - **`variant` and `size`** take the component's own prop values, then the same parts.
 - **Environment keys** work in any part: `dark`, `reducedMotion`, `reducedTransparency`, `highContrast`.
+- **`before` and `after`** style a part's `::before` and `::after`, in its states and `dark` too: `hover: { after: { opacity: 1 } }`. `content` is `''` unless you set it.
+- **A ring `Progress`:** `progress.track` styles a bar's track only; a ring's track is `ringTrack`, a stroke (`stroke`, not `background`).
 - A state on one part can belong to another element (a switch's `track` when its input is checked). Write it on the part you want to change: the theme finds the element that carries the state.
 
 ### 5. Code on a part

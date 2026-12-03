@@ -119,6 +119,8 @@ Occasional. Spatial consistency. Two elements with the same id are one element m
 <div v-if="open" v-animate="{ layoutId: photo.id, layout: 'position' }">…</div>
 ```
 
+Put the landing element where people are looking. A panel that opens over a scrolled grid covers the scroller's visible box: place it beside the scroller, `position: absolute` over it, not inside the scrolled content. Inside the content, scrolled down, it grows up out of view.
+
 ## Success, built in steps
 
 Rare. State indication. One sequence, each step after the one before:
