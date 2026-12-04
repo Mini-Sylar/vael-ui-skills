@@ -33,6 +33,8 @@ const theme = {
 
 Write `satisfies UiTheme`, not `: UiTheme`: a typo in a key then fails `vue-tsc`, and the object keeps its own shape.
 
+A piece you reuse across parts (a bevel, a focus ring) is a constant of its own: write `satisfies PartStyle` on it too (`import type { PartStyle } from 'vael-ui'`). Without it, `position: 'absolute'` widens to `string` and fails where the part reads it.
+
 ## Hard rules
 
 1. **The theme goes on `ConfigProvider` only.** No global CSS file of `.ui-*` selectors, no `!important`, no second styling system next to it.
@@ -119,12 +121,25 @@ const theme = {
   | `dragging` | An element being dragged |
 
 - **`variant` and `size`** take the component's own prop values, then the same parts.
-- **Environment keys** work in any part: `dark`, `reducedMotion`, `reducedTransparency`, `highContrast`.
+- **Environment keys** work in any part: `dark`, `reducedMotion`, `reducedTransparency`, `highContrast`. The last three work inside a state too: `hover: { translate: '0 -2px', reducedMotion: { translate: 'none' } }`.
+- **States win in a fixed order**, whatever order you write them in: `hover`, `focus`, `active`, `highlighted`, `open`, `current`, `selected`, `checked`, `indeterminate`, `pressed`, `dragging`, `invalid`, `disabled`. A selected tab stays selected on hover; a disabled one shows disabled. `dark` beats the light states, and the user's settings beat both.
 - **`'::before'` and `'::after'`** style a part's pseudo-elements, in its states and `dark` too: `hover: { '::after': { opacity: 1 } }`. Written as CSS writes them, never bare `after` (that's motion's "start after" option); a bare one is left out with a warning. `content` is `''` unless you set it. To animate one, put a `transition` in it and change a value in a state. For a loop, name its steps in the theme's top-level `keyframes` (`keyframes: { shine: { from: { opacity: 0.4 }, to: { opacity: 1 } } }`) and use the name in `animation`, with `reducedMotion: { '::after': { animation: 'none' } }`; each provider's names are its own. From code, `animate(el, values, { pseudoElement: '::after' })`; on your own elements, `v-animate`'s `animate` and `states` take `'::after': { … }`.
 - **Button's `::before` is taken.** It is the box: a root `background` or `boxShadow` already lands there, and `'::before'` adds to it, such as a `backgroundImage` layered over the fill (`linear-gradient(to top, transparent, var(--ui-button-bg) 4px), <your gradient>` lights its bottom edge). Its `::after` is free, on icon buttons too (their hit area is on the inner layer).
 - **A variant scopes a part's look:** `input: { variant: { outline: { root: { … } } } }` styles the framed field and leaves `ghost` and `plain` fields bare.
 - **A ring `Progress`:** `progress.track` styles a bar's track only; a ring's track is `ringTrack`, a stroke (`stroke`, not `background`).
+- **A patterned `Progress` fill:** a bar's fill is full width, scaled to its value, so a pattern squeezes with it. Draw one tile and size it against the scale: `background: 'linear-gradient(90deg, var(--ui-primary) 80%, transparent 80%)', backgroundSize: 'calc(10px / max(var(--ui-progress-scale, 1), 0.01)) 100%'` keeps each block 10px.
+- **A `ColorPicker` swatch's fill is the colour.** A `background` on `swatch` replaces it; frame it with `boxShadow` or `border` instead.
+- **Drawer and ContextMenu have no keys of their own:** a drawer is a `dialog` at a screen edge, a context menu is a `menu`, and those keys style them.
 - A state on one part can belong to another element (a switch's `track` when its input is checked). Write it on the part you want to change: the theme finds the element that carries the state.
+
+### Corners inside corners
+
+A shape inside a rounded shape shares its centre of curvature: **outer radius = inner radius + the gap between them.** A button in a pill, a field in a card, a card in a dialog.
+
+- Write the inner from the outer, so both move with `radius`: `borderRadius: 'calc(var(--ui-radius) - 4px)'` on a part that sits 4px inside a `var(--ui-radius)` box.
+- A round button at the end of a pill sits the same gap from the pill's top, bottom and end. Let the button set the height (pill = button + 2 × gap), pad the pill by that gap on every side, and give the text side a few pixels more. A field taller than the button breaks it: the button then sits further from the top than from the end.
+- When the gap is larger than the outer radius, the inner corner is free: square it, or keep the part's own.
+- The same holds for a focus ring or an outline: its radius is the element's plus the offset.
 
 ### 5. Code on a part
 
@@ -173,6 +188,7 @@ const theme = {
 3. Body text against `surface` and `background` reaches 4.5:1; `primary` against its own text does too.
 4. Keyboard focus is still visible on every control you restyled.
 5. No dev-console warnings from `[vael-ui theme]`.
+6. Every nested corner is concentric: measure the gaps around a control in a pill or a card, top, bottom and end, and they match.
 
 ## Output
 
