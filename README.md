@@ -1,12 +1,13 @@
 # vael-ui-skills
 
-AI agent skills for two Vue 3 libraries by the same author, in the shared [Agent Skills](https://vercel.com/docs/agent-resources/skills) format (Claude Code, or any agent that supports it):
+AI agent skills for three Vue 3 libraries by the same author, in the shared [Agent Skills](https://vercel.com/docs/agent-resources/skills) format (Claude Code, or any agent that supports it):
 
 | Skill | For | Install separately |
 | --- | --- | --- |
 | [`vael-ui`](./skills/vael-ui) | [vael-ui](https://github.com/Mini-Sylar/vael-ui), a component library with full Vue Vapor support and one motion system you can take over part by part | yes |
 | [`vael-motion`](./skills/vael-motion) | Motion in vael-ui apps: decides whether something should move, then picks the tool (the `motion` prop, `v-animate`, live values, gesture composables) and the values. Reads the `vael-ui` references | with `vael-ui` |
 | [`vael-theme`](./skills/vael-theme) | Themes in vael-ui apps: one typed object on `ConfigProvider` for brand and neutral colours, dark mode, font, radius, and any component by its parts, states, variants and sizes | with `vael-ui` |
+| [`vael-agent`](./skills/vael-agent) | vael-agent, which lets an AI assistant in a vael-ui app reply with screens people can use: tables, calendars, dashboards and settings, rendered with vael-ui and the app's own components | with `vael-ui` |
 | [`vael-form`](./skills/vael-form) | [vael-form](https://github.com/Mini-Sylar/vael-form), Vue-first forms on Standard Schema (Zod, Valibot, ArkType…), with `v-model`, i18n and accessibility built in | yes |
 
 The two libraries don't depend on each other: install the skill for the one you use, or both.
@@ -25,6 +26,12 @@ Version 2 targets vael-ui 0.5. It replaces the 0.4 animation hand-off (`motionCs
 
 Theming as its own narrow skill. It walks a ladder and stops early (seeds, colours, dark mode, a component's parts, code on a part), says which tool fits a request, explains each dev warning, and ends with what to check in light and dark. Version 1 targets vael-ui 0.6, where the theme API is experimental.
 
+## vael-agent
+
+Teaches an agent how to add vael-agent to an existing app. It starts by reading the app: its agent library, the rows its pages already load, the code that saves changes and the views worth registering. Then it writes one shared `defineScreens` file, adds the tool and the prompt to the server, and renders screens with `AgentScreen`, fed by the rows the app already loads. It covers actions with Undo, the app's own components, screens in a chat and Vapor, and ends with checks for permissions, saves and bundle size.
+
+Version 1 targets vael-agent 0.0.1.
+
 ## vael-form
 
 Teaches an agent how to build forms with vael-form: setup (VDOM and Vapor, `formPlugin`, the Nuxt module, vue-i18n), `useForm` with a schema or plain `validate` functions, binding `model`, `attrs` and `errors` to plain inputs, vael-ui's `Field` and controls or other component libraries, when errors show, async `rules`, lists, steps and unions, submitting with server errors, FormData and TanStack Query, translated messages, SSR, the accessibility contract, testing, and a mapping for moving forms from vee-validate. It has the full API in `references/api.md`.
@@ -39,6 +46,7 @@ Version 1 targets vael-form 0.0.3.
 /plugin marketplace add Mini-Sylar/vael-ui-skills
 /plugin install vael-ui@vael-ui-skills   # includes vael-ui, vael-motion and vael-theme
 /plugin install vael-form@vael-ui-skills
+/plugin install vael-agent@vael-ui-skills
 ```
 
 Each skill is its own plugin in this marketplace; install one or both.
@@ -50,6 +58,7 @@ npx skills add Mini-Sylar/vael-ui-skills                   # pick from both
 npx skills add Mini-Sylar/vael-ui-skills --skill vael-ui
 npx skills add Mini-Sylar/vael-ui-skills --skill vael-motion   # install next to vael-ui: it links to that skill's guides
 npx skills add Mini-Sylar/vael-ui-skills --skill vael-form
+npx skills add Mini-Sylar/vael-ui-skills --skill vael-agent  # install next to vael-ui
 ```
 
 ## Checking the code blocks
