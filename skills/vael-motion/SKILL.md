@@ -4,7 +4,7 @@ description: Build, change or review motion in a Vue app that uses vael-ui. Deci
 license: MIT
 metadata:
   author: Mini-Sylar
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # vael-ui motion
@@ -27,7 +27,8 @@ Make the call, state the reasoning in one line, write the code. Don't present mo
 5. **A number drives a look through a live value** (`animate: { rotate: () => … }`), never `el.style.transform`.
 6. **Values come from the tables here or the guide.** Never invent a curve, a spring or a duration.
 7. **Reduced motion and `motion: false` are handled.** Don't add your own checks, with one exception: a `v-animate` `enter` / `leave` hook still runs under reduced motion, so drop movement when its `reducedMotion` is `true`. A component's hooks are skipped for you. In tests, `await settled()`.
-8. **The project's taste wins.** If the repo has a `DESIGN.md` (or a CLAUDE.md / AGENTS.md section) with Motion rules, they beat these defaults. When the user corrects a value, follow it and say it's worth recording in the project's `DESIGN.md`.
+8. **No motion nobody asked for.** Shown a screen to look at or fix, leave what's still, still. Proposing motion is a sentence in your reply, not code. When the gate says no, say so and offer the still version: an instant change, a static cue.
+9. **The project's taste wins.** If the repo has a `DESIGN.md` (or a CLAUDE.md / AGENTS.md section) with Motion rules, they beat these defaults. When the user corrects a value, follow it and say it's worth recording in the project's `DESIGN.md`.
 
 ## Step 1: Should it move, and why?
 
@@ -46,6 +47,8 @@ Then name the purpose in one word: **feedback**, **where it came from** (spatial
 - **Relate:** together by default. Overlap (a stagger) only when order carries meaning: 30 to 80 ms apart, total under about 300 ms, unequal gaps. Sequence (`after`, `animate([…])`) only when overlap would look wrong.
 - **One entrance per container.** A panel that animates in carries its content. Never stagger a list people open from the keyboard.
 - **Exits go together**, shorter and simpler than the entrance, through the way they came. Never stagger a close.
+- **Land on a moment, in one family.** A supporting move starts on the lead's start, impact or settle (`after: 'title:50%'`), never on a guessed delay, and shares the container's spring or curve. Next comes in from the end side, Back from the start side.
+- **Interrupt it.** Press Next twice, leave mid-sequence: runs must not stack. Then picture the 50th use of the day, and cut what you'd skip.
 
 ## Step 3: Pick the tool
 

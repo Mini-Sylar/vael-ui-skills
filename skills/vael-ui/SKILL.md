@@ -1,10 +1,10 @@
 ---
 name: vael-ui
-description: Use whenever writing, editing, reviewing or debugging Vue code that uses vael-ui ("vael-ui" or "vael-ui/vapor" imports, or vael-ui in package.json), even when the request only names a component (dialog, drawer, toast, data table, select, date picker, sortable board, calendar planner, tree, chart). Covers the exact props, slots, events and motion parts of all 71 components; setup (vdom vs Vapor builds, auto-import, Nuxt, SSR); theming with ConfigProvider, the ui prop and --ui-* variables; imperative composables (openDialog, confirmAction, toast); and upgrading from 0.4. Motion beyond a component's own `motion` prop (v-animate, gestures, springs, GSAP) is the `vael-motion` skill. Check this one before guessing a prop name or hand-building something vael-ui ships.
+description: Use whenever writing, editing, reviewing or debugging Vue code that uses vael-ui ("vael-ui" or "vael-ui/vapor" imports, or vael-ui in package.json), even when the request only names a component (dialog, drawer, toast, data table, select, date picker, sortable board, calendar planner, tree, chart). Covers the exact props, slots, events and motion parts of all 71 components; setup (vdom vs Vapor builds, auto-import, Nuxt, SSR); styling with the ui prop and --ui-* variables, and good-looking screens on the theme the app already has; imperative composables (openDialog, confirmAction, toast); and upgrading from 0.4. Motion beyond a component's own `motion` prop (v-animate, gestures, springs, GSAP) is the `vael-motion` skill; a new look for the whole app (a rebrand, a visual style) is the `vael-theme` skill. Check this one before guessing a prop name or hand-building something vael-ui ships.
 license: MIT
 metadata:
   author: Mini-Sylar
-  version: 2.5.0
+  version: 2.6.0
 ---
 
 # vael-ui `vael-ui@0.6.0`
@@ -12,7 +12,7 @@ metadata:
 A Vue 3 component library: 71 components, from buttons and form fields to overlays, data tables, drag-and-drop and gestures, plus composables, with one motion system you take over part by part. Two builds from one source: `vael-ui` (regular Vue) and `vael-ui/vapor` (Vue Vapor), same names, props and composables.
 
 **References.** The component and composable files are generated from the library's types and its docs site; if this page disagrees with one, that file is right. The guides are written by hand.
-[Components](./references/docs/_INDEX.md) · [Composables](./references/composables/_INDEX.md) · [Motion guide](./references/guides/motion.md) · [Motion recipes](./references/guides/recipes.md) (both read through `vael-motion`) · [Setup](./references/guides/setup.md) · [Auto import](./references/guides/auto-import.md) · [Styling & CSS variables](./references/guides/styling-and-layers.md) · [Other exports](./references/guides/exports.md) (helpers, pure functions, injection keys, every type) · [Changelog](./references/guides/changelog.md)
+[Components](./references/docs/_INDEX.md) · [Composables](./references/composables/_INDEX.md) · [Motion guide](./references/guides/motion.md) · [Motion recipes](./references/guides/recipes.md) (both read through `vael-motion`) · [Setup](./references/guides/setup.md) · [Auto import](./references/guides/auto-import.md) · [Styling & CSS variables](./references/guides/styling-and-layers.md) · [Design on the theme you have](./references/guides/design.md) · [Other exports](./references/guides/exports.md) (helpers, pure functions, injection keys, every type) · [Changelog](./references/guides/changelog.md)
 
 ## How to work with this skill
 
@@ -20,7 +20,9 @@ A Vue 3 component library: 71 components, from buttons and form fields to overla
 2. **Walk the build sequence below in order.** Setup → pick the component → wire it → style it → animate it → test it. Most mistakes come from skipping a step: hand-building something that ships, styling a part with a deep selector, or wrapping a vael-ui panel in `<Transition>`.
 3. **Make the call, write the code.** Don't present option menus. State in one line what you chose when it wasn't obvious.
 4. **Read the project's taste first.** If the repo has a `DESIGN.md` (or a CLAUDE.md / AGENTS.md section) for surfaces, colour, spacing or interaction, it beats the defaults here. When the user corrects a value, follow it and say it's worth recording in the project's `DESIGN.md`.
-5. **Anything that moves beyond a component's own `motion` prop** (your elements, a stagger, a drag, a carousel, GSAP) is the `vael-motion` skill: read it, and its gate, before writing motion.
+5. **Assist the design, don't supply one.** A screen you're shown is someone's design: fix what's wrong and leave their layout, colours and spacing alone. Add nothing that wasn't asked for (a gradient, a shadow, an icon, an accent colour, an animation) and suggest no colour, font or radius unprompted. You choose the look only when told to ("come up with a design", "you choose").
+6. **Keep the theme the app has, the default included.** It is a finished design. "Make it look good", "polish this" or "it feels off" is answered in your own layout, spacing and states, by [Design on the theme you have](./references/guides/design.md): never by adding a `theme`, changing its keys or overriding a `--ui-*` variable. Only a request for a different look (a rebrand, brand colours, a visual style, dark mode that looks wrong, every button restyled) is a theme, and that is the `vael-theme` skill.
+7. **Anything that moves beyond a component's own `motion` prop** (your elements, a stagger, a drag, a carousel, GSAP) is the `vael-motion` skill: read it, and its gate, before writing motion.
 
 ## Hard rules
 
@@ -120,10 +122,10 @@ Read the reference file, then decide at the level of the whole task:
 
 ### 4. Style it
 
-Theme once, override per instance, in this order:
+The default theme is the starting point: an app with no `theme` is complete. Style one instance through its `ui` prop, and reach for the app-wide keys only when the app as a whole should look different (`vael-theme` writes that theme):
 
 ```vue
-<ConfigProvider :theme="{ primary: '#6d28d9', radius: '8px' }" size="sm" :motion="{ spring: 'snappy' }">
+<ConfigProvider size="sm" :motion="{ spring: 'snappy' }">
   <App />
 </ConfigProvider>
 
@@ -162,6 +164,8 @@ How often something is seen, and the units of each value, are in `vael-motion`. 
 
 `await settled()` after the interaction, or `<ConfigProvider :motion="false">` around the fixture. Named `v-animate` elements keep per-name state for the page load (`appear: 'once'`), so give a fixture's names a suffix the test owns.
 
+Before calling a screen done, look at it with the worst content it can get, not the demo's: the longest name and an email with no break, a missing optional field, an empty list, a count of 1 and of 1,284, and the page at its narrowest. What wraps, clips, squashes an avatar or pushes an action off the row is a bug. On a phone, see [Setup](./references/guides/setup.md).
+
 ## Never ship
 
 | Never | Instead |
@@ -172,7 +176,7 @@ How often something is seen, and the units of each value, are in `vael-motion`. 
 | `:hover` backgrounds on rows of a list | `--ui-indicator-bg`, or `v-hover-indicator` on your own list |
 | `background` / `border` on `.ui-button` | `--ui-button-bg` / `--ui-button-border` |
 | A native `<button>` with its own CSS, in a `#trigger` slot or anywhere | `<Button variant="ghost" :ui="{ root: 'my-class' }">` |
-| A number or label that changes, printed as plain text | `AnimatedNumber` / `AnimatedText` |
+| A hand-rolled count-up or text swap, when a changing number or label should animate | `AnimatedNumber` / `AnimatedText`. Plain text that nobody asked to animate stays plain text |
 | `background` on a Dialog's `ui.overlay` | `--ui-overlay` |
 | `--ui-ring`, `--ui-bg`, `--ui-button-fg`, `--ui-avatar-size` | nothing reads them: `--ui-primary` (focus), `--ui-surface`, Button's `color`, Avatar's `size` |
 | `:pressed` with no `@update:pressed` | `v-model:pressed` |

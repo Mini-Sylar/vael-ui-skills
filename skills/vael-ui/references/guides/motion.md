@@ -626,7 +626,7 @@ const drag = useDrag({
 5. **Derive linked looks from the drag.** The page behind scales, the next card rises, the backdrop fades: read one number (`drag.x`, `wheel.progressOf(i)`) in getters. Two separate animations drift apart the moment a gesture is reversed.
 6. **Edges give.** A pull past the end of a wheel or a zoom stretches a little and returns; there is no hard stop. Escape mid-drag puts the element back.
 7. **A drag has no keyboard form.** Add the buttons and keys: `drag.throwTo(...)`, `wheel.step(1)`, `@keydown="wheel.onKeydown"`, `pz.zoomBy(1.5)`. Arrow-key moves settle without bounce.
-8. **Touch.** `touch-action` is set for you on `el` (along a free axis the drag owns the touch; across one axis the page scrolls). With `handle`, give the handle `touch-action: none`. `useDragSelect` starts a touch band on a press and hold, so a swipe still scrolls. Test on a real phone.
+8. **Touch.** `touch-action` is set for you on `el` (along a free axis the drag owns the touch; across one axis the page scrolls). With `handle`, give the handle `touch-action: none`. `useDragSelect` starts a touch band on a press and hold, so a swipe still scrolls. A small handle gets a 44px hit area from a pseudo-element, not a bigger layout. Test on a real phone: a trackpad hides what a finger and a 120Hz screen show.
 9. **Reduced motion drops the throw and the bounce; tracking stays.** It's the user's own movement.
 
 `useDrag` takes `handle` (a selector inside `el`) so only a press there drags, as a dialog's header does:
@@ -1105,6 +1105,20 @@ Equal gaps read as a metronome. In a grid, `stagger: 'center'` spreads from the 
 **Give each element a role before you time it.** The lead (the title, the new view, the item acted on) moves first and furthest. Support (the rest of the list, secondary text) follows with less. Decoration (badges, dividers) only fades, or doesn't move. Everything else stays still. If two things want to lead, the layout has a hierarchy problem that motion won't fix.
 
 **Exits go together.** Everything leaves at once, shorter and simpler than it came in; never stagger a close out.
+
+**A supporting move lands on a moment of the lead**, not on a delay that happens to look right: its start, its impact or its settle (`after: 'title:50%'`, `at: 'card:60%'`). Tie it to its cause: a background that pulses does so on the click, not on the hover before it. Doing the same thing again skips the buildup.
+
+**One component, one timing family.** A drawer that opens in 500 ms and then resizes in 200 ms reads as two objects. What changes inside may be lighter, but it stays on the same spring or curve as the container.
+
+**Direction follows what people did.** Next brings content in from the end side, Back from the start side. If both slide the same way, the motion contradicts the action. `initial` and `exit` can be functions, read when they run, so both can read the direction.
+
+**Carry.** When children can't each be timed (elements sharing a `layoutId` move), move their parent and they come along.
+
+**A sequence gets interrupted too.** Trigger it again half-way: press Next twice, leave a hover mid-way, switch while the first is still opening. Runs must not stack: stop the one in flight (`run.stop()`) before starting the next, and wait for a reset to finish before an idle loop resumes.
+
+**A loop that invites a click is rare.** It waits a few seconds before its first run (about 2.5), repeats seldom (`repeatDelay: 6`) and stops while people are interacting.
+
+**First-run and marketing moments get more room:** 100 to 150 ms steps on 500 to 600 ms entrances, seen once a visit. Everywhere else, picture the 50th use of the day: if you'd skip it by then, cut it.
 
 A delay is right for three things only: a stagger, filtering an accidental trigger (a tooltip waits so a passing cursor doesn't open it), and sequencing on purpose (`after`). If something feels late, shorten its duration instead of adding a delay, and never delay a close.
 

@@ -14,7 +14,7 @@ The two libraries don't depend on each other: install the skill for the one you 
 
 ## vael-ui
 
-Teaches an agent how to install and use vael-ui correctly: the vdom/vapor split, auto-import setup, theming, every component's props, slots, events and motion parts, the library's imperative composables, and the motion system: the `motion` prop, `v-animate`, springs, `enter`/`leave` hooks for GSAP or motion, and `ConfigProvider` motion styles, with rules for motion that feels right.
+Teaches an agent how to install and use vael-ui correctly: the vdom/vapor split, auto-import setup, theming, every component's props, slots, events and motion parts, the library's imperative composables, and the motion system: the `motion` prop, `v-animate`, springs, `enter`/`leave` hooks for GSAP or motion, and `ConfigProvider` motion styles, with rules for motion that feels right. It keeps the theme an app already has, the default included: a request to make a screen look good is answered in the app's own layout and states, from a short design guide, and never with a new theme.
 
 ## vael-motion
 
@@ -24,7 +24,7 @@ Version 2 targets vael-ui 0.5. It replaces the 0.4 animation hand-off (`motionCs
 
 ## vael-theme
 
-Theming as its own narrow skill. It walks a ladder and stops early (seeds, colours, dark mode, a component's parts, code on a part), says which tool fits a request, explains each dev warning, and ends with what to check in light and dark. Version 1 targets vael-ui 0.6, where the theme API is experimental.
+Theming as its own narrow skill. It walks a ladder and stops early (seeds, colours, dark mode, a component's parts, code on a part), says which tool fits a request, explains each dev warning, and ends with what to check in light and dark. A short section holds the design calls a theme makes (one personality, shadow against border, states that don't shift layout, hover and press, type, glass), drawn from Emil Kowalski's design engineering. Version 1.1 targets vael-ui 0.6, where the theme API is experimental.
 
 ## vael-agent
 

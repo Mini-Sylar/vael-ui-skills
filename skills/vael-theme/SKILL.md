@@ -1,15 +1,44 @@
 ---
 name: vael-theme
-description: Write, change or review a theme for a Vue app that uses vael-ui. One typed object on `ConfigProvider` sets the brand colours, the neutral colours, dark mode, the font, the radius, and the look of any component by its parts, states, variants and sizes. Use when asked to theme or rebrand an app, add or fix dark mode, match a design system or a visual style (Material, glass, brutalist, a terminal), restyle a component everywhere, or when a theme throws a type error or a console warning. Pairs with the `vael-ui` skill, which owns setup, components and the `ui` prop on one instance.
+description: Write, change or review a theme for a Vue app that uses vael-ui. One typed object on `ConfigProvider` sets the brand colours, the neutral colours, dark mode, the font, the radius, and the look of any component by its parts, states, variants and sizes. Use when asked to theme or rebrand an app, add or fix dark mode, match a design system or a visual style (Material, glass, brutalist, a terminal), restyle a component everywhere, or when a theme throws a type error or a console warning. Not for "make it look good" on the theme an app already has, the default included: that is the `vael-ui` skill's design guide, and no theme is written. Pairs with the `vael-ui` skill, which owns setup, components and the `ui` prop on one instance.
 license: MIT
 metadata:
   author: Mini-Sylar
-  version: 1.0.0
+  version: 1.2.0
 ---
 
 # vael-ui themes `vael-ui@0.6`
 
-One job: turn "make it look like this" into one theme object that type-checks and holds in light and dark. It does not style a single instance (that's the `ui` prop, in `vael-ui`) and it does not write motion (that's `vael-motion`).
+One job: turn a look someone asked for into one theme object that type-checks and holds in light and dark. It does not style a single instance (that's the `ui` prop, in `vael-ui`) and it does not write motion (that's `vael-motion`).
+
+## First: whose design is it?
+
+vael-ui's default theme is a finished design, and an app with no `theme` is complete. Most requests need less theme than they seem to. Decide which of these the request is before writing a key:
+
+| The request | What you do |
+| --- | --- |
+| "Make it look good", "polish this", "it feels off" | **No theme.** Leave the one the app has, the default included. The work is in the app's own layout, spacing and states: [`vael-ui`'s design guide](../vael-ui/references/guides/design.md) |
+| A stated change: "our green", "rounder", "use Inter", "square buttons" | **Exactly that.** The keys the words name, nothing beside them |
+| A reference: a screenshot, a design file, a token list, a site or design system to match | **Reproduce it.** Measure it, don't interpret it |
+| "Come up with a look", "you choose", "surprise me" | **Design it.** The only case where the choices are yours |
+
+**You assist the design, you don't supply it.** Outside the last row, every value comes from the request's words, the reference, or the app as it is (its CSS, its logo, its tokens). Nothing else goes in.
+
+- **Not stated means not set.** Asked for a green primary, write `primary`. No radius, shadow, font, tinted surface or restyled button because it would "go with it".
+- **No colour, font or shape of your own, and none suggested.** When the request names a quality with no value ("warmer", "more premium"), ask what they have in mind or offer to choose. Don't pick one and present it as the answer.
+- **A direction with no amount is one step.** "Rounder", "tighter", "bigger text": move that one value a modest step from where it is, say the before and after numbers, and ask if they want more.
+- **In a theme that exists, change only the keys the request needs.** The rest is someone's decision.
+
+**Reproducing a reference:**
+
+1. Take values from the source, never from memory. A screenshot: sample the pixels for each colour, and measure radius, border and spacing against something of known size in it. A named design system (Material, Carbon, Primer): use its published tokens.
+2. Map them up the ladder: brand colour to `primary`, page and panel colours to `background` and `surface`, then only the parts that still differ.
+3. Where the reference shows nothing (dark mode, a disabled or invalid field, a component it doesn't use), leave the default and say so. Don't fill the gap with a guess.
+4. Put the result beside the reference and compare, part by part, before calling it done.
+
+**Designing it yourself:** say the direction in a sentence first (the personality, the one or two things that carry it), then build it with [Make it look designed](#make-it-look-designed). Stay on the lowest rung that says it: a look made of seeds and colours ages better than one made of forty restyled parts.
+
+## The object
 
 A theme is a plain object you own. Its keys are typed, its values are CSS. There is nothing else to learn.
 
@@ -18,11 +47,10 @@ A theme is a plain object you own. Its keys are typed, its values are CSS. There
 import { ConfigProvider } from 'vael-ui'
 import type { UiTheme } from 'vael-ui'
 
+// The request: "use our green, #0a7d4f, and square the corners". Two keys, nothing else.
 const theme = {
-  primary: '#6750a4',
-  surface: '#f3edf7',
-  radius: '12px',
-  button: { root: { borderRadius: '999px' } },
+  primary: '#0a7d4f',
+  radius: '0px',
 } satisfies UiTheme
 </script>
 
@@ -37,12 +65,14 @@ A piece you reuse across parts (a bevel, a focus ring) is a constant of its own:
 
 ## Hard rules
 
-1. **The theme goes on `ConfigProvider` only.** No global CSS file of `.ui-*` selectors, no `!important`, no second styling system next to it.
-2. **Walk the ladder and stop early.** Seeds, then colours, then a component's parts. Most rebrands end at step 1 or 2.
-3. **Write light, check dark.** Neutral colours flip by themselves. Write `dark` only for what looks wrong after you've looked.
-4. **Point at variables.** Inside a part, use `var(--ui-primary)`, `var(--ui-border)` and the rest, not the hex again. The part then follows dark mode and any nested provider.
-5. **Names come from the type.** Part, state, variant and size names autocomplete. Never guess one, and never reach for a class name.
-6. **One instance is not a theme.** A look for a single button is that button's `ui` prop or a class.
+1. **No theme, and no value, nobody asked for.** See [whose design is it](#first-whose-design-is-it).
+2. **The theme goes on `ConfigProvider` only**, the one at the app's root: add to its theme, never wrap a page in a second provider to hold a key. No global CSS file of `.ui-*` selectors, no `!important`, no second styling system next to it.
+3. **Walk the ladder and stop early.** Seeds, then colours, then a component's parts. Most rebrands end at step 1 or 2.
+4. **Write light, check dark.** Neutral colours flip by themselves. Write `dark` only for what looks wrong after you've looked.
+5. **Point at variables.** Inside a part, use `var(--ui-primary)`, `var(--ui-border)` and the rest, not the hex again. The part then follows dark mode and any nested provider.
+6. **Names come from the type.** Part, state, variant and size names autocomplete. Never guess one, and never reach for a class name.
+7. **One instance is not a theme.** A look for a single button is that button's `ui` prop or a class.
+8. **The project's taste wins.** If the repo has a `DESIGN.md` (or a CLAUDE.md / AGENTS.md section) for colour, surfaces or type, it beats the defaults here. When the user corrects a value, follow it and say it's worth recording in the project's `DESIGN.md`, with the reason.
 
 ## The ladder
 
@@ -79,7 +109,7 @@ Any colour the browser reads works: hex, `oklch()`, `var(--brand)`, a constant y
 
 - Unset, the theme follows the page: `prefers-color-scheme`, or `data-theme="dark"` / `"light"` on `<html>`.
 - `background`, `surface`, `muted`, `text`, `textMuted` and `border` flip by themselves: lightness inverts, hue stays.
-- `primary` and `danger` keep their colour. Lightness is a design choice there, so pick it: `dark: { primary: '#d0bcff' }`.
+- `primary` and `danger` keep their colour. Lightness is a design choice there, so pick it: `dark: { primary: brandOnDark }`, a lighter tint of the same brand colour.
 - `dark` takes the same colour names and `panelShadow`. What you write there wins over the flip.
 - A theme drawn for one scheme only (a green-on-black terminal) sets `colorScheme: 'dark'`. It shows dark whatever the page's: nothing flips, vael-ui's own dark colours fill what it leaves out, and native scrollbars and inputs match.
 - The page's switch is the default: one `useColorScheme()` in the header, and every theme follows it. Reach for a section scheme only when one part of the page must differ: a dark footer or code panel is `<ConfigProvider color-scheme="dark">`; a preview with its own switch is `useColorScheme({ local: true })`, its `mode` on that provider's `:color-scheme`. Menus and popovers opened from inside follow it.
@@ -110,7 +140,7 @@ const theme = {
 
   | State | When |
   | --- | --- |
-  | `hover`, `active`, `focus`, `disabled` | As in CSS. `focus` is keyboard focus |
+  | `hover`, `active`, `focus`, `disabled` | As in CSS. `hover` shows only where a pointer can hover, `focus` is keyboard focus |
   | `checked`, `indeterminate` | Checkbox, radio, switch, a chosen segment |
   | `selected` | The chosen tab, option or row |
   | `pressed` | A toggle button that is on |
@@ -125,6 +155,7 @@ const theme = {
 - **States win in a fixed order**, whatever order you write them in: `hover`, `focus`, `active`, `highlighted`, `open`, `current`, `selected`, `checked`, `indeterminate`, `pressed`, `dragging`, `invalid`, `disabled`. A selected tab stays selected on hover; a disabled one shows disabled. `dark` beats the light states, and the user's settings beat both.
 - **`'::before'` and `'::after'`** style a part's pseudo-elements, in its states and `dark` too: `hover: { '::after': { opacity: 1 } }`. Written as CSS writes them, never bare `after` (that's motion's "start after" option); a bare one is left out with a warning. `content` is `''` unless you set it. To animate one, put a `transition` in it and change a value in a state. For a loop, name its steps in the theme's top-level `keyframes` (`keyframes: { shine: { from: { opacity: 0.4 }, to: { opacity: 1 } } }`) and use the name in `animation`, with `reducedMotion: { '::after': { animation: 'none' } }`; each provider's names are its own. From code, `animate(el, values, { pseudoElement: '::after' })`; on your own elements, `v-animate`'s `animate` and `states` take `'::after': { … }`.
 - **Button's `::before` is taken.** It is the box: a root `background` or `boxShadow` already lands there, and `'::before'` adds to it, such as a `backgroundImage` layered over the fill (`linear-gradient(to top, transparent, var(--ui-button-bg) 4px), <your gradient>` lights its bottom edge). Its `::after` is free, on icon buttons too (their hit area is on the inner layer).
+- **Rounder or squarer buttons only:** `button: { root: { '--ui-radius': '16px' } }`. Each size keeps its own step from it; a `borderRadius` there flattens them, and the `radius` seed would move every field and card too. Fully round is the `pill` prop.
 - **A variant scopes a part's look:** `input: { variant: { outline: { root: { … } } } }` styles the framed field and leaves `ghost` and `plain` fields bare.
 - **A ring `Progress`:** `progress.track` styles a bar's track only; a ring's track is `ringTrack`, a stroke (`stroke`, not `background`).
 - **A patterned `Progress` fill:** a bar's fill is full width, scaled to its value, so a pattern squeezes with it. Draw one tile and size it against the scale: `background: 'linear-gradient(90deg, var(--ui-primary) 80%, transparent 80%)', backgroundSize: 'calc(10px / max(var(--ui-progress-scale, 1), 0.01)) 100%'` keeps each block 10px.
@@ -132,15 +163,6 @@ const theme = {
 - **A `ColorPicker` swatch's fill is the colour.** A `background` on `swatch` replaces it; frame it with `boxShadow` or `border` instead.
 - **Drawer and ContextMenu have no keys of their own:** a drawer is a `dialog` at a screen edge, a context menu is a `menu`, and those keys style them.
 - A state on one part can belong to another element (a switch's `track` when its input is checked). Write it on the part you want to change: the theme finds the element that carries the state.
-
-### Corners inside corners
-
-A shape inside a rounded shape shares its centre of curvature: **outer radius = inner radius + the gap between them.** A button in a pill, a field in a card, a card in a dialog.
-
-- Write the inner from the outer, so both move with `radius`: `borderRadius: 'calc(var(--ui-radius) - 4px)'` on a part that sits 4px inside a `var(--ui-radius)` box.
-- A round button at the end of a pill sits the same gap from the pill's top, bottom and end. Let the button set the height (pill = button + 2 × gap), pad the pill by that gap on every side, and give the text side a few pixels more. A field taller than the button breaks it: the button then sits further from the top than from the end.
-- When the gap is larger than the outer radius, the inner corner is free: square it, or keep the part's own.
-- The same holds for a focus ring or an outline: its radius is the element's plus the offset.
 
 ### 5. Code on a part
 
@@ -156,6 +178,29 @@ const theme = {
 ```
 
 `use: false` in a variant turns the base part's hook off for it. Don't use `use` to set styles.
+
+## Make it look designed
+
+When the look is yours to choose, this is how to choose it. In every other case it is a check on the values you were given: say where one breaks a rule here (a hover that shifts the layout, glass with no fallback) and fix that, without adding what wasn't asked for. From Emil Kowalski's design engineering, cut down to what a theme object can say.
+
+- **One personality, every value.** When the look is yours to choose, name it in a word before the first key: crisp, soft, playful, editorial. When it's theirs, it is already named: keep to it. Radius, shadow, weight and motion then say the same thing. A pill button with a hard shadow and a bouncy spring reads as three themes. The motion half is `motion` on `ConfigProvider` (`vael-motion`): crisp is fast and still, playful may bounce.
+- **Shadow lifts, border divides.** What floats (cards, popovers, dialogs) gets its depth from `panelShadow`: two or three soft, low-alpha layers, not one dark one, and not a border added to fake depth. Borders are for structure and state: a field, a divider, selected, focus. Shadows hardly show in dark: lift with a lighter `surface` or a `border` there.
+- **A state changes paint, never size.** `hover`, `selected` and `checked` change a colour, a shadow or a transform. A `borderWidth`, `fontWeight`, `padding` or `fontSize` in a state moves the neighbours: a bold selected tab shifts the whole strip. A thicker edge is `boxShadow: 'inset 0 0 0 2px var(--ui-primary)'`.
+- **Hover is extra.** A theme's `hover` shows only where a pointer can hover, so a phone never sees it. What it tells people must also be there at rest, in `active` or in `focus`. Rows of a menu, select, table or tree already share one sliding highlight: don't give them a `hover` background.
+- **Press is built in.** A Button shrinks to 0.97 while pressed. Change it with `button: { root: { '--ui-button-press-scale': '0.96' } }`, never under 0.95; `1` holds it still. Your own pressable part takes `active: { scale: '0.97' }`.
+- **Motion in a state is small, fast and named.** Controls already ease their own colours and press. A `transition` on a part replaces that list, so write one only for a value you add, name each property (never `all`) and use the tokens: `transition: 'translate var(--ui-duration-press) var(--ui-ease-out)'`. A colour takes 100 to 160ms and nothing in a state takes over 300ms. Never `ease-in`, never from `scale: 0`. What moves gets `reducedMotion: { translate: 'none' }`. What people touch hundreds of times a day (rows, tabs, menu items) changes colour only.
+- **Type.** Start from the system stack in `fontFamily`; a custom face needs a reason. Large titles take tighter tracking and line height (`letterSpacing: '-0.02em'`), body text stays near `0`. Uppercase labels widen: add `letterSpacing: '0.02em'` and check the longest one still fits. Leave field text sizes to `fontSize` and `size`: under 16px a focused field zooms the page on an iPhone (`preventFocusZoom()` or `--ui-touch-font-size`, in `vael-ui`'s setup).
+- **Don't shrink what people press.** A restyle keeps a control's box: no `height`, `width` or smaller `padding` on a root to make it look lighter. Change the paint. Density is `size` on `ConfigProvider`.
+- **Glass needs a floor.** A translucent part with `backdropFilter` gets a `reducedTransparency` block with a solid `background` and `backdropFilter: 'none'`, and a `highContrast` border. Never one translucent layer on another, and text on it still reaches 4.5:1 over the busiest thing behind it.
+
+### Corners inside corners
+
+A shape inside a rounded shape shares its centre of curvature: **outer radius = inner radius + the gap between them.** A button in a pill, a field in a card, a card in a dialog.
+
+- Write the inner from the outer, so both move with `radius`: `borderRadius: 'calc(var(--ui-radius) - 4px)'` on a part that sits 4px inside a `var(--ui-radius)` box.
+- A round button at the end of a pill sits the same gap from the pill's top, bottom and end. Let the button set the height (pill = button + 2 × gap), pad the pill by that gap on every side, and give the text side a few pixels more. A field taller than the button breaks it: the button then sits further from the top than from the end.
+- When the gap is larger than the outer radius, the inner corner is free: square it, or keep the part's own.
+- The same holds for a focus ring or an outline: its radius is the element's plus the offset.
 
 ## Which tool
 
@@ -180,6 +225,7 @@ const theme = {
 | `… value left out` | A value with a brace, a tag or `url()` | Theme values are plain CSS values. Put images in your own CSS |
 | `… stays the same in dark mode` | A colour written out inside a part can't flip | Point at a `--ui-*` variable, or give that part a `dark` block |
 | A themed field loses its red invalid border | A colour you set on a part's base beats the component's own `invalid` and `disabled` colours | Write the `invalid` and `disabled` states on that part too |
+| A `hover` style never shows on a phone | Nothing: hover is for pointers that can hover | Put what it tells people in `active` or `focus` too |
 | A part's fill or border doesn't show | Nothing: buttons paint their box on a layer of their own, and the theme already writes there | Check the state or variant name instead |
 
 ## Check before you finish
@@ -190,7 +236,10 @@ const theme = {
 4. Keyboard focus is still visible on every control you restyled.
 5. No dev-console warnings from `[vael-ui theme]`.
 6. Every nested corner is concentric: measure the gaps around a control in a pill or a card, top, bottom and end, and they match.
+7. Try the worst content: the longest label in a button and a tab, an empty list, a count of 1 and of 1,284. Nothing wraps, clips or pushes a neighbour.
+8. Hover, select and check each restyled control: nothing next to it moves.
+9. On a phone, or say that it wasn't checked on one: tap a control with a `hover` style and nothing sticks; focus a field and the page doesn't zoom.
 
 ## Output
 
-Write the theme. Then, in a few lines: which rung of the ladder it stopped at and why, what you chose for dark and what you left to flip, and anything the theme can't say.
+Write the theme. Then, in a few lines: which rung of the ladder it stopped at and why, what you chose for dark and what you left to flip, where each value came from (the request, the reference, the app), what you left at its default because nothing said otherwise, and anything the theme can't say.
