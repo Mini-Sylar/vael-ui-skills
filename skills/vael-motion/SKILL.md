@@ -58,6 +58,7 @@ Walk down and stop at the first that fits.
 | Started by an event (a wrong code, a sent payment) | `animate()` / `useAnimate()`, or a list of steps for a sequence |
 | Following a number (a drag, a scroll, the pointer, a slider) | a live value in `animate`, with `mapRange`; `progress` for a keyframe sweep |
 | A number you display or draw | `AnimatedNumber`, or `useTween` |
+| A chart's marks | `Chart`'s `motion`: on by default (entrance once in view, new data springs each mark to its place); `initial` by part (`bar`, `line`, `area`, `dot`, `label`, `tick`, `grid`), `stagger: 'center'`, `false` for still. Springs own each mark's shape: never `v-animate` or a CSS transition on a mark's position; opacity and filter are free |
 | Driven by a finger | `useDrag`, `useWheel`, `usePanZoom`, `useDragSelect` |
 | The user's own library (GSAP, motion) | `enter` / `leave` hooks that **return** the animation |
 

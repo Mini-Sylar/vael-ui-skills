@@ -128,6 +128,7 @@ const theme = {
 - **A variant scopes a part's look:** `input: { variant: { outline: { root: { … } } } }` styles the framed field and leaves `ghost` and `plain` fields bare.
 - **A ring `Progress`:** `progress.track` styles a bar's track only; a ring's track is `ringTrack`, a stroke (`stroke`, not `background`).
 - **A patterned `Progress` fill:** a bar's fill is full width, scaled to its value, so a pattern squeezes with it. Draw one tile and size it against the scale: `background: 'linear-gradient(90deg, var(--ui-primary) 80%, transparent 80%)', backgroundSize: 'calc(10px / max(var(--ui-progress-scale, 1), 0.01)) 100%'` keeps each block 10px.
+- **Chart's parts are SVG:** write `fill`, `stroke`, `strokeWidth`, `strokeDasharray`, not `background` or `border`. Series colours are variables on `root`: `chart: { root: { '--ui-chart-2': '#0d9488' }, grid: { strokeDasharray: '2 4' } }`; `--ui-chart-1` already follows `primary`. Its motion is `motion.chart` (`{ initial: { bar: { opacity: 0, y: 8 } }, stagger: 'center' }`).
 - **A `ColorPicker` swatch's fill is the colour.** A `background` on `swatch` replaces it; frame it with `boxShadow` or `border` instead.
 - **Drawer and ContextMenu have no keys of their own:** a drawer is a `dialog` at a screen edge, a context menu is a `menu`, and those keys style them.
 - A state on one part can belong to another element (a switch's `track` when its input is checked). Write it on the part you want to change: the theme finds the element that carries the state.
