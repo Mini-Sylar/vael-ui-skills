@@ -164,7 +164,7 @@ Import from `vael-agent/vapor`. If the Vite config resolves the `vapor` conditio
 
 ## What the model can build
 
-Every vael-ui component, with its props, `v-model`s and events, plus page parts: `Page` (the root, with `title`, `description` and `width`), `Panes` and `Pane`, `NavList`, `ListItem`, `EmptyState`, `Stat`, `Show`, and `Canvas` with `Bar`, `Label` and `Line` marks for timelines, Gantt charts and heatmaps.
+Every vael-ui component, with its props, `v-model`s and events, plus page parts: `Page` (the root, with `title`, `description` and `width`), `Panes` and `Pane`, `NavList`, `ListItem`, `EmptyState`, `Stat`, `Show`, `Chart` (vael-ui's Chart from one bound list: `type` bar, line, area, pie or donut, `x`, `y`, `names`, `stacked`, `horizontal`, `referenceLines`; it needs `@tanstack/charts` installed in the app), and `Canvas` with `Bar`, `Label` and `Line` marks for timelines, Gantt charts and heatmaps.
 
 `catalog.check` checks the shape against the catalog, then the design rules: the root is a `Page`; one title and one primary button; narrow width for forms and settings; no error before input; danger buttons inside a confirm dialog; no card inside a card; actions on a selection stay disabled until there is one. Queries may only name sources from `defineCatalog`.
 

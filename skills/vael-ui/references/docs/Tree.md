@@ -24,7 +24,7 @@ Each `ui` key, its element and what sits inside it. Only the parts marked "takes
     - (no `ui` key) `<div>` `.ui-tree-rows`
       - `branch` `<div>`
         - `node` `<div>`: #node
-          - `chevron` `<span>`: only when `scope.node.children && scope.node.children.length > 0`
+          - `chevron` `<span>`: only when `scope.node.children?.length`
           - (no `ui` key) `<Checkbox>`
           - `label` `<span>`: #label
         - `group` `<div>`: #node

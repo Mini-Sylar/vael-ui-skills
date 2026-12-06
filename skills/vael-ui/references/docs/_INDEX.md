@@ -72,6 +72,7 @@
 
 ## Data Display
 
+- [Chart](./Chart.md): Bar, line, area, pie and 23 more chart types from one typed `chart` object; imported from `vael-ui/chart`.
 - [DataTable](./DataTable.md): A data grid with sorting, selection, column resizing, and virtualization, built from Column components.
 - [Pagination](./Pagination.md): Page-number controls for splitting a long list or table across pages.
 - [Card](./Card.md): A bordered container for grouping related content, with optional title and actions.

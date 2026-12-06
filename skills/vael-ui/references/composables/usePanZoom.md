@@ -1,6 +1,6 @@
 # usePanZoom
 
-Pans, pinches and zooms content inside a box: an image, a map, a diagram. It moves the content with its own `translate` and `scale`, from its top left corner. One finger or the mouse pans, two fingers pinch, and a double tap zooms in and back out. Hold ctrl (or cmd) and scroll to zoom around the cursor; in Safari, a trackpad pinch does the same. A plain scroll scrolls the page. With `onKeydown` bound, `+`, `-`, `0` and the arrow keys zoom, reset and pan. `x`, `y` and `scale` are live, for `v-animate` getters. Content stays inside the box, gives a little at the edges, and keeps coasting after a flick. It sets `touch-action: none` on the box, so the page does not scroll there on touch.
+Pans, pinches and zooms content inside a box: an image, a map, a diagram. It moves the content with its own `translate` and `scale`, from its top left corner. One finger or the mouse pans, two fingers pinch, and a double tap zooms in and back out. Hold ctrl (or cmd) and scroll to zoom around the cursor; in Safari, a trackpad pinch does the same. A plain scroll scrolls the page, or pans the content with `wheelPan`, as on a canvas. With `onKeydown` bound, `+`, `-`, `0` and the arrow keys zoom, reset and pan. `x`, `y` and `scale` are live, for `v-animate` getters. Content stays inside the box, gives a little at the edges, and keeps coasting after a flick. It sets `touch-action: none` on the box, so the page does not scroll there on touch.
 
 ```ts
 import { usePanZoom } from 'vael-ui' // or 'vael-ui/vapor'
@@ -41,6 +41,7 @@ Name | Type | Description
 `options.maxScale` | `MaybeRefOrGetter<number>` | The largest scale. Default `4`.
 `options.doubleTapScale` | `MaybeRefOrGetter<number>` | The scale a double tap zooms to. Default `2`.
 `options.disabled` | `MaybeRefOrGetter<boolean>` | Ignores the pointer, the wheel and the keys.
+`options.wheelPan` | `MaybeRefOrGetter<boolean>` | A plain scroll, from a wheel or two fingers on a trackpad, pans the content instead of the page. Ctrl and the wheel still zoom. Default `false`.
 `options.spring` | `MaybeRefOrGetter<Spring \| SpringName>` | The spring it settles on: a name or `{ damping, response }`. Default: the ConfigProvider's `spring`, else the default every component uses.
 
 ## Returns
@@ -53,6 +54,7 @@ Name | Type | Description
 `isZoomed` | `ComputedRef<boolean>` | Whether it is zoomed in past `minScale`.
 `zoomTo(scale, { at?, animate? })` | `(scale: number, options?) => void` | Zooms to `scale` around `at`, a point in px inside `el`. Default: its centre.
 `zoomBy(factor, { at?, animate? })` | `(factor: number, options?) => void` | Zooms by a factor from where it is: `1.5` in, `1 / 1.5` out.
+`zoomToElement(target, { scale?, animate? })` | `(target: Element, options?) => void` | Brings an element inside the content to the middle of the box, at `scale`. Default: the scale that fits it, with room around it.
 `panBy({ x, y }, { animate? })` | `(by: { x, y }, options?) => void` | Moves by `by` px, kept inside the content.
 `reset({ animate? })` | `(options?) => void` | Back to `minScale`, centred.
 `onKeydown` | `(event: KeyboardEvent) => void` | `+`, `-`, `0` and the arrow keys. Bind it to `@keydown` on `el`.
