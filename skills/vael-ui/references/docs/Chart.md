@@ -34,7 +34,7 @@ Each `ui` key, its element and what sits inside it. Only the parts marked "takes
   - `plot` `<svg>`
     - `band` `<rect>`
     - (no `ui` key) `<g>` `.ui-chart-layer`
-      - `tick` `<text>`
+      - `tick` `<text>` `.ui-chart-reference-label`
       - `grid` `<line>` `.ui-chart-rule`
       - `dot` `<circle>`
     - (no `ui` key) `<g>` `.ui-chart-focus`
@@ -85,3 +85,12 @@ Name | Type | Description
 Name | Type | Description
 --- | --- | ---
 `el` | `HTMLElement \| null` | Root element.
+
+## Motion
+
+`motion` takes `ChartMotion` (exported from `'vael-ui'`); `false` turns it off. Chart: each part's appearance in place of its own rise or fade, mark by mark (`stagger`), once it's seen; `spring` also moves every mark to new data.
+
+- Parts: `bar`, `line`, `area`, `dot`, `label`, `tick`, `grid`
+- Keys: `spring`, `duration`, `easing`, `initial`, `when`, `replay`, `appear`, `onAfterEnter`
+
+See the [Motion guide](../guides/motion.md) for what each key does.

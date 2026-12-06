@@ -23,7 +23,7 @@ Each `ui` key, its element and what sits inside it. Only the parts marked "takes
 Name | Type | Default | Description
 --- | --- | --- | ---
 `title` | `string \| undefined` |  | Bold heading above the default slot content.
-`variant` | `'success' \| 'warning' \| 'info' \| 'error' \| 'default' \| undefined` | `'default'` | Color variant; sets the icon and border.
+`variant` | `'default' \| 'success' \| 'warning' \| 'info' \| 'error' \| undefined` | `'default'` | Color variant; sets the icon and border.
 `appearance` | `"default" \| "bare" \| undefined` | `'default'` | `'bare'` drops the border, background and padding, leaving only the icon and colored text. Use it inline, such as for form field validation, instead of as a standalone banner.
 `closable` | `boolean \| undefined` | `false` | Renders the built-in dismiss button.
 `beforeClose` | `BeforeClose<MessageCloseReason> \| undefined` |  | Runs before the message closes. Return `true` to close it, `false` to keep it open, or a promise of either, like `() => confirmAction(…).result`. `v-model` stays `true` while the promise is pending.

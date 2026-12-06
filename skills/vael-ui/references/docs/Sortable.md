@@ -70,7 +70,7 @@ Name | Type | Default | Description
 --- | --- | --- | ---
 `itemKey` | `keyof T \| undefined` | `'value'` | Property that holds each item's stable identity. `value` matches `MenuItemData`, `SelectItemData` and `TreeNode`.
 `labelKey` | `keyof T \| undefined` | `'label'` | Property to announce, and to render when you don't pass an `#item` slot.
-`axis` | `'x' \| 'y' \| undefined` | `'y'` | `'y'` reorders a column of rows; `'x'` reorders a row of items. Arrow keys follow the axis.
+`axis` | `'y' \| 'x' \| undefined` | `'y'` | `'y'` reorders a column of rows; `'x'` reorders a row of items. Arrow keys follow the axis.
 `canDrop` | `((details: SortableDropDetails) => boolean) \| undefined` |  | Runs repeatedly while you drag; return `false` to mark the target invalid. Keep it cheap.
 `beforeDrop` | `((details: SortableDropDetails) => boolean \| Promise<boolean>) \| undefined` |  | Async check at drop time. Return `false`, or a promise of `false`, to cancel. Pairs with `confirmAction().result`.
 `autoScroll` | `boolean \| undefined` | `true` | Scrolls the list, any scrollable ancestor, or the page while a drag nears its edge.

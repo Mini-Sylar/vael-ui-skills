@@ -36,6 +36,7 @@ Name | Type | Default | Description
 `as` | `string \| undefined` | `'nav'` | Root tag. A `<nav>` landmark by default: give it an `aria-label` when the page has more than one, and set `'div'` when the list already sits inside your own `<nav>`.
 `ui` | `Partial<{ root: UiPartValue; item: UiPartValue; separator: UiPartValue; icon: UiPartValue; indicator: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
 `motion` | `MenuListMotion \| undefined` |  | How it moves: its appearance, row by row (`{ initial: { item: { opacity: 0, x: -4 } }, stagger: 0.03 }`), over `root`, `item` and the current page's `indicator`. `spring` retimes the indicator; `move` hands its moves to your own animation. `false` turns its own animation off.
+`indicatorGroup` | `string \| false \| undefined` | `'menu-list'` | Lists with the same name share one highlight: hover and the current page glide from one list into the next. By default MenuLists share one with each other; give Trees the same name to join a sidebar's lists, or `false` to keep the highlight in this list.
 
 ## Slots
 

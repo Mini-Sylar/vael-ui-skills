@@ -15,7 +15,7 @@ Name | Type | Default | Description
 --- | --- | --- | ---
 `placeholder` | `string \| undefined` | `'Click to edit'` | Shown in the preview when the text is empty, and in the input.
 `activationMode` | `"focus" \| "click" \| "dblclick" \| undefined` | `'click'` | What opens the input: a click, a double click, or focus arriving.
-`submitMode` | `"enter" \| "blur" \| "none" \| "both" \| undefined` | `'both'` | What saves the edit: Enter, leaving the input, either, or only `submit()`. Leaving the input otherwise cancels.
+`submitMode` | `"enter" \| "none" \| "both" \| "blur" \| undefined` | `'both'` | What saves the edit: Enter, leaving the input, either, or only `submit()`. Leaving the input otherwise cancels.
 `selectOnFocus` | `boolean \| undefined` | `true` | Selects the text when the input opens, so typing replaces it.
 `maxlength` | `number \| undefined` |  | Native `maxlength` on the input.
 `disabled` | `boolean \| undefined` | `false` | Blocks editing.

@@ -49,6 +49,7 @@ Name | Type | Default | Description
 `filterPlaceholder` | `string \| undefined` | `'Search...'` | Placeholder and accessible label for the filter box.
 `emptyText` | `string \| undefined` | `'No results found'` | Text shown when no rows are visible (empty `items` or no filter matches).
 `motion` | `TreeMotion \| undefined` | `true` | How it moves: its appearance, row by row (`{ initial: { node: { opacity: 0, x: -4 } }, stagger: 0.03 }`), over `list`, `node`, `chevron` and `label`. `false` skips all built-in motion (row transitions, chevron rotation, cross-folder moves and the list easing to its new height as you search).
+`indicatorGroup` | `string \| false \| undefined` | `'tree'` | Lists with the same name share one highlight: hover and the selected row glide from one list into the next. By default Trees share one with each other; give MenuLists the same name to join a sidebar's lists, or `false` to keep the highlight in this tree.
 `forceMount` | `boolean \| undefined` | `false` | Keeps collapsed folders' children mounted (`v-show` plus `data-state`) so you can animate expand/collapse yourself instead of using the built-in transition.
 `reorderable` | `boolean \| undefined` | `false` | Lets you drag rows to reorder and nest them, VS Code style. Drop on a row's middle to move into it, or on an edge to place beside it.
 `canNestInto` | `((node: T) => boolean) \| undefined` |  | Which rows accept dropped children. Unset, any row that already has children does; pass your own to let empty folders take drops.
