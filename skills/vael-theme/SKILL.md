@@ -1,10 +1,10 @@
 ---
 name: vael-theme
-description: Write, change or review a theme for a Vue app that uses vael-ui. One typed object on `ConfigProvider` sets the brand colours, the neutral colours, dark mode, the font, the radius, and the look of any component by its parts, states, variants and sizes. Use when asked to theme or rebrand an app, add or fix dark mode, match a design system or a visual style (Material, glass, brutalist, a terminal), restyle a component everywhere, or when a theme throws a type error or a console warning. Not for "make it look good" on the theme an app already has, the default included: that is the `vael-ui` skill's design guide, and no theme is written. Pairs with the `vael-ui` skill, which owns setup, components and the `ui` prop on one instance.
+description: Write, change or review a theme for a Vue app that uses vael-ui. One typed object on `ConfigProvider` sets the brand colours, the neutral colours, dark mode, the font, the radius, and the look of any component by its parts, states, variants and sizes. Use when asked to theme or rebrand an app, add or fix dark mode, match a product, a design system or a described visual style ("look like GitHub", Material, glass, brutalist, a terminal), restyle a component everywhere, or when a theme throws a type error or a console warning. Not for "make it look good" on the theme an app already has, the default included: that is the `vael-ui` skill's design guide, and no theme is written. Pairs with the `vael-ui` skill, which owns setup, components and the `ui` prop on one instance.
 license: MIT
 metadata:
   author: Mini-Sylar
-  version: 1.2.0
+  version: 1.3.0
 ---
 
 # vael-ui themes `vael-ui@0.6`
@@ -19,10 +19,12 @@ vael-ui's default theme is a finished design, and an app with no `theme` is comp
 | --- | --- |
 | "Make it look good", "polish this", "it feels off" | **No theme.** Leave the one the app has, the default included. The work is in the app's own layout, spacing and states: [`vael-ui`'s design guide](../vael-ui/references/guides/design.md) |
 | A stated change: "our green", "rounder", "use Inter", "square buttons" | **Exactly that.** The keys the words name, nothing beside them |
-| A reference: a screenshot, a design file, a token list, a site or design system to match | **Reproduce it.** Measure it, don't interpret it |
+| A reference: a screenshot, a design file, a token list, a product or design system to match ("make it look like GitHub") | **Reproduce it,** as far up the ladder as it takes. Measure it, don't interpret it |
+| A style in words: "brutalist", "glassy", "soft and rounded", "like a terminal" | **Build that style.** The words pick the style; you pick the values that make it, and nothing the style doesn't need |
+| A mood: "warmer", "more premium", "friendlier" | **Ask.** A mood has no values. Ask what they have in mind (a reference, or which of colour, type, spacing, depth), or offer to choose |
 | "Come up with a look", "you choose", "surprise me" | **Design it.** The only case where the choices are yours |
 
-**You assist the design, you don't supply it.** Outside the last row, every value comes from the request's words, the reference, or the app as it is (its CSS, its logo, its tokens). Nothing else goes in.
+**You assist the design, you don't supply it.** Outside the last two rows, every value comes from the request's words, the reference, or the app as it is (its CSS, its logo, its tokens). Nothing else goes in.
 
 - **Not stated means not set.** Asked for a green primary, write `primary`. No radius, shadow, font, tinted surface or restyled button because it would "go with it".
 - **No colour, font or shape of your own, and none suggested.** When the request names a quality with no value ("warmer", "more premium"), ask what they have in mind or offer to choose. Don't pick one and present it as the answer.
@@ -31,10 +33,16 @@ vael-ui's default theme is a finished design, and an app with no `theme` is comp
 
 **Reproducing a reference:**
 
-1. Take values from the source, never from memory. A screenshot: sample the pixels for each colour, and measure radius, border and spacing against something of known size in it. A named design system (Material, Carbon, Primer): use its published tokens.
+1. Take values from the source, never from memory. A screenshot: sample the pixels for each colour, and measure radius, border and spacing against something of known size in it. A named product or design system (GitHub is Primer, Google is Material, IBM is Carbon): look up its published tokens, for light and for dark, and use those.
 2. Map them up the ladder: brand colour to `primary`, page and panel colours to `background` and `surface`, then only the parts that still differ.
-3. Where the reference shows nothing (dark mode, a disabled or invalid field, a component it doesn't use), leave the default and say so. Don't fill the gap with a guess.
-4. Put the result beside the reference and compare, part by part, before calling it done.
+   - The seeds and colours all get set (they're app-wide); parts only for the components the app uses.
+   - More colour roles than the ladder has: page to `background`, cards and panels to `surface`, control fills to `muted`. Each one left over (a sunken well, a star yellow, a "merged" purple) is a variable of the theme's own in `vars`, with its dark value in `dark.vars`, and parts and your own CSS point at it.
+   - `primary` is the focus and selected colour. A main button in another colour (GitHub's is green, its focus blue) is `button: { variant: { primary: { root } } }`, pointing at a seed's variables (`var(--ui-success)`, `var(--ui-success-hover)`, `var(--ui-success-contrast)`).
+   - Its text size is `fontSize`; smaller controls are `size` on the provider. Its font: the system part of its stack. A face you'd have to host is a question for the user.
+3. A reference with its own dark mode gets its dark values in `dark`; the automatic flip is for one that has none. Where the reference shows nothing (a disabled or invalid field, a component it doesn't use), leave the default and say so. Don't fill the gap with a guess.
+4. Put the result beside the reference (a screenshot of each, same component) and compare, part by part; a part that still differs gets its keys now. With no browser, say it wasn't compared.
+
+**Building a described style:** a style is a known set of traits, so write them down before any code ("brutalist: square corners, 2px black borders, hard offset shadows, no blur"), then set only the keys those traits need. The style doesn't name a colour or a font, so the app keeps its own: a brutalist theme on a black-and-white app stays black and white. A trait with no seed or colour key (a border width, a hard shadow) is written on each component the app uses: list them from its imports, theme those, and say which ones you covered. If the style is known for something you left out (neo-brutalism's loud flat colour), say so and offer it.
 
 **Designing it yourself:** say the direction in a sentence first (the personality, the one or two things that carry it), then build it with [Make it look designed](#make-it-look-designed). Stay on the lowest rung that says it: a look made of seeds and colours ages better than one made of forty restyled parts.
 
@@ -66,7 +74,7 @@ A piece you reuse across parts (a bevel, a focus ring) is a constant of its own:
 ## Hard rules
 
 1. **No theme, and no value, nobody asked for.** See [whose design is it](#first-whose-design-is-it).
-2. **The theme goes on `ConfigProvider` only**, the one at the app's root: add to its theme, never wrap a page in a second provider to hold a key. No global CSS file of `.ui-*` selectors, no `!important`, no second styling system next to it.
+2. **The theme goes on `ConfigProvider` only**, the one at the app's root (an app with none gets one around its root component): add to its theme, never wrap a page in a second provider to hold a key. No global CSS file of `.ui-*` selectors, no `!important`, no second styling system next to it.
 3. **Walk the ladder and stop early.** Seeds, then colours, then a component's parts. Most rebrands end at step 1 or 2.
 4. **Write light, check dark.** Neutral colours flip by themselves. Write `dark` only for what looks wrong after you've looked.
 5. **Point at variables.** Inside a part, use `var(--ui-primary)`, `var(--ui-border)` and the rest, not the hex again. The part then follows dark mode and any nested provider.
@@ -105,12 +113,14 @@ A key is the CSS variable's name without `--ui-`, in camelCase: `textMuted` sets
 
 Any colour the browser reads works: hex, `oklch()`, `var(--brand)`, a constant you already pass around.
 
+A colour the theme needs that has no key is a variable of its own: `vars: { '--well': '#f6f8fa' }`, with `dark: { vars: { '--well': '#151b23' } }`. Nothing flips it, so write both, or build it from `--ui-*` colours (`color-mix(in oklab, var(--ui-border) 70%, transparent)`) and it follows dark by itself. Use it in parts and in the app's CSS as `var(--well)`.
+
 ### 3. Dark mode
 
 - Unset, the theme follows the page: `prefers-color-scheme`, or `data-theme="dark"` / `"light"` on `<html>`.
 - `background`, `surface`, `muted`, `text`, `textMuted` and `border` flip by themselves: lightness inverts, hue stays.
 - `primary` and `danger` keep their colour. Lightness is a design choice there, so pick it: `dark: { primary: brandOnDark }`, a lighter tint of the same brand colour.
-- `dark` takes the same colour names and `panelShadow`. What you write there wins over the flip.
+- `dark` takes the seeds, the same colour names and `panelShadow` and `vars`. What you write there wins over the flip.
 - A theme drawn for one scheme only (a green-on-black terminal) sets `colorScheme: 'dark'`. It shows dark whatever the page's: nothing flips, vael-ui's own dark colours fill what it leaves out, and native scrollbars and inputs match.
 - The page's switch is the default: one `useColorScheme()` in the header, and every theme follows it. Reach for a section scheme only when one part of the page must differ: a dark footer or code panel is `<ConfigProvider color-scheme="dark">`; a preview with its own switch is `useColorScheme({ local: true })`, its `mode` on that provider's `:color-scheme`. Menus and popovers opened from inside follow it.
 
@@ -179,6 +189,17 @@ const theme = {
 
 `use: false` in a variant turns the base part's hook off for it. Don't use `use` to set styles.
 
+### 6. First paint
+
+Built in, so add nothing for it: in a client-rendered app the provider keeps its content hidden until the whole theme is ready, so the default look never shows first; on the server the theme's CSS is in the HTML; a theme switch keeps the old theme until the new one is whole. Don't add a loading gate, a `v-if` or a `<style>` copy of the theme.
+
+Yours, because it happens before the app runs:
+
+- **The theme is there at the first render.** A constant, or a saved one read before `mount()` (synchronously, or awaited first). A theme fetched after mount shows the default, then swaps.
+- **The page colour before the app mounts.** `--ui-background` isn't set outside the provider, so a theme whose page isn't white flashes white. Put the same colours in `index.html`: `<style>html { background: #fff } @media (prefers-color-scheme: dark) { html:not([data-theme='light']) { background: #0d1117 } } html[data-theme='dark'] { background: #0d1117 }</style>`, and a `theme-color` meta per scheme.
+- **A saved light or dark choice** is set on `<html>` by a small script in the head: copy it from the [`useColorScheme` reference](../vael-ui/references/composables/useColorScheme.md).
+- **A custom font** is self-hosted and preloaded (`<link rel="preload" as="font" type="font/woff2" crossorigin>`), or the first paint is in the fallback.
+
 ## Make it look designed
 
 When the look is yours to choose, this is how to choose it. In every other case it is a check on the values you were given: say where one breaks a rule here (a hover that shifts the layout, glass with no fallback) and fix that, without adding what wasn't asked for. From Emil Kowalski's design engineering, cut down to what a theme object can say.
@@ -238,7 +259,8 @@ A shape inside a rounded shape shares its centre of curvature: **outer radius = 
 6. Every nested corner is concentric: measure the gaps around a control in a pill or a card, top, bottom and end, and they match.
 7. Try the worst content: the longest label in a button and a tab, an empty list, a count of 1 and of 1,284. Nothing wraps, clips or pushes a neighbour.
 8. Hover, select and check each restyled control: nothing next to it moves.
-9. On a phone, or say that it wasn't checked on one: tap a control with a `hover` style and nothing sticks; focus a field and the page doesn't zoom.
+9. Reload with the cache off, in light and in dark: no white page, default look or fallback font before the theme.
+10. On a phone, or say that it wasn't checked on one: tap a control with a `hover` style and nothing sticks; focus a field and the page doesn't zoom.
 
 ## Output
 
