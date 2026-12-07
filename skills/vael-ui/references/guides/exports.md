@@ -40,7 +40,7 @@ The decisions behind `useSortable` and `useSortableGroup`, exported so they can 
 
 ## Directive variants
 
-`vTooltip`, `vScrollMask`, `vHoverIndicator`, `vDraggable` have a Vapor twin: `vTooltipVapor`, `vScrollMaskVapor`, `vHoverIndicatorVapor`, `vDraggableVapor`. Import the plain names from `vael-ui/vapor` in a Vapor app; they resolve to the Vapor twins. `vAnimate` and `vAnimateVapor` are exported from `vael-ui/motion`: in a `<script setup vapor>` component use `vAnimateVapor as vAnimate`.
+`vTooltip`, `vScrollMask`, `vTruncate`, `vHoverIndicator`, `vDraggable` have a Vapor twin: `vTooltipVapor`, `vScrollMaskVapor`, `vTruncateVapor`, `vHoverIndicatorVapor`, `vDraggableVapor`. Import the plain names from `vael-ui/vapor` in a Vapor app; they resolve to the Vapor twins. `vAnimate` and `vAnimateVapor` are exported from `vael-ui/motion`: in a `<script setup vapor>` component use `vAnimateVapor as vAnimate`.
 
 ## Injection keys
 

@@ -21,7 +21,7 @@ Each is a defect, not a taste. Fixing one changes nothing about the design's loo
 - **A border faking depth, or a shadow on a flat row.** What floats over the page takes `box-shadow: var(--ui-panel-shadow)`; a border is for structure and state.
 - **Something hand-built that ships.** A bare `<label>` around an `Input` is a `Field`; a clickable `div` is a `Button`. They bring the label wiring, focus and press.
 - **Numbers that jump as they change:** `font-variant-numeric: tabular-nums`.
-- **Text that breaks its box.** Wrap what identifies a thing (a name, a title). Truncate secondary text at the end, with the full value in a tooltip. Never truncate a number, an amount or a date. "1 changes" is a bug: plural by count.
+- **Text that breaks its box.** Wrap what identifies a thing (a name, a title). Truncate secondary text at the end, with the full value in a tooltip. A file name, path or ID whose end tells it apart truncates in the middle: `v-truncate.middle`. Never truncate a number, an amount or a date. "1 changes" is a bug: plural by count.
 - **Content that jumps when it loads:** `Skeleton` in the shape of what's coming.
 - **Smaller padding for density.** Density is `size` on `ConfigProvider` or on the component.
 
