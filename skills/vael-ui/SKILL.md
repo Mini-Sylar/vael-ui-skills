@@ -4,7 +4,7 @@ description: Use whenever writing, editing, reviewing or debugging Vue code that
 license: MIT
 metadata:
   author: Mini-Sylar
-  version: 2.6.0
+  version: 2.7.0
 ---
 
 # vael-ui `vael-ui@0.6.0`
@@ -82,7 +82,7 @@ Read the reference file, then decide at the level of the whole task:
 | --- | --- |
 | Confirm, prompt, one-off dialog, toast | `confirmAction()`, `openDialog()`, `openPopover()`, `toast()`: promises and handles, no template wiring. `const { result } = confirmAction({ title: 'Delete?', variant: 'danger', onConfirm: () => api.delete(id) }); if (await result) refresh()` |
 | A form | `Field` around each control (label placement, description, error, required). Controls merge a parent Field's `disabled`, `id` and `aria-describedby` on their own. To validate it, use the separate `vael-form` package (schema, `v-model`, errors, accessible submit): `<Field :error="errors.email"><Input v-model="email" v-bind="attrs.email" /></Field>`; docs at vael-ui.dev/forms. A `RadioGroup` sits in `Field label` (it is already `role="radiogroup"`); a checkbox group bound to one field is a `<fieldset>` with a `<legend>`, never a Field. `v-model` writes back the bound type; a control that can write `null` (InputNumber emptied, `clearable` Select, a `value: null` item) needs a field that takes it: `z.number().nullable()` if empty is valid, `z.number().nullable().pipe(z.number())` if required. A Field error is read with its control, not `role="alert"`; vael-form focuses the first invalid field on submit. `required` on a control (Select, Combobox, DatePicker, OtpInput, …) blocks a plain form submit while empty; a Field's `required` shows the marker and sets `aria-required` |
-| Grouped options | `{ label, items }` entries in `Select`/`Combobox` items (`ui.group`, `#group-label`). Collapsible groups are a tree: `TreeSelect` |
+| Grouped options | `{ label, items }` entries in `Select`/`Combobox` items (`ui.group`, `#group-label`). In a `Menu`, `{ label, items }` is a submenu: a heading over rows is `{ type: 'group', label, icon?, items }`, and an array mixing groups with rows of your own type is typed `MenuEntry<Row>[]` to keep your fields. Collapsible groups are a tree: `TreeSelect` |
 | An "Unassigned" or "None" option | an item with `value: null`: picking it sets the model to `null`, and `null` shows it as picked. No sentinel strings |
 | A table column that must not widen the table | `<Column fill>`: takes what's left, ends long values in an ellipsis |
 | A long or async list in a dropdown | `maxPanelHeight` caps the panel and `panel-width` sizes it (`'trigger'`, px, any length) on Select, Combobox, Menu and TreeSelect. `loading` on Select, Combobox, Input and CommandPalette shows a spinner while results load |

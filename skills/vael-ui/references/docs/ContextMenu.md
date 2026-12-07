@@ -15,7 +15,7 @@ Keyboard users open the menu with Shift+F10 or the Menu key, which fire `context
 Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
 
 - (no `ui` key) `<span>` `.ui-context-menu-trigger`: root, takes a plain scoped class, #default
-- (no `ui` key) `<Menu>`: gets your `class`, #header, #item, #label, #footer
+- (no `ui` key) `<Menu>`: gets your `class`, #header, #item, #label, #group-label, #footer
 
 ## Props
 

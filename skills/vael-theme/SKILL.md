@@ -4,7 +4,7 @@ description: Write, change or review a theme for a Vue app that uses vael-ui. On
 license: MIT
 metadata:
   author: Mini-Sylar
-  version: 1.3.0
+  version: 1.3.1
 ---
 
 # vael-ui themes `vael-ui@0.6`
@@ -176,7 +176,7 @@ const theme = {
 
 ### 5. Code on a part
 
-`use` runs a function on a part's element when it appears; what it returns runs when it goes. It is for what CSS can't do (a ripple, a refracting lens) and it is experimental.
+`use` runs a function on a part's element when it appears; what it returns runs when it goes. It is for what CSS can't do (a ripple, a refracting lens).
 
 ```ts
 const theme = {

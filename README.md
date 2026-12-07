@@ -24,13 +24,13 @@ Version 2 targets vael-ui 0.5. It replaces the 0.4 animation hand-off (`motionCs
 
 ## vael-theme
 
-Theming as its own narrow skill. It walks a ladder and stops early (seeds, colours, dark mode, a component's parts, code on a part), says which tool fits a request, explains each dev warning, and ends with what to check in light and dark. A short section holds the design calls a theme makes (one personality, shadow against border, states that don't shift layout, hover and press, type, glass), drawn from Emil Kowalski's design engineering. Version 1.1 targets vael-ui 0.6, where the theme API is experimental.
+Theming as its own narrow skill. It walks a ladder and stops early (seeds, colours, dark mode, a component's parts, code on a part), says which tool fits a request, explains each dev warning, and ends with what to check in light and dark. A short section holds the design calls a theme makes (one personality, shadow against border, states that don't shift layout, hover and press, type, glass), drawn from Emil Kowalski's design engineering. Version 1.3 targets vael-ui 0.6.
 
 ## vael-agent
 
 Teaches an agent how to add vael-agent to an existing app. It starts by reading the app: its agent library, the rows its pages already load, the code that saves changes and the views worth registering. Then it writes one shared `defineScreens` file, adds the tool and the prompt to the server, and renders screens with `AgentScreen`, fed by the rows the app already loads. It covers actions with Undo, the app's own components, screens in a chat and Vapor, and ends with checks for permissions, saves and bundle size.
 
-Version 1 targets vael-agent 0.0.1.
+Version 1 targets vael-agent 0.0.1, which is experimental.
 
 ## vael-form
 

@@ -24,10 +24,12 @@ Each `ui` key, its element and what sits inside it. Only the parts marked "takes
   - `panel` `<div>`: takes a plain scoped class, gets your `class`
     - `header` `<div>`: takes a plain scoped class, #header
     - (no `ui` key) `<div>` `.ui-menu-body`
-      - `item` `<button>` (its `as`): #item
-        - `icon` `<span>`: takes a plain scoped class
-        - (no `ui` key) `<span>` `.ui-menu-item-label`: #label
-        - `chevron` `<span>`: takes a plain scoped class
+      - `group` `<div>`: takes a plain scoped class, only when `grouped`
+        - `groupLabel` `<div>`: takes a plain scoped class, #group-label
+        - `item` `<button>` (its `as`): #item
+          - `icon` `<span>`: takes a plain scoped class
+          - (no `ui` key) `<span>` `.ui-menu-item-label`: #label
+          - `chevron` `<span>`: takes a plain scoped class
       - (no `ui` key) `<MenuSelf>`
     - `footer` `<div>`: takes a plain scoped class, #footer
 
@@ -60,7 +62,7 @@ Name | Type | Default | Description
 `maxPanelHeight` | `number \| undefined` |  | Caps the panel's height in pixels; the item list scrolls past it. Unset, only the viewport limits it.
 `panelWidth` | `PanelWidth \| undefined` |  | The panel's width: `'trigger'` for at least its trigger's width, as a select's is (longer rows still widen it), or a width in px or any CSS length (`'20rem'`). Unset, it fits its rows. Submenus keep their own width.
 `openPath` | `readonly string[] \| undefined` |  | Row path to reveal on open, as each row's `value` (or `label`): every submenu along it opens and its last row takes focus instead of the first, e.g. to show the current selection.
-`ui` | `Partial<{ positioner: UiPartValue; panel: UiPartValue; header: UiPartValue; footer: UiPartValue; item: UiPartValue; icon: UiPartValue; chevron: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
+`ui` | `Partial<{ positioner: UiPartValue; panel: UiPartValue; header: UiPartValue; footer: UiPartValue; item: UiPartValue; icon: UiPartValue; chevron: UiPartValue; group: UiPartValue; groupLabel: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
 `open` | `boolean \| undefined` | `false` | Whether the menu is open.
 
 ## Slots
@@ -71,6 +73,7 @@ Name | Type | Description
 `header` | `any` | Content above the item list, outside its scroll region; it stays put while `items` scrolls.
 `item` | `{ item: T; }` | Override one data-driven row's content while keeping its behavior.
 `label` | `{ item: T; }` | Override a row's text only; its icon, shortcut and submenu chevron stay.
+`group-label` | `{ group: MenuGroup<T>; }` | A group's label content, read as the group's name. `group` is the object you passed.
 `default` | `{ close: () => void; open: boolean; isClosing: boolean; cancelClose: () => void; panelEl: HTMLElement \| null; placement: string; maxHeight: number \| null; }` | Fully custom menu content. Render your own `role="menuitem"` markup; Menu ignores `items`.
 `footer` | `any` | Content below the item list, outside its scroll region; it stays put while `items` scrolls.
 

@@ -12,7 +12,7 @@ Each `ui` key, its element and what sits inside it. Only the parts marked "takes
 
 - `root` `<span>`: root, takes a plain scoped class, gets your `class`
   - (no `ui` key) `<Button>`: #leading, #default, #trailing
-  - (no `ui` key) `<Menu>`: #header, #item, #label, #footer
+  - (no `ui` key) `<Menu>`: #header, #item, #label, #group-label, #footer
     - into its `#trigger`
       - (no `ui` key) `<Button>`
         - into its `#default`: #chevron
