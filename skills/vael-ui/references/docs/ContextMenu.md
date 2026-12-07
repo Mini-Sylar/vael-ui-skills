@@ -47,6 +47,7 @@ Name | Type | Description
 `header` | `any` | Forwarded to Menu's own `#header`.
 `item` | `{ item: T; }` | Override one data-driven row's content while keeping its behavior.
 `label` | `{ item: T; }` | Override a row's text only; its icon and shortcut stay. Forwarded to Menu's own `#label`.
+`group-label` | `{ group: MenuGroup<T>; }` | A group's label content. Forwarded to Menu's own `#group-label`.
 `footer` | `any` | Forwarded to Menu's own `#footer`.
 
 ## Events

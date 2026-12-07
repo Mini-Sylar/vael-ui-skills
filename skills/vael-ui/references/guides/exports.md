@@ -21,7 +21,7 @@ Three kinds of export are not for app code, and are marked **internal** below: t
 | `useThemedUi(select, own)` | Reads the theme's `ui` for a component and your own `ui` prop together. |
 | `markFocusVisible`, `showFocusVisible`, `clearFocusVisible`, `focusIsFromKeyboard()` | Focus handlers that draw a ring for keyboard focus only; `focusIsFromKeyboard()` inside a focus handler says whether keyboard travel produced it. |
 | `ssrWindow`, `ssrDocument` | `window` and `document`, or `undefined` on the server, to pass as `useEventListener` targets. Never pass bare `window`. |
-| `quarterCirclePoint(index, total, radius)` | Where SpeedDial puts action `index` of `total` on a quarter circle, as `{ x, y }`. |
+| `quarterCirclePoint(index, total, radius, corner?)` | Where SpeedDial puts action `index` of `total` on a quarter circle toward `corner` (default `'up-left'`), as `{ x, y }`. |
 | `tooltipTargets`, `TOOLTIP_ATTR` | The map and the attribute `v-tooltip` uses to find its targets. For a host of your own. |
 
 ## Sortable's pure functions
@@ -136,7 +136,7 @@ Grouped by the component or composable they belong to. Part types (`DialogPart` 
 - **useDock:** `DockFalloffOptions`, `DockOrientation`, `UseDockOptions`, `UseDockReturn`
 - **Calendar:** `CalendarDisabledDates`, `CalendarRange`, `CalendarSelectionMode`, `CalendarView`
 - **DatePicker:** `DatePickerAlign`, `DatePickerSide`
-- **SpeedDial:** `SpeedDialDirection`, `SpeedDialItem`, `SpeedDialProps`, `SpeedDialTriggerMode`
+- **SpeedDial:** `SpeedDialCorner`, `SpeedDialDirection`, `SpeedDialItem`, `SpeedDialProps`, `SpeedDialTriggerMode`
 - **useWheel:** `UseWheelOptions`, `UseWheelReturn`
 - **usePanZoom:** `UsePanZoomOptions`, `UsePanZoomReturn`
 - **useDragSelect:** `UseDragSelectOptions`, `UseDragSelectReturn`
