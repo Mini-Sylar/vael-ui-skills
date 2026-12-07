@@ -58,13 +58,42 @@ const { setMode } = useColorScheme({
 })
 ```
 
+## Your own code
+
+For what values can't describe, such as a shader, a canvas or GSAP, give `motion` an `enter` function. It runs once the new scheme sits under the old page's snapshot, and the switch lasts until what it returns finishes: a promise or an animation. It gets `layer`, an empty full-screen element that shows above both schemes, so a canvas you put there stays live. It also gets `signal`, which aborts when a second click cuts the switch short, `from`, `scheme`, `duration` and `easing`. Animate the snapshots themselves on `<html>` with `pseudoElement: '::view-transition-new(root)'` or `'::view-transition-old(root)'`. The new scheme is drawn above the old one, so a mask that reveals it goes on the new snapshot. `setMode` also returns the switch's `ready` and `finished` promises, for code that runs beside it, such as putting back a `view-transition-name` you gave an element for the switch. The types are `ColorSchemeContext` and `ColorSchemeSwitch`.
+
+```ts
+import { useColorScheme } from 'vael-ui'
+
+const { setMode } = useColorScheme({
+  motion: {
+    duration: 1000,
+    async enter({ layer, signal, duration, easing }) {
+      // The new scheme is drawn above the old: a soft gradient mask slides it down over the page.
+      const mask = document.documentElement.animate(
+        {
+          maskImage: ['linear-gradient(black 47%, transparent 53%)', 'linear-gradient(black 47%, transparent 53%)'],
+          maskSize: ['100% 300%', '100% 300%'],
+          maskPosition: ['0 85%', '0 15%'],
+        },
+        { duration, easing, fill: 'both', pseudoElement: '::view-transition-new(root)' },
+      )
+      const canvas = layer.appendChild(document.createElement('canvas'))
+      // …draw your shader into canvas each frame, from mask.effect.getComputedTiming().progress
+      signal.addEventListener('abort', () => mask.cancel())
+      await mask.finished.catch(() => {})
+    },
+  },
+})
+```
+
 ## Parameters
 
 Name | Type | Description
 --- | --- | ---
 `initial` | `'system' \| 'light' \| 'dark'` | The mode to use until `persist.get()` is read on mount. Default `'system'`.
 `persist` | `{ get: () => string \| null; set: (mode) => void }` | Saves and restores the choice. Without it, nothing is saved. `set` receives `null` for `'system'`.
-`motion` | `{ duration?; easing?; initial?: { new? }; exit?: { old? } } \| false` | Your own transition for every switch from this call, instead of the circle. `false` switches at once.
+`motion` | `{ duration?; easing?; initial?: { new? }; exit?: { old? }; enter? } \| false` | Your own transition for every switch from this call, instead of the circle. `false` switches at once.
 `local` | `boolean` | A scheme of its own for one section, not the page: `<html>` is left alone. Pass `mode` to that section's ConfigProvider `colorScheme`; `'system'` follows the page.
 
 ## Returns
@@ -73,4 +102,4 @@ Name | Type | Description
 --- | --- | ---
 `mode` | `ShallowRef<'system' \| 'light' \| 'dark'>` | The selected mode.
 `resolvedMode` | `ShallowRef<'light' \| 'dark'>` | The applied theme, with `'system'` resolved against the live media query.
-`setMode` | `(mode, reveal?: { from?: Event \| Element \| { x, y }; duration?; easing?; motion? }) => void` | Sets the mode, persists it and applies it. With `reveal`, the new scheme spreads in a circle from `from`: a click, an element, or a point. `duration` (in ms) and `easing` default to the `--ui-duration-drawer` (500 ms) and `--ui-ease-drawer` (`cubic-bezier(0.32, 0.72, 0, 1)`) tokens. `motion` overrides the one given to `useColorScheme` for this switch.
+`setMode` | `(mode, reveal?: { from?: Event \| Element \| { x, y }; duration?; easing?; motion? }) => { ready, finished }` | Sets the mode, persists it and applies it. With `reveal`, the new scheme spreads in a circle from `from`: a click, an element, or a point. `duration` (in ms) and `easing` default to the `--ui-duration-drawer` (500 ms) and `--ui-ease-drawer` (`cubic-bezier(0.32, 0.72, 0, 1)`) tokens. `motion` overrides the one given to `useColorScheme` for this switch. Returns the switch's `ready` and `finished` promises, which resolve at once when it switches without a transition.
