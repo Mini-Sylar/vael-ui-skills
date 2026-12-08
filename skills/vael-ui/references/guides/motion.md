@@ -542,6 +542,8 @@ For "animate while visible", use `states.inView` with a `viewport`; for "play on
 
 `useScrollLength(container?, { axis })` is how far the page or a container can scroll, in px, kept current as content loads and the window resizes: `progress.value * length.value` is the distance scrolled.
 
+`useScrollVelocity(container?, { axis })` is how fast it scrolls, in px/s, signed, settling to 0 when the scroll stops. Read it to keep pace with the reader, such as skipping a reveal's stagger above ~2000 px/s; don't use it to drive keyframes (that's `progress`).
+
 ### Live values
 
 A value in `animate` can be a getter or a ref. It is followed every frame without rendering the component, so something that moves (a drag, a scroll, a pointer) can drive a look.
