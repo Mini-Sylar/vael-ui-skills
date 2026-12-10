@@ -91,7 +91,7 @@ A piece you reuse across parts (a bevel, a focus ring) is a constant of its own:
 | `primary` | The brand: main button, focus ring, selected state. Its hover, soft fill and readable text colour follow |
 | `danger` | Destructive actions and errors, the same way |
 | `success`, `warning`, `info` | Tags, badges, messages, toasts and progress in those variants, the same way |
-| `radius` | Every corner. Small shapes (a checkbox) stay small squares at any value |
+| `radius` | Every corner. `'0px'` squares pills too (badges, switches, sliders); radios and dots stay round. Small shapes (a checkbox) stay small squares at any value |
 | `fontSize` | The base text size |
 
 A theme of seeds alone ships no extra code.
@@ -168,10 +168,11 @@ const theme = {
 - **Rounder or squarer buttons only:** `button: { root: { '--ui-radius': '16px' } }`. Each size keeps its own step from it; a `borderRadius` there flattens them, and the `radius` seed would move every field and card too. Fully round is the `pill` prop.
 - **A variant scopes a part's look:** `input: { variant: { outline: { root: { … } } } }` styles the framed field and leaves `ghost` and `plain` fields bare.
 - **A ring `Progress`:** `progress.track` styles a bar's track only; a ring's track is `ringTrack`, a stroke (`stroke`, not `background`).
-- **A patterned `Progress` fill:** a bar's fill is full width, scaled to its value, so a pattern squeezes with it. Draw one tile and size it against the scale: `background: 'linear-gradient(90deg, var(--ui-primary) 80%, transparent 80%)', backgroundSize: 'calc(10px / max(var(--ui-progress-scale, 1), 0.01)) 100%'` keeps each block 10px.
+- **A patterned `Progress` fill:** a bar's fill is full width and slides in to its value, so a pattern keeps its size: `background: 'linear-gradient(90deg, var(--ui-primary) 80%, transparent 80%)', backgroundSize: '10px 100%'`.
 - **Chart's parts are SVG:** write `fill`, `stroke`, `strokeWidth`, `strokeDasharray`, not `background` or `border`. Series colours are variables on `root`: `chart: { root: { '--ui-chart-2': '#0d9488' }, grid: { strokeDasharray: '2 4' } }`; `--ui-chart-1` already follows `primary`. Its motion is `motion.chart` (`{ initial: { bar: { opacity: 0, y: 8 } }, stagger: 'center' }`).
 - **A `ColorPicker` swatch's fill is the colour.** A `background` on `swatch` replaces it; frame it with `boxShadow` or `border` instead.
-- **Drawer and ContextMenu have no keys of their own:** a drawer is a `dialog` at a screen edge, a context menu is a `menu`, and those keys style them.
+- **A part's base style leaves the component's own states and joins alone:** a radio themed `background` still fills when checked, an Input's `borderRadius` stays square where a Field group joins it. Write the state (`checked: { … }`) to choose its look yourself.
+- **Text on a coloured page:** `text` and `textMuted` are for the boxes most components sit in. A component right on the page takes its own `--ui-text` and `--ui-text-muted` on its root part.
 - A state on one part can belong to another element (a switch's `track` when its input is checked). Write it on the part you want to change: the theme finds the element that carries the state.
 
 ### 5. Code on a part
@@ -245,7 +246,6 @@ A shape inside a rounded shape shares its centre of curvature: **outer radius = 
 | `… not a CSS property, left out` | A misspelt or kebab-case property | camelCase: `borderRadius` |
 | `… value left out` | A value with a brace, a tag or `url()` | Theme values are plain CSS values. Put images in your own CSS |
 | `… stays the same in dark mode` | A colour written out inside a part can't flip | Point at a `--ui-*` variable, or give that part a `dark` block |
-| A themed field loses its red invalid border | A colour you set on a part's base beats the component's own `invalid` and `disabled` colours | Write the `invalid` and `disabled` states on that part too |
 | A `hover` style never shows on a phone | Nothing: hover is for pointers that can hover | Put what it tells people in `active` or `focus` too |
 | A part's fill or border doesn't show | Nothing: buttons paint their box on a layer of their own, and the theme already writes there | Check the state or variant name instead |
 

@@ -20,6 +20,7 @@ Each is a defect, not a taste. Fixing one changes nothing about the design's loo
 - **Spacing with no system.** 13px here and 7px there become the steps the page already uses (4, 8, 12, 16, 24, 32px). The gap inside a group stays smaller than the gap between groups, and the page keeps one left edge.
 - **A border faking depth, or a shadow on a flat row.** What floats over the page takes `box-shadow: var(--ui-panel-shadow)`; a border is for structure and state.
 - **Something hand-built that ships.** A bare `<label>` around an `Input` is a `Field`; a clickable `div` is a `Button`. They bring the label wiring, focus and press.
+- **A control stretched past its options.** A `SelectButton` or attached `ButtonGroup` across a whole column, its options bunched at the start and a dead strip after them, is broken. A grid cell or flex column stretches what you put in it: keep the control its own width (`justify-self: start`). Full width only when every segment grows with it.
 - **Numbers that jump as they change:** `font-variant-numeric: tabular-nums`.
 - **Text that breaks its box.** Wrap what identifies a thing (a name, a title). Truncate secondary text at the end, with the full value in a tooltip. A file name, path or ID whose end tells it apart truncates in the middle: `v-truncate.middle`. Never truncate a number, an amount or a date. "1 changes" is a bug: plural by count.
 - **Content that jumps when it loads:** `Skeleton` in the shape of what's coming.
