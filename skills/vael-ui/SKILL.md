@@ -12,7 +12,7 @@ metadata:
 A Vue 3 component library: 71 components, from buttons and form fields to overlays, data tables, drag-and-drop and gestures, plus composables, with one motion system you take over part by part. Two builds from one source: `vael-ui` (regular Vue) and `vael-ui/vapor` (Vue Vapor), same names, props and composables.
 
 **References.** The component and composable files are generated from the library's types and its docs site; if this page disagrees with one, that file is right. The guides are written by hand.
-[Components](./references/docs/_INDEX.md) · [Composables](./references/composables/_INDEX.md) · [Motion guide](./references/guides/motion.md) · [Motion recipes](./references/guides/recipes.md) (both read through `vael-motion`) · [Setup](./references/guides/setup.md) · [Auto import](./references/guides/auto-import.md) · [Styling & CSS variables](./references/guides/styling-and-layers.md) · [Design on the theme you have](./references/guides/design.md) · [Other exports](./references/guides/exports.md) (helpers, pure functions, injection keys, every type) · [Changelog](./references/guides/changelog.md)
+[Components](./references/docs/_INDEX.md) · [Composables](./references/composables/_INDEX.md) · [Motion guide](./references/guides/motion.md) · [Motion recipes](./references/guides/recipes.md) (both read through `vael-motion`) · [Setup](./references/guides/setup.md) · [Phones & PWA](./references/guides/phones-and-pwa.md) · [Auto import](./references/guides/auto-import.md) · [Styling & CSS variables](./references/guides/styling-and-layers.md) · [Design on the theme you have](./references/guides/design.md) · [Other exports](./references/guides/exports.md) (helpers, pure functions, injection keys, every type) · [Changelog](./references/guides/changelog.md)
 
 ## How to work with this skill
 
@@ -43,7 +43,7 @@ A Vue 3 component library: 71 components, from buttons and form fields to overla
 npm install vael-ui vue
 ```
 
-Vue `^3.5.0`. One build per app: `vael-ui` with `createApp`, or `vael-ui/vapor` (Vue `^3.6.0`, `createVaporApp`, the exact prerelease `vael-ui@0.6.0` is compiled against, `vue@3.6.0-rc.18`). Mount the hosts once, **inside** your `ConfigProvider`: `<Toaster />` for `toast()`, `<TooltipHost />` for `v-tooltip` and Progress segment tooltips, `<DialogHost />` for `openDialog()` and `confirmAction()`, `<PopoverHost />` for `openPopover()` and an anchored `confirmAction()`. Don't import `vael-ui/style.css`: each component loads its own CSS. Everything else (auto-import, a whole-app Vapor build and its tsconfig, Nuxt, plain Vite SSR, Tailwind, fonts, fields zooming on iOS) is in [Setup](./references/guides/setup.md); read it when you start an app or change how it builds.
+Vue `^3.5.0`. One build per app: `vael-ui` with `createApp`, or `vael-ui/vapor` (Vue `^3.6.0`, `createVaporApp`, the exact prerelease `vael-ui@0.6.0` is compiled against, `vue@3.6.0-rc.18`). Mount the hosts once, **inside** your `ConfigProvider`: `<Toaster />` for `toast()`, `<TooltipHost />` for `v-tooltip` and Progress segment tooltips, `<DialogHost />` for `openDialog()` and `confirmAction()`, `<PopoverHost />` for `openPopover()` and an anchored `confirmAction()`. Don't import `vael-ui/style.css`: each component loads its own CSS. Everything else (auto-import, a whole-app Vapor build and its tsconfig, Nuxt, plain Vite SSR, Tailwind, fonts) is in [Setup](./references/guides/setup.md); read it when you start an app or change how it builds. An app used on a phone or installed to a home screen also follows [Phones and installed apps](./references/guides/phones-and-pwa.md): `preventFocusZoom()`, the viewport meta, the status bar under an overlay, and filters as a sheet.
 
 ### 2. Pick the component
 
@@ -165,7 +165,7 @@ How often something is seen, and the units of each value, are in `vael-motion`. 
 
 `await settled()` after the interaction, or `<ConfigProvider :motion="false">` around the fixture. Named `v-animate` elements keep per-name state for the page load (`appear: 'once'`), so give a fixture's names a suffix the test owns.
 
-Before calling a screen done, look at it with the worst content it can get, not the demo's: the longest name and an email with no break, a missing optional field, an empty list, a count of 1 and of 1,284, and the page at its narrowest. What wraps, clips, squashes an avatar or pushes an action off the row is a bug. On a phone, see [Setup](./references/guides/setup.md).
+Before calling a screen done, look at it with the worst content it can get, not the demo's: the longest name and an email with no break, a missing optional field, an empty list, a count of 1 and of 1,284, and the page at its narrowest. What wraps, clips, squashes an avatar or pushes an action off the row is a bug. On a phone, see [Phones and installed apps](./references/guides/phones-and-pwa.md).
 
 ## Never ship
 

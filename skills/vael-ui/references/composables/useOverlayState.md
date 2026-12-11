@@ -1,6 +1,6 @@
 # useOverlayState
 
-Tells code outside vael-ui's overlays whether one is open. `isOpen` is `true` while any overlay is open: a Dialog, Drawer, BottomSheet, Popover, Menu, ContextMenu, Select or another picker, CommandPalette or Tour. `isModalOpen` is `true` while a modal one covers the page and makes the rest of it inert. A Dialog or Drawer inside a `container` covers only that box, so it counts as open but not as modal. `count` is how many overlays are open, so a Popover opened from inside a Drawer makes `2`. Tooltips, toasts, an Editable being edited and a Sortable drag aren't overlays and don't count. Use it to skip your own keyboard shortcuts while an overlay has the keyboard, to run one only while a single overlay is open, or to darken the browser's theme colour under a modal backdrop. It needs no component: call it in a plain module or store as well as in setup, and keep the result for the app's lifetime.
+Tells code outside vael-ui's overlays whether one is open. `isOpen` is `true` while any overlay is open: a Dialog, Drawer, BottomSheet, Popover, Menu, ContextMenu, Select or another picker, CommandPalette or Tour. `isModalOpen` is `true` while a modal one covers the page and makes the rest of it inert. A Dialog or Drawer inside a `container` covers only that box, so it counts as open but not as modal. `count` is how many overlays are open, so a Popover opened from inside a Drawer makes `2`. Tooltips, toasts, an Editable being edited and a Sortable drag aren't overlays and don't count. Use it to skip your own keyboard shortcuts while an overlay has the keyboard, to run one only while a single overlay is open, or to dim your own page chrome while a modal is up (the browser's theme colour is `useColorScheme`'s `themeColor`). It needs no component: call it in a plain module or store as well as in setup, and keep the result for the app's lifetime.
 
 ```ts
 import { useOverlayState } from 'vael-ui' // or 'vael-ui/vapor'
@@ -9,7 +9,6 @@ import { useOverlayState } from 'vael-ui' // or 'vael-ui/vapor'
 ## Example
 
 ```ts
-import { watchEffect } from 'vue'
 import { useOverlayState } from 'vael-ui'
 
 const { isOpen, isModalOpen, count } = useOverlayState()
@@ -20,10 +19,8 @@ window.addEventListener('keydown', (event) => {
   if (event.key === '/') openSearch()
 })
 
-watchEffect(() => {
-  const meta = document.querySelector('meta[name="theme-color"]')
-  meta?.setAttribute('content', isModalOpen.value ? '#0b0b0c' : '#ffffff')
-})
+// Your own fixed bar dims while a modal covers the page.
+// <header :class="{ dimmed: isModalOpen }">
 ```
 
 ## Parameters

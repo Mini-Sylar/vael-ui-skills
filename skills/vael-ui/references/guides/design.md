@@ -38,4 +38,4 @@ These change how the screen looks. On someone's design they are suggestions for 
 
 ## Before calling it done
 
-Look at it in light and in dark, with the worst content it can get and at its narrowest ([Test it](../../SKILL.md#6-test-it)), and on a phone ([Setup](./setup.md)). Then say in a line or two what you fixed and why, and what you noticed but left alone.
+Look at it in light and in dark, with the worst content it can get and at its narrowest ([Test it](../../SKILL.md#6-test-it)), and on a phone ([Phones and installed apps](./phones-and-pwa.md)). Then say in a line or two what you fixed and why, and what you noticed but left alone.

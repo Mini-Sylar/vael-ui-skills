@@ -1,6 +1,6 @@
 # useColorScheme
 
-Sets the root `data-theme` to `light` or `dark`; `system` follows the OS preference. Pass `persist` to save the choice in cookies, a store or `localStorage`. Vue restores a saved choice on mount, which can be after first paint, so the HTML head snippet restores the color mode, and an optional root font size, before paint. Every call in the browser shares one state, so two toggles never disagree. Pass `{ from: event }` as the second argument to `setMode` and the new scheme spreads in a circle from the click, as the example below and this site's header toggle do. It uses a View Transition, timed by the `--ui-duration-drawer` and `--ui-ease-drawer` tokens, so a theme or a ConfigProvider `spring` that changes them retimes it too. Browsers without View Transitions, reduced motion and a ConfigProvider with `motion: false` switch at once. Most apps want this one switch for the whole page. For one section with a switch of its own, such as a theme preview, pass `local: true` and give its `mode` to that section's `<ConfigProvider :color-scheme="mode">`.
+Sets the root `data-theme` to `light` or `dark`; `system` follows the OS preference. Pass `persist` to save the choice in cookies, a store or `localStorage`. Vue restores a saved choice on mount, which can be after first paint, so the HTML head snippet restores the color mode, and an optional root font size, before paint. Every call in the browser shares one state, so two toggles never disagree. Pass `{ from: event }` as the second argument to `setMode` and the new scheme spreads in a circle from the click, as the example below and this site's header toggle do. It uses a View Transition, timed by the `--ui-duration-drawer` and `--ui-ease-drawer` tokens, so a theme or a ConfigProvider `spring` that changes them retimes it too. Browsers without View Transitions, reduced motion and a ConfigProvider with `motion: false` switch at once. Most apps want this one switch for the whole page. For one section with a switch of its own, such as a theme preview, pass `local: true` and give its `mode` to that section's `<ConfigProvider :color-scheme="mode">`. On a phone, `themeColor` keeps the browser's toolbar, and an installed app's status bar, on the page's colour, darkening with a modal's backdrop: no overlay can cover that bar.
 
 ```ts
 import { useColorScheme } from 'vael-ui' // or 'vael-ui/vapor'
@@ -13,6 +13,8 @@ import { useColorScheme } from 'vael-ui'
 
 const { mode, resolvedMode, setMode } = useColorScheme({
   initial: 'system',
+  // The status bar follows the page, and darkens under a modal's backdrop.
+  themeColor: true,
   persist: {
     get: () => localStorage.getItem('theme'),
     set: (mode) => {
@@ -95,6 +97,7 @@ Name | Type | Description
 `persist` | `{ get: () => string \| null; set: (mode) => void }` | Saves and restores the choice. Without it, nothing is saved. `set` receives `null` for `'system'`.
 `motion` | `{ duration?; easing?; initial?: { new? }; exit?: { old? }; enter? } \| false` | Your own transition for every switch from this call, instead of the circle. `false` switches at once.
 `local` | `boolean` | A scheme of its own for one section, not the page: `<html>` is left alone. Pass `mode` to that section's ConfigProvider `colorScheme`; `'system'` follows the page.
+`themeColor` | `true \| MaybeRefOrGetter<string>` | Keeps every `theme-color` meta, the colour of the browser's toolbar and of an installed app's status bar, on this colour, darkened under an open Dialog, Drawer or BottomSheet as its backdrop fades. `true` takes the page's own background (`<body>`'s, else `<html>`'s); a string, ref or getter takes any CSS colour, `var()` included, such as the colour at the top of the current screen. The first call that passes it owns it; a `local` call ignores it.
 
 ## Returns
 

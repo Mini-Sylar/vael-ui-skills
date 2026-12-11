@@ -197,7 +197,7 @@ Built in, so add nothing for it: in a client-rendered app the provider keeps its
 Yours, because it happens before the app runs:
 
 - **The theme is there at the first render.** A constant, or a saved one read before `mount()` (synchronously, or awaited first). A theme fetched after mount shows the default, then swaps.
-- **The page colour before the app mounts.** `--ui-background` isn't set outside the provider, so a theme whose page isn't white flashes white. Put the same colours in `index.html`: `<style>html { background: #fff } @media (prefers-color-scheme: dark) { html:not([data-theme='light']) { background: #0d1117 } } html[data-theme='dark'] { background: #0d1117 }</style>`, and a `theme-color` meta per scheme.
+- **The page colour before the app mounts.** `--ui-background` isn't set outside the provider, so a theme whose page isn't white flashes white. Put the same colours in `index.html`: `<style>html { background: #fff } @media (prefers-color-scheme: dark) { html:not([data-theme='light']) { background: #0d1117 } } html[data-theme='dark'] { background: #0d1117 }</style>`, and a `theme-color` meta per scheme with the same colours. Once the app runs, `useColorScheme({ themeColor: true })` keeps those metas on the page's colour, through scheme switches and under a modal's backdrop; don't write them yourself.
 - **A saved light or dark choice** is set on `<html>` by a small script in the head: copy it from the [`useColorScheme` reference](../vael-ui/references/composables/useColorScheme.md).
 - **A custom font** is self-hosted and preloaded (`<link rel="preload" as="font" type="font/woff2" crossorigin>`), or the first paint is in the fallback.
 

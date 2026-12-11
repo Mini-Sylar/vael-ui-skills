@@ -34,7 +34,7 @@
 - [useTween](./useTween.md): A number that eases to each new value of its source, from wherever it is: a cart total, a percentage, a value you draw yourself.
 - [useScrollProgress](./useScrollProgress.md): Scroll progress as a ref from 0 to 1: the page's, or an element's way through the screen.
 - [useScrollLength](./useScrollLength.md): How far the page or a container can scroll, in px, as a ref.
-- [useScrollVelocity](./useScrollVelocity.md): How fast the page or a container scrolls, in px per second, as a ref; 0 once it stops.
+- [useScrollVelocity](./useScrollVelocity.md): How fast the page or a container scrolls, in px per second, as a ref.
 - [settled](./settled.md): Resolves once nothing vael-ui started is still animating, everywhere or on one element.
 - [useTabIndicator](./useTabIndicator.md): The sliding selection indicator behind Tabs, SelectButton, MenuList and Pagination.
 - [useHoverIndicator](./useHoverIndicator.md): The sliding hover and keyboard highlight behind vael-ui’s lists.
