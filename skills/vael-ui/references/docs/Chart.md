@@ -47,7 +47,7 @@ Set them on the component (its `class` or `ui.root`) or any element around it.
 
 Variable | Default | Description
 --- | --- | ---
-`--ui-chart-1` | `var(--ui-chart-accent, light-dark(#257de0, #338ced))` |
+`--ui-chart-1` | `var(--ui-primary)` |
 `--ui-chart-2` | `light-dark(#f47230, #e76624)` |
 `--ui-chart-3` | `light-dark(#00b894, #00a888)` |
 `--ui-chart-4` | `light-dark(#f2a600, #d28e05)` |
