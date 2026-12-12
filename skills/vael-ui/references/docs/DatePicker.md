@@ -52,7 +52,7 @@ Name | Type | Default | Description
 `formatOptions` | `Intl.DateTimeFormatOptions \| undefined` |  | `Intl.DateTimeFormat` options for the input text. Unset, the format follows `view`, `showTime` and `timeOnly`.
 `name` | `string \| undefined` |  | Renders a hidden `<input>` that mirrors the selection for form posts: `YYYY-MM-DD`, or `YYYY-MM-DDTHH:mm` with `showTime`, `HH:mm` with `timeOnly`, `YYYY-MM` or `YYYY` for a month or year `view`.
 `side` | `'top' \| 'right' \| 'bottom' \| 'left' \| undefined` | `'bottom'` | Which side of the trigger the panel opens on.
-`align` | `'start' \| 'end' \| 'center' \| undefined` | `'start'` | How the panel aligns against the trigger along that side.
+`align` | `'start' \| 'center' \| 'end' \| undefined` | `'start'` | How the panel aligns against the trigger along that side.
 `sideOffset` | `number \| undefined` | `8` | Gap between the trigger and the panel, in pixels.
 `alignOffset` | `number \| undefined` | `0` | Shifts the panel along the alignment axis, in pixels.
 `panelWidth` | `PanelWidth \| undefined` |  | The panel's width. Unset, it is the calendar's own; `'trigger'` makes it at least the field's width, and a width in px or any CSS length (`'20rem'`) sets it. The calendar fills it and its days grow.

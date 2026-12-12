@@ -18,7 +18,7 @@ Each `ui` key, its element and what sits inside it. Only the parts marked "takes
   - `clear` `<button>`
   - `chevron` `<span>`
 - `positioner` `<div>`: teleported to `body`, takes a plain scoped class
-  - `panel` `<div>`: takes a plain scoped class, gets your `class`, #item, #group-label
+  - `panel` `<div>`: takes a plain scoped class, gets your `class`, #item
     - `header` `<div>`: takes a plain scoped class, #header
     - `filter` `<div>`: takes a plain scoped class, #filter
       - (no `ui` key) `<FilterInput>`
@@ -27,7 +27,7 @@ Each `ui` key, its element and what sits inside it. Only the parts marked "takes
     - `list` `<div>`: takes a plain scoped class
       - `empty` `<div>`: takes a plain scoped class, #empty
       - `group` `<div>` `.ui-select-run`: takes a plain scoped class
-        - `groupLabel` `<div>`: takes a plain scoped class
+        - `groupLabel` `<div>`: takes a plain scoped class, #group-label
         - `option` `<div>`: takes a plain scoped class
     - `footer` `<div>`: takes a plain scoped class, #footer
 - (no `ui` key) `<input type="hidden">`: only when `!multiple`
@@ -52,7 +52,7 @@ Name | Type | Default | Description
 `virtualize` | `boolean \| SelectVirtualizeConfig \| undefined` |  | `true`/`false` forces virtualization on/off; an object also tunes `itemSize`/`overscan`. Unset, it auto-virtualizes past 100 items.
 `name` | `string \| undefined` |  | Renders hidden `<input>`(s) so a plain `<form>` post carries the selection, repeating `name` when `multiple`.
 `side` | `'top' \| 'right' \| 'bottom' \| 'left' \| undefined` | `'bottom'` | Which side of the trigger the panel opens on.
-`align` | `'start' \| 'end' \| 'center' \| undefined` | `'start'` | How the panel aligns against the trigger along that side.
+`align` | `'start' \| 'center' \| 'end' \| undefined` | `'start'` | How the panel aligns against the trigger along that side.
 `sideOffset` | `number \| undefined` | `8` | Gap between the trigger and the panel, in pixels.
 `alignOffset` | `number \| undefined` | `0` | Shifts the panel along the alignment axis, in pixels.
 `closeOnEsc` | `boolean \| undefined` | `true` | Escape key closes the panel.

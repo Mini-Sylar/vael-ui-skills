@@ -58,6 +58,17 @@ See the [Motion guide](../guides/motion.md) for what each key does.
 
 ## AccordionItem
 
+### Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `item` `<div>`: root, takes a plain scoped class, gets your `class`
+  - `header` `<component :is="headingTag()">`
+    - `trigger` `<button>`: #trigger
+      - `chevron` `<svg>`
+  - `panel` `<div>`
+    - `body` `<div>`: #default
+
 ### Props
 
 Name | Type | Default | Description

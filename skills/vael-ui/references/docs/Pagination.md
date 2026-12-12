@@ -34,7 +34,7 @@ Name | Type | Default | Description
 --- | --- | --- | ---
 `total` | `number` |  | Total item count across all pages, not the current page's row count.
 `pageSizeOptions` | `number[] \| undefined` |  | Page-size `<Select>` options. Omit it to hide the dropdown.
-`siblingCount` | `number \| undefined` | `1` | Page-number buttons to show on each side of the current page before an ellipsis.
+`siblingCount` | `number \| undefined` | `1` | Page-number buttons to show on each side of the current page before an ellipsis; fewer while the row is too wide for its container.
 `motion` | `PaginationMotion \| undefined` | `true` | How it moves: its appearance, button by button (`{ initial: { button: { opacity: 0, y: 4 } }, stagger: 0.03 }`), over `root`, `button` and the current page's `indicator`. `spring` retimes the indicator; `move` hands its moves to your own animation. `false` skips the indicator's built-in sliding; animate the exposed `indicatorEl` and `labelsEl` yourself.
 `ui` | `Partial<{ root: UiPartValue; list: UiPartValue; button: UiPartValue; ellipsis: UiPartValue; sizeSelect: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
 `page` | `number \| undefined` | `1` | Current page, 1-based.

@@ -23,14 +23,14 @@ Each `ui` key, its element and what sits inside it. Only the parts marked "takes
 Name | Type | Default | Description
 --- | --- | --- | ---
 `items` | `readonly MenuEntry<T>[]` |  | Dropdown rows, in the same shape as Menu's `items`.
-`variant` | `'primary' \| 'secondary' \| 'outline' \| 'ghost' \| 'link' \| 'text' \| 'danger' \| undefined` | `'primary'` | Visual style of both buttons.
+`variant` | `'primary' \| 'link' \| 'text' \| 'secondary' \| 'outline' \| 'ghost' \| 'danger' \| undefined` | `'primary'` | Visual style of both buttons.
 `size` | `'sm' \| 'md' \| 'lg' \| undefined` | `'md'` | Size of both buttons.
 `unified` | `boolean \| undefined` | `false` | Joins the two buttons into one surface, without the thin line between them.
 `disabled` | `boolean \| undefined` | `false` | Disables both buttons and blocks interaction.
 `loading` | `boolean \| "auto" \| undefined` | `'auto'` | Forwarded to the main action Button only.
 `triggerLabel` | `string \| undefined` |  | `aria-label` for the chevron button; uses the localized "More actions" when unset.
 `side` | `'top' \| 'right' \| 'bottom' \| 'left' \| undefined` |  | Which side of the trigger the panel opens on.
-`align` | `'start' \| 'end' \| 'center' \| undefined` |  | How the panel aligns against the trigger along that side.
+`align` | `'start' \| 'center' \| 'end' \| undefined` |  | How the panel aligns against the trigger along that side.
 `sideOffset` | `number \| undefined` |  | Gap between the trigger and the panel, in pixels.
 `alignOffset` | `number \| undefined` |  | Shifts the panel along the alignment axis, in pixels.
 `closeOnEsc` | `boolean \| undefined` |  | Escape key closes the panel.

@@ -56,7 +56,7 @@ Name | Type | Default | Description
 `variant` | `"outline" \| "ghost" \| undefined` | `'outline'` | `'ghost'` drops the trigger's border and background, for a select inline in a row or toolbar; the chevron stays (hide it with `ui.chevron`).
 `name` | `string \| undefined` |  | Renders hidden inputs so a plain `<form>` post carries the selection.
 `side` | `'top' \| 'right' \| 'bottom' \| 'left' \| undefined` | `'bottom'` | Which side of the trigger the panel opens on.
-`align` | `'start' \| 'end' \| 'center' \| undefined` | `'start'` | How the panel aligns against the trigger along that side.
+`align` | `'start' \| 'center' \| 'end' \| undefined` | `'start'` | How the panel aligns against the trigger along that side.
 `sideOffset` | `number \| undefined` | `8` | Gap between the trigger and the panel, in pixels.
 `alignOffset` | `number \| undefined` | `0` | Shifts the panel along the alignment axis, in pixels.
 `panelWidth` | `PanelWidth \| undefined` |  | The first level's width. Unset, it fits its rows and is at least as wide as the field, up to 16rem, so the next level opens close by. `'trigger'` makes it at least the field's full width; a width in px or any CSS length (`'20rem'`) sets it. The levels opening beside it keep their own width.

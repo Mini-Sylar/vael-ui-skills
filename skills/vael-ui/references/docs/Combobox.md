@@ -22,12 +22,12 @@ Each `ui` key, its element and what sits inside it. Only the parts marked "takes
     - `clear` `<button>`
     - `chevron` `<button>`
 - `positioner` `<div>`: teleported to `body`, takes a plain scoped class
-  - `panel` `<div>`: takes a plain scoped class, gets your `class`, #group-label
+  - `panel` `<div>`: takes a plain scoped class, gets your `class`
     - `header` `<div>`: takes a plain scoped class, #header
     - `list` `<div>`: takes a plain scoped class
       - `empty` `<div>`: takes a plain scoped class, #empty
       - `group` `<div>` `.ui-select-run`: takes a plain scoped class
-        - `groupLabel` `<div>`: takes a plain scoped class
+        - `groupLabel` `<div>`: takes a plain scoped class, #group-label
         - `option` `<div>`: takes a plain scoped class
     - into its `#item`: #create
       - `createIcon` `<svg>`: takes a plain scoped class
@@ -59,7 +59,7 @@ Name | Type | Default | Description
 `tabBehavior` | `'select' \| 'create' \| undefined` |  | What Tab commits before focus moves on. `'select'`: the highlighted row, once you type or move the highlight with the keyboard. `'create'` (`allowCustom` only): the typed text, or the item it names. Tab always moves focus on; with `multiple`, Enter commits and keeps it, for the next tag.
 `openOnFocus` | `boolean \| undefined` |  | Opens the panel on focus, before you type. Unset means on; set `false` to require typing first.
 `side` | `'top' \| 'right' \| 'bottom' \| 'left' \| undefined` | `'bottom'` | Which side of the input the panel opens on.
-`align` | `'start' \| 'end' \| 'center' \| undefined` | `'start'` | How the panel aligns against the input along that side.
+`align` | `'start' \| 'center' \| 'end' \| undefined` | `'start'` | How the panel aligns against the input along that side.
 `sideOffset` | `number \| undefined` | `8` | Gap between the input and the panel, in pixels.
 `alignOffset` | `number \| undefined` | `0` | Shifts the panel along the alignment axis, in pixels.
 `closeOnEsc` | `boolean \| undefined` | `true` | Escape key closes the panel (and reverts uncommitted typing).

@@ -41,7 +41,7 @@ Name | Type | Default | Description
 `hintPlacement` | `"inline" \| "none" \| "popover" \| undefined` | `'popover'` | Where the requirements hint renders. `'none'` disables it outright.
 `motion` | `PasswordInputMotion \| undefined` | `true` | How it moves: its appearance (`{ initial: { root: { opacity: 0, y: 4 } } }`) and its states (`{ states: { invalid: { root: { x: [0, -6, 6, 0] } } } }`). The inline `hint` is a part; the popover one is not. `false` skips the inline hint's enter/exit transition.
 `side` | `'top' \| 'right' \| 'bottom' \| 'left' \| undefined` |  | Which side of the input the hint appears on, in both `'popover'` and `'inline'` mode. Inline defaults to `'bottom'`.
-`align` | `'start' \| 'end' \| 'center' \| undefined` |  | How the hint aligns against the input along that side, in both `'popover'` and `'inline'` mode. Inline defaults to `'start'`.
+`align` | `'start' \| 'center' \| 'end' \| undefined` |  | How the hint aligns against the input along that side, in both `'popover'` and `'inline'` mode. Inline defaults to `'start'`.
 `sideOffset` | `number \| undefined` |  | Gap between the input and the hint popover, in pixels. Popover mode only.
 `alignOffset` | `number \| undefined` |  | Shifts the hint popover along the alignment axis, in pixels. Popover mode only.
 `panelWidth` | `PanelWidth \| undefined` |  | The hint popover's width: `'trigger'` for at least the input's width, or a width in px or any CSS length (`'20rem'`). Unset, it fits its rules, up to 16rem. Popover mode only.

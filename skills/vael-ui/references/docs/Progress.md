@@ -32,6 +32,7 @@ Set them on the component (its `class` or `ui.root`) or any element around it.
 Variable | Default | Description
 --- | --- | ---
 `--ui-progress-color` | several, by variant or state |
+`--ui-progress-dir` | `-100%` |
 `--ui-progress-ring-size` | several, by variant or state |
 
 ## Props

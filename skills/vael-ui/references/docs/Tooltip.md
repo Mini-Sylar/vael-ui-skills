@@ -31,7 +31,7 @@ Name | Type | Default | Description
 --- | --- | --- | ---
 `triggerEl` | `TriggerRef` |  | External trigger ref: a raw element or a component that exposes `el`.
 `side` | `'top' \| 'right' \| 'bottom' \| 'left' \| undefined` | `'top'` | Which side of the trigger the tooltip opens on.
-`align` | `'start' \| 'end' \| 'center' \| undefined` | `'center'` | How the tooltip aligns against the trigger along that side.
+`align` | `'start' \| 'center' \| 'end' \| undefined` | `'center'` | How the tooltip aligns against the trigger along that side.
 `sideOffset` | `number \| undefined` | `8` | Gap between the trigger and the tooltip, in pixels.
 `alignOffset` | `number \| undefined` | `0` | Shifts the tooltip along the alignment axis, in pixels.
 `follow` | `boolean \| undefined` | `false` | While open, the tooltip tracks a mouse or pen along the trigger's edge, clamped to it, in place of `align` and `alignOffset`: for a wide trigger, such as a timeline bar.

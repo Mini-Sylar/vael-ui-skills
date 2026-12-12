@@ -6,6 +6,16 @@ A tri-state toggle for a single yes/no/indeterminate choice.
 import { Checkbox } from 'vael-ui' // or 'vael-ui/vapor'
 ```
 
+## Parts
+
+Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
+
+- `root` `<label>`: root, takes a plain scoped class, gets your `class`
+  - (no `ui` key) `<input type="checkbox">` `.ui-checkbox-input`
+  - `box` `<span>`: #indicator
+    - `check` `<svg>`
+  - `label` `<span>`: #default
+
 ## Props
 
 Name | Type | Default | Description

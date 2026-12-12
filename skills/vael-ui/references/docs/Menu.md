@@ -48,7 +48,7 @@ Name | Type | Default | Description
 `items` | `readonly MenuEntry<T>[] \| undefined` |  | Data-driven rows. Ignored when the default slot renders custom markup instead.
 `triggerEl` | `TriggerRef` |  | External ref for a trigger that can't live in the `#trigger` slot.
 `side` | `'top' \| 'right' \| 'bottom' \| 'left' \| undefined` | `'bottom'` | Which side of the trigger the panel opens on.
-`align` | `'start' \| 'end' \| 'center' \| undefined` | `'start'` | How the panel aligns against the trigger along that side.
+`align` | `'start' \| 'center' \| 'end' \| undefined` | `'start'` | How the panel aligns against the trigger along that side.
 `sideOffset` | `number \| undefined` | `8` | Gap between the trigger and the panel, in pixels.
 `alignOffset` | `number \| undefined` | `0` | Shifts the panel along the alignment axis, in pixels.
 `closeOnEsc` | `boolean \| undefined` | `true` | Escape key closes the panel.
@@ -95,7 +95,7 @@ Name | Type | Description
 `positionerEl` | `HTMLElement \| null` | Positioning wrapper around the panel (null while closed).
 `listEl` | `HTMLElement \| null` | Item list element (null while closed).
 `highlightEl` | `HTMLElement \| null` | The hover and keyboard highlight, sliding between rows (null while closed). Under a ConfigProvider with `motion: false` it moves at once, for your own animation.
-`placement` | `Placement` | Resolved placement after flipping, e.g. `'bottom-start'`.
+`placement` | `string` | Resolved placement after flipping, e.g. `'bottom-start'`.
 `positionerStyle` | `Record<string, string>` | Inline positioning style applied to the positioner.
 `isClosing` | `boolean` | `true` while a `beforeClose` close is pending.
 `open` | `() => void` | Opens the menu.
