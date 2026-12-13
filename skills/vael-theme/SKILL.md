@@ -50,16 +50,22 @@ vael-ui's default theme is a finished design, and an app with no `theme` is comp
 
 A theme is a plain object you own. Its keys are typed, its values are CSS. There is nothing else to learn.
 
-```vue
-<script setup lang="ts">
-import { ConfigProvider } from 'vael-ui'
+```ts
+// theme.ts
 import type { UiTheme } from 'vael-ui'
 
 // The request: "use our green, #0a7d4f, and square the corners". Two keys, nothing else.
-const theme = {
+export const theme = {
   primary: '#0a7d4f',
   radius: '0px',
 } satisfies UiTheme
+```
+
+```vue
+<!-- App.vue -->
+<script setup lang="ts">
+import { ConfigProvider } from 'vael-ui'
+import { theme } from './theme'
 </script>
 
 <template>
@@ -67,7 +73,9 @@ const theme = {
 </template>
 ```
 
-Write `satisfies UiTheme`, not `: UiTheme`: a typo in a key then fails `vue-tsc`, and the object keeps its own shape.
+Write `satisfies UiTheme`, not `: UiTheme`: a typo in a key then fails `vue-tsc`, and the object keeps its own shape. A theme of only seeds (`primary`, `danger`, `success`, `warning`, `info`, `radius`, `fontSize`) adds no JavaScript, so most rebrands stop here.
+
+Any other key (colours, `dark`, `vars`, parts) needs about 12 KB more, loaded the first time a theme uses it. In an app that renders only in the browser, wrap that theme in `defineTheme()` from `vael-ui`, so the code arrives with the app and the first paint doesn't wait: `export const theme = defineTheme({ primary: '#0a7d4f', surface: '#f6f8fa' })`. It returns the same object, typed the same way. With server rendering, or a theme of seeds alone, leave it out.
 
 A piece you reuse across parts (a bevel, a focus ring) is a constant of its own: write `satisfies PartStyle` on it too (`import type { PartStyle } from 'vael-ui'`). Without it, `position: 'absolute'` widens to `string` and fails where the part reads it.
 
@@ -196,6 +204,7 @@ Built in, so add nothing for it: in a client-rendered app the provider keeps its
 
 Yours, because it happens before the app runs:
 
+- **In a browser-only app, a theme beyond seeds is wrapped in `defineTheme()`** (see [the object](#the-object)). Without it the provider's content waits, hidden, for a download on the first visit, and development logs a hint. Seeds alone, or server rendering, don't need it.
 - **The theme is there at the first render.** A constant, or a saved one read before `mount()` (synchronously, or awaited first). A theme fetched after mount shows the default, then swaps.
 - **The page colour before the app mounts.** `--ui-background` isn't set outside the provider, so a theme whose page isn't white flashes white. Put the same colours in `index.html`: `<style>html { background: #fff } @media (prefers-color-scheme: dark) { html:not([data-theme='light']) { background: #0d1117 } } html[data-theme='dark'] { background: #0d1117 }</style>`, and a `theme-color` meta per scheme with the same colours. Once the app runs, `useColorScheme({ themeColor: true })` keeps those metas on the page's colour, through scheme switches and under a modal's backdrop; don't write them yourself.
 - **A saved light or dark choice** is set on `<html>` by a small script in the head: copy it from the [`useColorScheme` reference](../vael-ui/references/composables/useColorScheme.md).
@@ -251,7 +260,7 @@ A shape inside a rounded shape shares its centre of curvature: **outer radius = 
 
 ## Check before you finish
 
-1. `vue-tsc` passes with `satisfies UiTheme`.
+1. `vue-tsc` passes: the theme is `satisfies UiTheme`, or `defineTheme()` when a browser-only app's theme goes beyond seeds.
 2. Look at it in light and in dark, with real content: fields filled in, a select open, a dialog open, a disabled and an invalid control.
 3. Body text against `surface` and `background` reaches 4.5:1; `primary` against its own text does too.
 4. Keyboard focus is still visible on every control you restyled.

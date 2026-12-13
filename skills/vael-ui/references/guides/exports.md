@@ -8,6 +8,7 @@ Three kinds of export are not for app code, and are marked **internal** below: t
 
 | Export | What it does |
 | --- | --- |
+| `defineTheme(theme)` | Returns the theme as written, typed `UiTheme`, and loads the code that writes colours, `dark`, `vars` and component parts with your app. In an app rendered only in the browser, a theme with those keys then paints on the first render instead of waiting for a download. Unused, it isn't bundled. |
 | `generateThemeCss(theme, scope = ':root')` | Turns a `UiTheme` (seed colours) into a `--ui-*` override block as a CSS string, for server-rendered or static theming without a `ConfigProvider`. Each colour sets one token and derives `-hover` and `-contrast` from it. |
 | `askGuard(guard, context)` | Asks a `before-close` guard: resolves `true` to close, `false` to stay open. For a component of your own with the same guard. |
 | `closeContext(reason, extra?)` | Builds the context a guard receives for a `reason`; `extra` carries a gesture's `progress` and `velocity`. |
