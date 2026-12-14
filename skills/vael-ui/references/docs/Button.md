@@ -45,6 +45,7 @@ Variable | Default | Description
 `--ui-button-press-scale` | several, by variant or state | `--ui-button-press-scale` sets how far a press shrinks the button, less on a `block` one so a wide button moves only a few pixels.
 `--ui-button-border` | several, by variant or state |
 `--ui-button-bg` | several, by variant or state |
+`--ui-button-px` | several, by size | `--ui-button-px` sets the padding on a label's side; an icon's side gets 2px less, as its glyph's own inset reads as space.
 
 ## Props
 
