@@ -13,7 +13,7 @@ Each `ui` key, its element and what sits inside it. Only the parts marked "takes
 
 Name | Type | Default | Description
 --- | --- | --- | ---
-`placeholder` | `string \| undefined` | `'Click to edit'` | Shown in the preview when the text is empty, and in the input.
+`placeholder` | `string \| undefined` | `'Click to edit'` | Shown in the preview when the text is empty, and in the input. Translated as `editable.placeholder`.
 `activationMode` | `"focus" \| "click" \| "dblclick" \| undefined` | `'click'` | What opens the input: a click, a double click, or focus arriving.
 `submitMode` | `"enter" \| "none" \| "both" \| "blur" \| undefined` | `'both'` | What saves the edit: Enter, leaving the input, either, or only `submit()`. Leaving the input otherwise cancels.
 `selectOnFocus` | `boolean \| undefined` | `true` | Selects the text when the input opens, so typing replaces it.

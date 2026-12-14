@@ -66,7 +66,7 @@ Name | Type | Default | Description
 `panelWidth` | `PanelWidth \| undefined` | `'trigger'` | The panel's width. `'trigger'` matches the field (at least 12rem); a width in px or any CSS length (`'20rem'`) sets it.
 `motion` | `SelectMotion \| undefined` | `true` | How it moves. `false` skips all of it: the panel opening, the list easing to its new height as you search, the clear button and the chips. An object moves the panel your way, like Popover's: values for the `panel` part, `{ spring }`, or `enter` / `leave` hooks. `chips` does the same for the chips (`{ chips: { initial: { chip: { opacity: 0, y: 4 } } } }`).
 `filter` | `SelectFilter<T> \| undefined` |  | Adds a search box to the panel. `true` matches labels ignoring case and accents, a function matches your way, `false` leaves filtering to you via `v-model:query`.
-`filterPlaceholder` | `string \| undefined` | `'Search...'` | Placeholder for the search box.
+`filterPlaceholder` | `string \| undefined` | `'Search…'` | Placeholder and accessible name of the search box. Translated as `select.search`.
 `ui` | `Partial<{ trigger: UiPartValue; value: UiPartValue; positioner: UiPartValue; panel: UiPartValue; header: UiPartValue; filter: UiPartValue; list: UiPartValue; option: UiPartValue; group: UiPartValue; groupLabel: UiPartValue; empty: UiPartValue; footer: UiPartValue; start: UiPartValue; end: UiPartValue; clear: UiPartValue; chevron: UiPartValue; filterIcon: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
 `query` | `string \| undefined` | `''` | Search box text. Clears when the panel closes.
 `open` | `boolean \| undefined` | `false` | Whether the panel is open.

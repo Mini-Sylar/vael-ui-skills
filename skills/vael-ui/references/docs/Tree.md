@@ -46,8 +46,8 @@ Name | Type | Default | Description
 `selectionMode` | `'multiple' \| 'checkbox' \| 'single' \| undefined` | `'single'` | `'single'`: a click replaces the selection. `'multiple'`: a click toggles that node only. `'checkbox'`: checkboxes with cascading parent/child toggles.
 `selectableFolders` | `boolean \| undefined` | `true` | `false` makes folders unselectable, so only leaves can become the value. No effect in `selectionMode="checkbox"`, which only puts leaves in the model.
 `filterable` | `boolean \| undefined` | `true` | Shows a built-in label search box above the tree and expands the ancestors of any match.
-`filterPlaceholder` | `string \| undefined` | `'Search...'` | Placeholder and accessible label for the filter box.
-`emptyText` | `string \| undefined` | `'No results found'` | Text shown when no rows are visible (empty `items` or no filter matches).
+`filterPlaceholder` | `string \| undefined` | `'Search…'` | Placeholder and accessible name of the filter box. Translated as `tree.search`.
+`emptyText` | `string \| undefined` | `'No results found'` | Text shown when no rows are visible (empty `items` or no filter matches). Translated as `tree.empty`.
 `motion` | `TreeMotion \| undefined` | `true` | How it moves: its appearance, row by row (`{ initial: { node: { opacity: 0, x: -4 } }, stagger: 0.03 }`), over `list`, `node`, `chevron` and `label`. `false` skips all built-in motion (row transitions, chevron rotation, cross-folder moves and the list easing to its new height as you search).
 `indicatorGroup` | `string \| false \| undefined` | `'tree'` | Lists with the same name share one highlight: hover and the selected row glide from one list into the next. By default Trees share one with each other; give MenuLists the same name to join a sidebar's lists, or `false` to keep the highlight in this tree.
 `forceMount` | `boolean \| undefined` | `false` | Keeps collapsed folders' children mounted (`v-show` plus `data-state`) so you can animate expand/collapse yourself instead of using the built-in transition.

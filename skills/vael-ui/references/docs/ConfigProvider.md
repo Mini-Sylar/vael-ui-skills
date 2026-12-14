@@ -8,7 +8,7 @@ import { ConfigProvider } from 'vael-ui' // or 'vael-ui/vapor'
 
 ## Notes
 
-With `i18n`, built-in strings come from your catalog under `uiKit.*`; a missing key keeps the English default. Keys added in 0.4.7: `uiKit.pagination.pageSize` ("Rows per page"), `uiKit.dataTable.loading` ("Loading…"), `uiKit.slider.minimum` ("Minimum") and `uiKit.slider.maximum` ("Maximum"). Keys added in 0.4.8: `uiKit.calendar.previousMonth` ("Previous month"), `uiKit.calendar.nextMonth` ("Next month"), `uiKit.calendar.previousYear` ("Previous year"), `uiKit.calendar.nextYear` ("Next year"), `uiKit.calendar.previousYears` ("Previous years") and `uiKit.calendar.nextYears` ("Next years"). The docs' I18n keys guide lists every key.
+With `i18n`, built-in strings come from your catalog under `uiKit.*`; a missing key keeps the English default. Every key is in the exported `defaultMessages` (flatten it under `uiKit` to seed a locale file), and the docs' I18n keys guide prints the same list to copy. A prop you set on one instance, such as `filterPlaceholder`, still wins over its message.
 
 ## Props
 

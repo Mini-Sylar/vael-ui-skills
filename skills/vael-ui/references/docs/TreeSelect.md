@@ -39,8 +39,8 @@ Name | Type | Default | Description
 `size` | `"sm" \| "md" \| "lg" \| undefined` | `'md'` | Trigger size.
 `variant` | `"outline" \| "ghost" \| undefined` | `'outline'` | `'ghost'` drops the trigger's border and background, for a select inline in a row or toolbar; the chevron stays (hide it with `ui.chevron`).
 `filterable` | `boolean \| undefined` | `true` | Shows the built-in label search box atop the panel, auto-expanding ancestors of any match. `false` removes it entirely.
-`filterPlaceholder` | `string \| undefined` | `'Search...'` | Placeholder for the search box.
-`emptyText` | `string \| undefined` | `'No results found'` | Text shown when no nodes match the search or `items` is empty.
+`filterPlaceholder` | `string \| undefined` | `'Search…'` | Placeholder and accessible name of the search box. Translated as `treeSelect.search`.
+`emptyText` | `string \| undefined` | `'No results found'` | Text shown when no nodes match the search or `items` is empty. Translated as `treeSelect.empty`.
 `expandOnRowClick` | `boolean \| undefined` | `false` | Clicking a folder row also toggles its expansion, not only the chevron. The click still selects the row unless `selectableFolders` is `false`.
 `stickyScroll` | `boolean \| undefined` | `false` | Pins each expanded ancestor's row to the top of the panel while its children scroll past, VS Code-style. Nested rows keep their folder context in view.
 `scrollFade` | `boolean \| undefined` | `true` | Fades the panel's top and bottom edges while there are more rows past them. With `stickyScroll`, only the bottom fades, so pinned rows stay solid.
