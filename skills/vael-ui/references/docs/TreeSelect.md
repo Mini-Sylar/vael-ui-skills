@@ -31,7 +31,7 @@ Name | Type | Default | Description
 --- | --- | --- | ---
 `items` | `readonly T[]` |  | Tree data: nodes with `value`, `label` and optional `children`.
 `placeholder` | `string \| undefined` |  | Text shown in the trigger while nothing is selected.
-`selectionMode` | `'multiple' \| 'single' \| 'checkbox' \| undefined` | `'single'` | `'single'`: a click replaces the selection and closes the panel. `'multiple'`: a click toggles that node only. `'checkbox'`: checkboxes with cascading parent/child toggles.
+`selectionMode` | `'multiple' \| 'checkbox' \| 'single' \| undefined` | `'single'` | `'single'`: a click replaces the selection and closes the panel. `'multiple'`: a click toggles that node only. `'checkbox'`: checkboxes with cascading parent/child toggles.
 `selectableFolders` | `boolean \| undefined` | `true` | `false` makes folders unselectable, so only leaves can become the value. No effect in `'checkbox'` mode, which puts only leaves in the model.
 `disabled` | `boolean \| undefined` | `false` | Disables the trigger and blocks interaction.
 `clearable` | `boolean \| undefined` | `false` | Shows a clear button once something is selected.
@@ -62,6 +62,7 @@ Name | Type | Default | Description
 `modelValue` | `string \| number \| (string \| number)[] \| null \| undefined` | `null` | Selected value, or an array of values outside `'single'` mode.
 `open` | `boolean \| undefined` | `false` | Whether the panel is open.
 `query` | `string \| undefined` | `''` | Search box text.
+`form` | `string \| undefined` |  | The `id` of the `<form>` the control belongs to, when it sits outside it.
 `node` | `T \| T[] \| null \| undefined` | `null` | Selected node object(s), shaped like the model. It mirrors the model, so writes to it don't stick.
 
 ## Slots
@@ -82,12 +83,12 @@ Name | Type | Description
 Name | Type | Description
 --- | --- | ---
 `select` | `[node: T]` | Fires when you pick or toggle a node.
-`open-change` | `[value: boolean, details: PopoverOpenChangeDetails]` | Fires before the panel closes; `details.cancel()` keeps it open.
-`change` | `[value: string \| number \| (string \| number)[] \| null]` | Fires when you change the selection, including clear.
-`expand-change` | `[value: string \| number, expanded: boolean]` | Fires when a node expands or collapses, except during filter-driven auto-expansion.
 `update:modelValue` | `[value: string \| number \| (string \| number)[] \| null]` | Fires when `modelValue` changes (`v-model`).
+`open-change` | `[value: boolean, details: PopoverOpenChangeDetails]` | Fires before the panel closes; `details.cancel()` keeps it open.
 `update:open` | `[value: boolean]` | Fires when `open` changes (`v-model:open`).
+`change` | `[value: string \| number \| (string \| number)[] \| null]` | Fires when you change the selection, including clear.
 `update:query` | `[value: string]` | Fires when `query` changes (`v-model:query`).
+`expand-change` | `[value: string \| number, expanded: boolean]` | Fires when a node expands or collapses, except during filter-driven auto-expansion.
 `update:node` | `[value: T \| T[] \| null]` | Fires when `node` changes (`v-model:node`).
 
 ## Exposed

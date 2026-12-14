@@ -84,12 +84,12 @@ Name | Type | Description
 Name | Type | Description
 --- | --- | ---
 `reach-end` | `[]` | Virtualized only: fires near the end of `data`, to fetch the next page.
+`update:page` | `[value: number]` | Fires when `page` changes (`v-model:page`).
 `update:selection` | `[rows: T[]]` | Fires when the selection changes, with the resolved row objects (not raw keys).
 `row-click` | `[row: T]` | Fires when you click a row anywhere outside its interactive descendants.
 `reach-start` | `[]` | Virtualized only: fires when the rendered window nears the start of `data`, so you can fetch the previous page.
 `column-reorder` | `[order: (keyof T)[]]` | Fires when a column drag commits, with the new `field` order.
 `drop-error` | `[error: unknown, details: SortableDropDetails]` | Fires when `beforeDrop` throws or rejects during a column reorder, after DataTable reverts the move.
-`update:page` | `[value: number]` | Fires when `page` changes (`v-model:page`).
 `update:sort` | `[value: { field: keyof T \| null; dir: "desc" \| "asc" \| null; }]` | Fires when `sort` changes (`v-model:sort`).
 `update:columnOrder` | `[value: (keyof T)[]]` | Fires when `columnOrder` changes (`v-model:columnOrder`).
 

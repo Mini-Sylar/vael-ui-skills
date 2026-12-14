@@ -23,7 +23,7 @@ Each `ui` key, its element and what sits inside it. Only the parts marked "takes
 Name | Type | Default | Description
 --- | --- | --- | ---
 `items` | `readonly MenuEntry<T>[]` |  | Dropdown rows, in the same shape as Menu's `items`.
-`variant` | `'primary' \| 'link' \| 'text' \| 'secondary' \| 'outline' \| 'ghost' \| 'danger' \| undefined` | `'primary'` | Visual style of both buttons.
+`variant` | `'text' \| 'primary' \| 'link' \| 'secondary' \| 'outline' \| 'ghost' \| 'danger' \| undefined` | `'primary'` | Visual style of both buttons.
 `size` | `'sm' \| 'md' \| 'lg' \| undefined` | `'md'` | Size of both buttons.
 `unified` | `boolean \| undefined` | `false` | Joins the two buttons into one surface, without the thin line between them.
 `disabled` | `boolean \| undefined` | `false` | Disables both buttons and blocks interaction.

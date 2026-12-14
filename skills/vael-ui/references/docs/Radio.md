@@ -29,6 +29,7 @@ Name | Type | Default | Description
 `description` | `string \| undefined` |  | Secondary line under the label.
 `motion` | `RadioMotion \| undefined` | `true` | How it moves: its appearance (`{ initial: { control: { opacity: 0, scale: 0.8 } } }`) and its states, like `checked` or `invalid` (`{ states: { checked: { control: { scale: '1.1' } } } }`). `false` turns its own animation off, built-in transitions too; animate the exposed `controlEl`/`dotEl` yourself.
 `ui` | `Partial<{ root: UiPartValue; frame: UiPartValue; control: UiPartValue; dot: UiPartValue; text: UiPartValue; label: UiPartValue; description: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
+`form` | `string \| undefined` |  | The `id` of the `<form>` the control belongs to, when it sits outside it.
 
 ## Slots
 

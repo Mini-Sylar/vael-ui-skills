@@ -38,6 +38,7 @@ Name | Type | Default | Description
 `motion` | `RatingMotion \| undefined` | `true` | How it moves: its appearance, star by star (`{ initial: { item: { opacity: 0, scale: 0.6 } }, stagger: 0.04 }`), and its states (`{ states: { disabled: { root: { opacity: 0.5 } } } }`). `false` turns its own animation off, the built-in fill sweep and commit pop too.
 `ui` | `Partial<{ root: UiPartValue; item: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
 `modelValue` | `number \| undefined` | `0` | Current rating; `0` means unrated.
+`form` | `string \| undefined` |  | The `id` of the `<form>` the control belongs to, when it sits outside it.
 
 ## Slots
 

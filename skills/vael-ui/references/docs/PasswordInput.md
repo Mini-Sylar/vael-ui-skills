@@ -38,7 +38,7 @@ Name | Type | Default | Description
 `autocomplete` | `string \| undefined` |  | Tells password managers what this field is. Defaults to `'new-password'` when the field shows requirements (`rules` or `#hint`), so the phone offers a strong password, and to `'current-password'` otherwise, so a saved one fills in. Set it for a case that reads otherwise, like a sign-up form without rules.
 `revealable` | `boolean \| undefined` | `true` | `false` hides the reveal toggle, for forms that must never show the password in plain text.
 `rules` | `PasswordRule[] \| undefined` |  | Requirement checks (`{ label, test }`) for the hint checklist and the `#hint` slot's `results`. There are no built-in rules; without `rules` or `#hint`, the hint doesn't render.
-`hintPlacement` | `"inline" \| "none" \| "popover" \| undefined` | `'popover'` | Where the requirements hint renders. `'none'` disables it outright.
+`hintPlacement` | `"none" \| "inline" \| "popover" \| undefined` | `'popover'` | Where the requirements hint renders. `'none'` disables it outright.
 `motion` | `PasswordInputMotion \| undefined` | `true` | How it moves: its appearance (`{ initial: { root: { opacity: 0, y: 4 } } }`) and its states (`{ states: { invalid: { root: { x: [0, -6, 6, 0] } } } }`). The inline `hint` is a part; the popover one is not. `false` skips the inline hint's enter/exit transition.
 `side` | `'top' \| 'right' \| 'bottom' \| 'left' \| undefined` |  | Which side of the input the hint appears on, in both `'popover'` and `'inline'` mode. Inline defaults to `'bottom'`.
 `align` | `'start' \| 'center' \| 'end' \| undefined` |  | How the hint aligns against the input along that side, in both `'popover'` and `'inline'` mode. Inline defaults to `'start'`.
@@ -51,6 +51,7 @@ Name | Type | Default | Description
 `ui` | `Partial<{ root: UiPartValue; frame: UiPartValue; input: UiPartValue; toggle: UiPartValue; hint: UiPartValue; hintList: UiPartValue; hintItem: UiPartValue; hintIcon: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
 `modelValue` | `string \| undefined` | `''` | Password value.
 `visible` | `boolean \| undefined` | `false` | Whether the password is shown as plain text.
+`inputmode` | `"search" \| "none" \| "text" \| "tel" \| "url" \| "email" \| "numeric" \| "decimal" \| undefined` |  | Hints at the type of data that might be entered by the user while editing the element or its contents
 
 ## Slots
 

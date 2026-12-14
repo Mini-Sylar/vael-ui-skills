@@ -70,6 +70,7 @@ Name | Type | Default | Description
 `ui` | `Partial<{ trigger: UiPartValue; value: UiPartValue; positioner: UiPartValue; panel: UiPartValue; header: UiPartValue; filter: UiPartValue; list: UiPartValue; option: UiPartValue; group: UiPartValue; groupLabel: UiPartValue; empty: UiPartValue; footer: UiPartValue; start: UiPartValue; end: UiPartValue; clear: UiPartValue; chevron: UiPartValue; filterIcon: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
 `query` | `string \| undefined` | `''` | Search box text. Clears when the panel closes.
 `open` | `boolean \| undefined` | `false` | Whether the panel is open.
+`form` | `string \| undefined` |  | The `id` of the `<form>` the control belongs to, when it sits outside it.
 
 ## Slots
 
@@ -93,9 +94,9 @@ Name | Type | Description
 `select` | `[item: T]` | Fires when you pick an item, including a pick that deselects it in `multiple` mode.
 `update:modelValue` | `[value: SelectEmittedValue<T, M, C>]` | Fires when the selection changes (`v-model`), with the bound type, or `null` when cleared.
 `open-change` | `[value: boolean, details: PopoverOpenChangeDetails]` | Fires before the panel closes; `details.cancel()` keeps it open.
+`update:open` | `[value: boolean]` | Fires when `open` changes (`v-model:open`).
 `change` | `[value: SelectEmittedValue<T, M, C>]` | Fires when you change the selection, including chip removal and clear.
 `reach-end` | `[]` | Fires when the list's last rows render, for loading more. Re-arms when the item count changes.
-`update:open` | `[value: boolean]` | Fires when `open` changes (`v-model:open`).
 `update:query` | `[value: string]` | Fires when `query` changes (`v-model:query`).
 
 ## Exposed

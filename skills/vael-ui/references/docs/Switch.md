@@ -39,6 +39,7 @@ Name | Type | Default | Description
 `motion` | `SwitchMotion \| undefined` | `true` | How it moves: its appearance (`{ initial: { thumb: { opacity: 0, scale: 0.6 } } }`) and its states, like `checked`, `dragging` or `invalid` (`{ states: { checked: { thumb: { scale: '1.1' } } } }`). `false` turns its own animation off, built-in transitions too; animate the exposed `trackEl`/`thumbEl` yourself.
 `ui` | `Partial<{ root: UiPartValue; track: UiPartValue; thumb: UiPartValue; label: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
 `modelValue` | `boolean \| undefined` | `false` | Whether the switch is on.
+`form` | `string \| undefined` |  | The `id` of the `<form>` the control belongs to, when it sits outside it.
 
 ## Slots
 

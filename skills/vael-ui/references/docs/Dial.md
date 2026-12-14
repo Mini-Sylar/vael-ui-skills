@@ -41,6 +41,7 @@ Name | Type | Default | Description
 `ui` | `Partial<{ root: UiPartValue; dial: UiPartValue; track: UiPartValue; fill: UiPartValue; ticks: UiPartValue; face: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
 `motion` | `DialMotion \| undefined` |  | How it moves: its appearance (`{ initial: { root: { opacity: 0, scale: 0.9 } } }`) and its states, like `active` while you turn it (`{ states: { active: { face: { scale: '0.97' } } } }`). `false` turns its own animation off.
 `modelValue` | `number \| undefined` | `0` | Current value.
+`form` | `string \| undefined` |  | The `id` of the `<form>` the control belongs to, when it sits outside it.
 
 ## Slots
 

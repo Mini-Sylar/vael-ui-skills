@@ -37,6 +37,7 @@ Name | Type | Default | Description
 `motion` | `OtpInputMotion \| undefined` |  | Animates its states, like a shake when the code is wrong: `{ states: { invalid: { root: { x: [0, -6, 6, -3, 0] } } } }`.
 `ui` | `Partial<{ root: UiPartValue; input: UiPartValue; cells: UiPartValue; cell: UiPartValue; separator: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
 `modelValue` | `string \| undefined` | `''` | Entered code.
+`form` | `string \| undefined` |  | The `id` of the `<form>` the control belongs to, when it sits outside it.
 
 ## Slots
 

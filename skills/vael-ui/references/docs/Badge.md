@@ -10,8 +10,7 @@ import { Badge } from 'vael-ui' // or 'vael-ui/vapor'
 
 Each `ui` key, its element and what sits inside it. Only the parts marked "takes a plain scoped class" carry your scoped-CSS id; every other part needs `:deep()` from an element of yours around it.
 
-- `root` `<span>`: root, takes a plain scoped class, gets your `class`
-  - (no `ui` key) `<span>` `.ui-badge-content`: #default
+- `root` `<span>`: root, takes a plain scoped class, gets your `class`, #default
 
 ## CSS variables
 

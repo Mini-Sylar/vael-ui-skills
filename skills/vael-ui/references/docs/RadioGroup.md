@@ -22,6 +22,7 @@ Name | Type | Default | Description
 `orientation` | `"horizontal" \| "vertical" \| undefined` | `'vertical'` | Lays the radios out in a row or a column.
 `ui` | `Partial<{ root: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
 `motion` | `RadioGroupMotion \| undefined` |  | How it moves: its appearance (`{ initial: { root: { opacity: 0, y: 4 } } }`); each Radio keeps its own `motion`. `false` turns its own animation off.
+`form` | `string \| undefined` |  | The `id` of the `<form>` the control belongs to, when it sits outside it.
 
 ## Slots
 

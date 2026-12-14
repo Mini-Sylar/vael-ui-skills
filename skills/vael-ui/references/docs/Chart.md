@@ -34,7 +34,6 @@ Each `ui` key, its element and what sits inside it. Only the parts marked "takes
   - `plot` `<svg>`
     - `band` `<rect>`
     - (no `ui` key) `<g>` `.ui-chart-layer`
-      - `tick` `<text>` `.ui-chart-reference-label`
       - `grid` `<line>` `.ui-chart-rule`
       - `dot` `<circle>`
     - (no `ui` key) `<g>` `.ui-chart-focus`

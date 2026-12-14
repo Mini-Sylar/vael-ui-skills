@@ -50,8 +50,8 @@ Name | Type | Description
 
 Name | Type | Description
 --- | --- | ---
-`change` | `[index: number, item: T]` | Fires when you click a step and it becomes active.
 `update:modelValue` | `[value: number]` | Fires when `modelValue` changes (`v-model`).
+`change` | `[index: number, item: T]` | Fires when you click a step and it becomes active.
 
 ## Exposed
 

@@ -53,6 +53,7 @@ Name | Type | Default | Description
 `motion` | `InputNumberMotion \| undefined` |  | How it moves: its appearance (`{ initial: { root: { opacity: 0, y: 4 } } }`) and its states (`{ states: { invalid: { root: { x: [0, -6, 6, 0] } } } }`). `false` turns its own animation off.
 `ui` | `Partial<{ root: UiPartValue; input: UiPartValue; increment: UiPartValue; decrement: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
 `modelValue` | `number \| null \| undefined` | `null` | Numeric value; `null` when the field is empty.
+`inputmode` | `"search" \| "none" \| "text" \| "tel" \| "url" \| "email" \| "numeric" \| "decimal" \| undefined` |  | Hints at the type of data that might be entered by the user while editing the element or its contents
 
 ## Slots
 

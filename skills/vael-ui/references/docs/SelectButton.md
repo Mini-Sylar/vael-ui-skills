@@ -38,6 +38,7 @@ Name | Type | Default | Description
 `ui` | `Partial<{ root: UiPartValue; option: UiPartValue; indicator: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
 `motion` | `SelectButtonMotion \| undefined` |  | How it moves: its appearance, option by option (`{ initial: { option: { opacity: 0, y: 4 } }, stagger: 0.03 }`), over `root`, `option` and the selection `indicator`, and its states (`{ states: { disabled: { root: { opacity: 0.6 } } } }`). `spring` retimes the indicator; `move` hands its moves to your own animation. `false` turns its own animation off.
 `modelValue` | `string \| number \| (string \| number)[] \| null \| undefined` | `null` | Selected value, an array of values with `multiple`, or `null` when nothing is selected.
+`form` | `string \| undefined` |  | The `id` of the `<form>` the control belongs to, when it sits outside it.
 
 ## Slots
 
@@ -49,8 +50,8 @@ Name | Type | Description
 
 Name | Type | Description
 --- | --- | ---
-`change` | `[value: string \| number \| (string \| number)[] \| null]` | Fires when you change the selection, with the new model value.
 `update:modelValue` | `[value: string \| number \| (string \| number)[] \| null]` | Fires when `modelValue` changes (`v-model`).
+`change` | `[value: string \| number \| (string \| number)[] \| null]` | Fires when you change the selection, with the new model value.
 
 ## Exposed
 

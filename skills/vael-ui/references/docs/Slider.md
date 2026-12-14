@@ -44,6 +44,7 @@ Name | Type | Default | Description
 `ui` | `Partial<{ root: UiPartValue; track: UiPartValue; fill: UiPartValue; thumb: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
 `motion` | `SliderMotion \| undefined` |  | How it moves: its appearance (`{ initial: { thumb: { opacity: 0, scale: 0.6 } } }`) and its states (`{ states: { focus: { thumb: { scale: '1.15' } } } }`). `{ when: 'visible' }` holds its appearance until it scrolls into view. `false` turns its own animation off.
 `modelValue` | `number \| [number, number] \| undefined` | `0` | Current value. Bind a `[start, end]` tuple for a two-thumb range.
+`form` | `string \| undefined` |  | The `id` of the `<form>` the control belongs to, when it sits outside it.
 
 ## Slots
 

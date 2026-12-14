@@ -40,6 +40,7 @@ Name | Type | Default | Description
 `motion` | `FileUploadMotion \| undefined` | `true` | How file rows come and go. `false` adds and removes them at once. An object animates them your way: values for the `item` part (`{ initial: { item: { opacity: 0, y: 6 } } }`), `stagger`, or `enter` / `leave` hooks for your own library.
 `ui` | `Partial<{ root: UiPartValue; dropzone: UiPartValue; browse: UiPartValue; list: UiPartValue; item: UiPartValue; remove: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
 `files` | `File[] \| undefined` | `[]` | Accepted files.
+`form` | `string \| undefined` |  | The `id` of the `<form>` the control belongs to, when it sits outside it.
 
 ## Slots
 
@@ -54,8 +55,8 @@ Name | Type | Description
 --- | --- | ---
 `add` | `[files: File[]]` | Fires with the files accepted from a pick, a drop or a paste.
 `remove` | `[file: File]` | Fires when you remove a file from the list.
-`update:files` | `[value: File[]]` | Fires when `files` changes (`v-model:files`).
 `reject` | `[{ file: File; reason: FileRejectReason; }]` | Fires for each file that `accept`, `maxSize` or `maxFiles` rejects, with the reason.
+`update:files` | `[value: File[]]` | Fires when `files` changes (`v-model:files`).
 
 ## Exposed
 

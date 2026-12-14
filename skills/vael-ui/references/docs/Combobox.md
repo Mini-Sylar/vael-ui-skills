@@ -76,6 +76,7 @@ Name | Type | Default | Description
 `modelValue` | `string \| number \| (string \| number)[] \| null \| undefined` | `null` | Selected value, or an array of values when `multiple`.
 `query` | `string \| undefined` | `''` | Input text. Holds the selected label in single mode; clears after each pick when `multiple`.
 `open` | `boolean \| undefined` | `false` | Whether the panel is open.
+`inputmode` | `"search" \| "none" \| "text" \| "tel" \| "url" \| "email" \| "numeric" \| "decimal" \| undefined` |  | Hints at the type of data that might be entered by the user while editing the element or its contents
 
 ## Slots
 
@@ -96,13 +97,13 @@ Name | Type | Description
 Name | Type | Description
 --- | --- | ---
 `select` | `[item: T]` | Fires when you pick an item, including a pick that deselects it in `multiple` mode.
+`update:modelValue` | `[value: string \| number \| (string \| number)[] \| null]` | Fires when `modelValue` changes (`v-model`).
 `open-change` | `[value: boolean, details: PopoverOpenChangeDetails]` | Fires before the panel closes; `details.cancel()` keeps it open.
+`update:open` | `[value: boolean]` | Fires when `open` changes (`v-model:open`).
 `change` | `[value: string \| number \| (string \| number)[] \| null]` | Fires when you change the value, including custom values, chip removal and clear.
 `reach-end` | `[]` | Fires when the list's last rows render, for loading more. Re-arms when the item count changes.
-`create` | `[query: string, details: ComboboxCreateDetails]` | Fires before the typed text commits as a custom value. Call `details.cancel()` to veto it, for validation or an async create that sets the model itself.
-`update:modelValue` | `[value: string \| number \| (string \| number)[] \| null]` | Fires when `modelValue` changes (`v-model`).
-`update:open` | `[value: boolean]` | Fires when `open` changes (`v-model:open`).
 `update:query` | `[value: string]` | Fires when `query` changes (`v-model:query`).
+`create` | `[query: string, details: ComboboxCreateDetails]` | Fires before the typed text commits as a custom value. Call `details.cancel()` to veto it, for validation or an async create that sets the model itself.
 
 ## Exposed
 

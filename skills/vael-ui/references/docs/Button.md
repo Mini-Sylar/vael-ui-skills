@@ -52,14 +52,14 @@ Name | Type | Default | Description
 --- | --- | --- | ---
 `loading` | `boolean \| "auto" \| undefined` | `false` | `true` and `false` set the loading state directly. With `'auto'`, the button stays loading until every overlapping promise your `@click` handler returns settles.
 `disabled` | `boolean \| undefined` | `false` | Disables the button and blocks interaction.
-`variant` | `'primary' \| 'link' \| 'text' \| 'secondary' \| 'outline' \| 'ghost' \| 'danger' \| undefined` | `'primary'` | Visual style of the button.
+`variant` | `'text' \| 'primary' \| 'link' \| 'secondary' \| 'outline' \| 'ghost' \| 'danger' \| undefined` | `'primary'` | Visual style of the button.
 `size` | `'sm' \| 'md' \| 'lg' \| undefined` | `'md'` | Button size.
 `loader` | `'overlay' \| 'inline' \| undefined` | `'overlay'` | `'overlay'` centers the loader over the fading content; `'inline'` slides a spinner in at the start.
 `loaderType` | `LoaderSource \| undefined` | `'ring'` | The loading animation: a built-in name, or your own component. Unset, it follows the nearest ConfigProvider's `loaderType`.
 `icon` | `boolean \| undefined` | `false` | Renders a square icon-only button; pair it with an `aria-label`.
 `pill` | `boolean \| undefined` | `false` | Gives the button a fully rounded pill shape.
 `block` | `boolean \| undefined` | `false` | Stretches the button to its container's full inline size.
-`type` | `"button" \| "submit" \| "reset" \| undefined` | `'button'` | Native `type` attribute; applied only when `as` is `'button'`.
+`type` | `"submit" \| "reset" \| "button" \| undefined` | `'button'` | Native `type` attribute; applied only when `as` is `'button'`.
 `as` | `string \| Component \| undefined` | `'button'` | Root tag or component, such as `as="a"` or your router's link component for a link styled as a button.
 `badgePlacement` | `"top-start" \| "top-end" \| "bottom-start" \| "bottom-end" \| undefined` | `'top-end'` | Where the `#badge` slot sits. Setting it reserves the wrapper up front, so a `v-if`'d `#badge` keeps a stable DOM position.
 `value` | `string \| number \| undefined` |  | In a `ButtonGroup` with a `v-model`, what this button turns on and off. Still the native `value` attribute, for a submit button in a form. Style the on state with `[aria-pressed='true']`, or Tailwind's `aria-pressed:`.

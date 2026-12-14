@@ -47,7 +47,7 @@ Each `ui` key, its element and what sits inside it. Only the parts marked "takes
 
 Name | Type | Default | Description
 --- | --- | --- | ---
-`selectionMode` | `'single' \| 'range' \| undefined` | `'single'` | `'range'` picks a start then an end; clicking before the start restarts the range.
+`selectionMode` | `'range' \| 'single' \| undefined` | `'single'` | `'range'` picks a start then an end; clicking before the start restarts the range.
 `view` | `'date' \| 'month' \| 'year' \| undefined` | `'date'` | What a click selects: a day, a month (its 1st) or a year (January 1st).
 `minDate` | `Date \| undefined` |  | Earliest selectable date (inclusive); the calendar disables earlier days, months and years.
 `maxDate` | `Date \| undefined` |  | Latest selectable date (inclusive); the calendar disables later days, months and years.

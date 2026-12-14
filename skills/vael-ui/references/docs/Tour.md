@@ -47,10 +47,10 @@ Name | Type | Description
 Name | Type | Description
 --- | --- | ---
 `open-change` | `[value: boolean, details: PopoverOpenChangeDetails]` | Fires when a close is requested; call `details.cancel()` to keep the tour open.
+`update:open` | `[value: boolean]` | Fires when `open` changes (`v-model:open`).
 `skip` | `[details: TourEndDetails<T>]` | Fires when the tour ends early: the Skip button, Escape, or the step's target disappearing.
 `step-change` | `[details: TourStepChangeDetails<T>]` | Fires after moving to a step, including the first. The new step renders by the next frame.
 `finish` | `[details: TourEndDetails<T>]` | Fires when the tour advances past the last step.
-`update:open` | `[value: boolean]` | Fires when `open` changes (`v-model:open`).
 `update:step` | `[value: number]` | Fires when `step` changes (`v-model:step`).
 
 ## Exposed

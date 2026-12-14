@@ -30,6 +30,7 @@ Name | Type | Default | Description
 `name` | `string \| undefined` |  | Native `name` for form submission.
 `motion` | `CheckboxMotion \| undefined` | `true` | How it moves: its appearance (`{ initial: { control: { opacity: 0, scale: 0.8 } } }`) and its states, like `checked`, `indeterminate` or `invalid` (`{ states: { checked: { control: { scale: '1.1' } } } }`). `false` turns its own animation off, built-in transitions too; animate the exposed `boxEl`/`checkEl` yourself.
 `ui` | `Partial<{ root: UiPartValue; box: UiPartValue; check: UiPartValue; label: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
+`form` | `string \| undefined` |  | The `id` of the `<form>` the control belongs to, when it sits outside it.
 
 ## Slots
 

@@ -35,6 +35,7 @@ Name | Type | Default | Description
 `ui` | `Partial<{ root: UiPartValue; input: UiPartValue; start: UiPartValue; end: UiPartValue; clear: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
 `motion` | `InputMotion \| undefined` |  | Animates its states, like a shake when it turns invalid: `{ states: { invalid: { root: { x: [0, -6, 6, -3, 0] } } } }`.
 `modelValue` | `string \| undefined` | `''` | Input value. Supports the `.trim` and `.lazy` modifiers.
+`inputmode` | `"search" \| "none" \| "text" \| "tel" \| "url" \| "email" \| "numeric" \| "decimal" \| undefined` |  | Hints at the type of data that might be entered by the user while editing the element or its contents
 
 ## Slots
 

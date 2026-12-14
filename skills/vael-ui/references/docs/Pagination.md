@@ -20,6 +20,7 @@ Each `ui` key, its element and what sits inside it. Only the parts marked "takes
       - (no `ui` key) `<span>` `.ui-pagination-labels-spacer`
         - `ellipsis` `<span>`
         - `button` `<button>`
+          - `button` `<span>`: only when `labelFace.lean`
     - `button` `<Button>`
     - `button` `<Button>`
     - `ellipsis` `<span>`

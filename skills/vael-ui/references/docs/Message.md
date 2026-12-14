@@ -39,7 +39,7 @@ Name | Type | Default | Description
 Name | Type | Description
 --- | --- | ---
 `default` | `any` | Description body, under the optional title.
-`icon` | `any` | Replaces the default StatusIcon.
+`icon` | `any` | Replaces the default status icon.
 `actions` | `any` | Trailing action row, before the close button.
 
 ## Events

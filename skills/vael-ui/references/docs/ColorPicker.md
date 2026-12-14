@@ -33,6 +33,7 @@ Name | Type | Default | Description
 `ui` | `Partial<{ root: UiPartValue; swatch: UiPartValue; panel: UiPartValue; value: UiPartValue; presets: UiPartValue; preset: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
 `modelValue` | `string \| undefined` | `'#000000'` | The color as `#rrggbb`.
 `open` | `boolean \| undefined` | `false` | Whether the picker panel is open.
+`form` | `string \| undefined` |  | The `id` of the `<form>` the control belongs to, when it sits outside it.
 
 ## Slots
 

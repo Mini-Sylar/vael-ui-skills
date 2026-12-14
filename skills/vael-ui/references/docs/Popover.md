@@ -53,9 +53,9 @@ Name | Type | Description
 Name | Type | Description
 --- | --- | ---
 `open-change` | `[value: boolean, details: PopoverOpenChangeDetails]` | Fires when a close is requested; call `details.cancel()` to keep the panel open.
+`update:open` | `[value: boolean]` | Fires when `open` changes (`v-model:open`).
 `after-enter` | `[]` | Fires once it has finished opening.
 `after-leave` | `[]` | Fires once it has finished closing.
-`update:open` | `[value: boolean]` | Fires when `open` changes (`v-model:open`).
 
 ## Exposed
 

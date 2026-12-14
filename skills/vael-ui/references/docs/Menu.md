@@ -84,8 +84,8 @@ Name | Type | Description
 `select` | `[item: T]` | Fires when a data-driven row is activated, including rows in submenus.
 `active` | `[value: boolean]` | Fires when the pointer enters or leaves any submenu row or panel in this subtree; a parent menu uses it to stay open.
 `open-change` | `[value: boolean, details: PopoverOpenChangeDetails]` | Fires before the menu closes, with the reason; `details.cancel()` keeps it open.
-`collapse` | `[]` | Fires on ArrowLeft inside the menu (ArrowRight right to left); a parent menu uses it to close this submenu.
 `update:open` | `[value: boolean]` | Fires when `open` changes (`v-model:open`).
+`collapse` | `[]` | Fires on ArrowLeft inside the menu (ArrowRight right to left); a parent menu uses it to close this submenu.
 
 ## Exposed
 

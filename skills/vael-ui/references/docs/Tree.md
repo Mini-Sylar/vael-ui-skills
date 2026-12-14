@@ -43,7 +43,7 @@ Variable | Default | Description
 Name | Type | Default | Description
 --- | --- | --- | ---
 `items` | `readonly T[]` |  | Tree data: `TreeNode` objects (`value`, `label`, optional `children`) or your own extension of them.
-`selectionMode` | `'multiple' \| 'single' \| 'checkbox' \| undefined` | `'single'` | `'single'`: a click replaces the selection. `'multiple'`: a click toggles that node only. `'checkbox'`: checkboxes with cascading parent/child toggles.
+`selectionMode` | `'multiple' \| 'checkbox' \| 'single' \| undefined` | `'single'` | `'single'`: a click replaces the selection. `'multiple'`: a click toggles that node only. `'checkbox'`: checkboxes with cascading parent/child toggles.
 `selectableFolders` | `boolean \| undefined` | `true` | `false` makes folders unselectable, so only leaves can become the value. No effect in `selectionMode="checkbox"`, which only puts leaves in the model.
 `filterable` | `boolean \| undefined` | `true` | Shows a built-in label search box above the tree and expands the ancestors of any match.
 `filterPlaceholder` | `string \| undefined` | `'Search...'` | Placeholder and accessible label for the filter box.
@@ -66,7 +66,7 @@ Name | Type | Default | Description
 `ui` | `Partial<{ list: UiPartValue; node: UiPartValue; branch: UiPartValue; group: UiPartValue; filter: UiPartValue; empty: UiPartValue; chevron: UiPartValue; label: UiPartValue; filterIcon: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
 `modelValue` | `string \| number \| (string \| number)[] \| null \| undefined` | `null` | Selected value: one value in `'single'` mode, an array in `'multiple'`, leaf values in `'checkbox'`.
 `query` | `string \| undefined` | `''` | Filter box text.
-`node` | `T \| T[] \| null \| undefined` | `null` | Selected node object(s), resolved from `v-model` against `items`. Read-only in effect: the value model overwrites any writes.
+`node` | `TreeNode \| TreeNode[] \| null \| undefined` | `null` | Selected node object(s), resolved from `v-model` against `items`. Read-only in effect: the value model overwrites any writes.
 
 ## Slots
 
@@ -81,13 +81,13 @@ Name | Type | Description
 Name | Type | Description
 --- | --- | ---
 `select` | `[node: T]` | Fires when you select or toggle a node.
+`update:modelValue` | `[value: string \| number \| (string \| number)[] \| null]` | Fires when `modelValue` changes (`v-model`).
 `change` | `[value: string \| number \| (string \| number)[] \| null]` | Fires when you change the selection, with the new model value.
+`update:query` | `[value: string]` | Fires when `query` changes (`v-model:query`).
 `drop-error` | `[error: unknown, details: SortableDropDetails]` | Fires when `beforeDrop` throws or rejects, after the move is reverted.
 `expand-change` | `[value: string \| number, expanded: boolean]` | Fires when a single node expands or collapses. Filter auto-expansion, `expandAll` and `collapseAll` don't fire it.
 `reorder` | `[value: string \| number, to: DropPosition]` | Fires after `items` has been reordered in place.
-`update:modelValue` | `[value: string \| number \| (string \| number)[] \| null]` | Fires when `modelValue` changes (`v-model`).
-`update:query` | `[value: string]` | Fires when `query` changes (`v-model:query`).
-`update:node` | `[value: T \| T[] \| null]` | Fires when `node` changes (`v-model:node`).
+`update:node` | `[node: T \| T[] \| null]` | Fires when the selected node objects change (`v-model:node`).
 
 ## Exposed
 

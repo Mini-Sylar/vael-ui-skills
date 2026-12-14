@@ -16,7 +16,7 @@ Each `ui` key, its element and what sits inside it. Only the parts marked "takes
   - (no `ui` key) `<span>` `.ui-input-display`
     - (no `ui` key) `<span>` `.ui-input-display-track`: #display
   - `clear` `<button>`
-  - `end` `<span>`
+  - `end` `<span>`: #end
     - `icon` `<button>`
 - `positioner` `<div>`: teleported to `body`, takes a plain scoped class
   - `panel` `<div>`: takes a plain scoped class, gets your `class`
@@ -35,7 +35,7 @@ Each `ui` key, its element and what sits inside it. Only the parts marked "takes
 
 Name | Type | Default | Description
 --- | --- | --- | ---
-`selectionMode` | `'single' \| 'range' \| undefined` | `'single'` | `'range'` picks a start then an end; clicking before the start restarts the range.
+`selectionMode` | `'range' \| 'single' \| undefined` | `'single'` | `'range'` picks a start then an end; clicking before the start restarts the range.
 `view` | `'date' \| 'month' \| 'year' \| undefined` | `'date'` | What a click selects: a day, a month (its 1st) or a year (January 1st).
 `placeholder` | `string \| undefined` |  | Text shown in the input when nothing is selected.
 `disabled` | `boolean \| undefined` | `false` | Disables the input and keeps the panel from opening. A disabled parent Field also disables it.
@@ -74,11 +74,15 @@ Name | Type | Default | Description
 `ui` | `Partial<{ root: UiPartValue; input: UiPartValue; positioner: UiPartValue; panel: UiPartValue; header: UiPartValue; navButton: UiPartValue; label: UiPartValue; weekdays: UiPartValue; weekday: UiPartValue; grid: UiPartValue; cell: UiPartValue; time: UiPartValue; footer: UiPartValue; icon: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
 `modelValue` | `Date \| CalendarRange \| null \| undefined` | `null` | Selected date, or `{ start, end }` in `range` mode.
 `open` | `boolean \| undefined` | `false` | Whether the panel is open.
+`inputmode` | `"search" \| "none" \| "text" \| "tel" \| "url" \| "email" \| "numeric" \| "decimal" \| undefined` |  | Hints at the type of data that might be entered by the user while editing the element or its contents
 
 ## Slots
 
 Name | Type | Description
 --- | --- | ---
+`start` | `any` | Content at the start of the field, such as an icon.
+`end` | `any` | Content after the clear button and before the calendar button.
+`display` | `{ value: string; placeholder: string; focused: boolean; selected: Date \| CalendarRange \| null; }` | Draws the field's text yourself over its own text, as Input's `#display`, so the date can be styled while typing still works. `value` is the text in the field, `selected` the picked date or range.
 `day` | `{ date: Date; isCurrentMonth: boolean; isToday: boolean; isSelected: boolean; isDisabled: boolean; }` | Custom content inside each day cell, the same as Calendar's `#day`. The cell keeps its own click, keyboard and aria wiring.
 `label` | `{ label: string; date: Date; level: CalendarView; }` | Custom content for the panel's month and year heading, the same as Calendar's `#label`.
 `footer` | `any` | Replaces the built-in Today/Clear button bar. It renders whenever you provide it, regardless of `showButtonBar`.

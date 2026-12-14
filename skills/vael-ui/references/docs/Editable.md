@@ -40,8 +40,8 @@ Name | Type | Description
 --- | --- | ---
 `submit` | `[value: string]` | Fires with the saved text.
 `update:modelValue` | `[value: string]` | Fires when `modelValue` changes (`v-model`).
-`update:editing` | `[value: boolean]` | Fires when `editing` changes (`v-model:editing`).
 `cancel` | `[]` | Fires when an edit is dropped.
+`update:editing` | `[value: boolean]` | Fires when `editing` changes (`v-model:editing`).
 
 ## Exposed
 

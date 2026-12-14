@@ -38,7 +38,7 @@ Name | Type | Description
 Name | Type | Description
 --- | --- | ---
 `change` | `[value: V]` | Fires when an item opens or closes, with the new value.
-`update:value` | `[value: V \| undefined]` | Fires when `value` changes (`v-model:value`).
+`update:value` | `[value: V]` | Fires when `value` changes (`v-model:value`).
 
 ## Exposed
 

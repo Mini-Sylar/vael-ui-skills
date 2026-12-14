@@ -70,9 +70,10 @@ Name | Type | Default | Description
 `scrollFade` | `boolean \| undefined` | `true` | Masks the panel's top/bottom edge as its content scrolls under it, signaling there's more.
 `motion` | `CascadeSelectMotion \| undefined` | `true` | How it moves. `false` skips all of it: the menu opening and easing to its new height as you search, the clear button and the chips. An object moves the menu your way, like Menu's: values for the `panel` part, `{ spring }`, or `enter` / `leave` hooks. `chips` does the same for the chips (`{ chips: { initial: { chip: { opacity: 0, y: 4 } } } }`).
 `ui` | `Partial<{ trigger: UiPartValue; value: UiPartValue; positioner: UiPartValue; panel: UiPartValue; header: UiPartValue; filter: UiPartValue; footer: UiPartValue; start: UiPartValue; end: UiPartValue; clear: UiPartValue; chevron: UiPartValue; filterIcon: UiPartValue; }> \| undefined` |  | Class and style overrides for each part.
-`modelValue` | `V \| undefined` | `null` | Selected leaf value, or an array of leaf values with `multiple`.
 `open` | `boolean \| undefined` | `false` | Whether the panel is open.
 `query` | `string \| undefined` | `''` | Search box text. Clears when the panel closes.
+`form` | `string \| undefined` |  | The `id` of the `<form>` the control belongs to, when it sits outside it.
+`modelValue` | `V \| undefined` | `null` | Selected leaf value, or an array of leaf values with `multiple`.
 
 ## Slots
 
@@ -92,10 +93,10 @@ Name | Type | Description
 --- | --- | ---
 `select` | `[item: T, path: CascadeSelectPath]` | Fires when a leaf is picked or unpicked, with the item and its root-to-leaf path.
 `open-change` | `[value: boolean, details: PopoverOpenChangeDetails]` | Fires before the panel closes, with the reason; `details.cancel()` keeps it open.
-`change` | `[value: V]` | Fires when you change the selection: picking a leaf, removing a chip, or clearing.
-`update:modelValue` | `[value: V \| undefined]` | Fires when `modelValue` changes (`v-model`).
 `update:open` | `[value: boolean]` | Fires when `open` changes (`v-model:open`).
+`change` | `[value: V]` | Fires when you change the selection: picking a leaf, removing a chip, or clearing.
 `update:query` | `[value: string]` | Fires when `query` changes (`v-model:query`).
+`update:modelValue` | `[value: V \| undefined]` | Fires when `modelValue` changes (`v-model`).
 
 ## Exposed
 
