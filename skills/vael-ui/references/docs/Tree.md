@@ -99,7 +99,7 @@ Name | Type | Description
 `filterInputRef` | `{ el: HTMLElement \| null; inputEl: HTMLInputElement \| null; } \| null` | The filter box's Input instance (null when `filterable` is off).
 `focusFirstRow` | `() => void` | Focuses the first visible row.
 `initRoving` | `() => void` | Makes the first selected row, or else the first visible row, the tab stop without focusing it.
-`focusNode` | `(value: string \| number) => void` | Expands the folders above the row with this value and focuses it.
+`focusNode` | `(value: string \| number, options?: { focus?: boolean \| undefined; } \| undefined) => void` | Expands the folders above the row with this value and focuses it; `{ focus: false }` scrolls it into view instead.
 `expandAll` | `() => void` | Expands every folder.
 `collapseAll` | `() => void` | Collapses every folder.
 `expandNode` | `(value: string \| number) => void` | Expands the node with this value, e.g. after adding a child to it.
